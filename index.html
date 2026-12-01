@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Severo’s Gourmet</title>
+<meta name="description" content="Gelato artesanal no palito em Paulista, Olinda e região. Novidade: Gelato de Biscoff, uma explosão de sabor. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#FFD9B5">
+<!-- prévia: fora do Google até o dono aprovar. Para liberar, apague esta linha e o robots.txt -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap">
+<style>
+/* Linguagem de pôster (como o "GELATO" da marca): palavra gigante atrás, gelato recortado na frente,
+   pedacinhos do sabor em duas camadas (atrás e na frente). Peach + rust, muito ar, poucos elementos. */
+:root{
+  --peach:#FFD9B5;
+  --cream:#F7EEE4;
+  --paper:#FFFAF5;
+  --rust:#7E2A08;
+  --rust-deep:#601900;
+  --ink:#3B1A0E;
+  --muted:#8C6552;
+  --biscuit:#B8692E;
+  --line:rgba(138,45,18,.16);
+  --serif:"Gloock","Bodoni Moda","Didot",Georgia,serif;
+  --sans:"Jost","Futura","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --gl:max(24px, env(safe-area-inset-left,0px));
+  --gr:max(24px, env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.22,.8,.24,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--rust);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.eyebrow{font:400 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--rust);margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.02}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* peças comuns dos pôsteres */
+.poster{position:relative;overflow:hidden;isolation:isolate}
+.cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cv.back{z-index:1}
+.cv.front{z-index:4}
+.mega{position:absolute;z-index:2;left:0;right:0;margin:0;text-align:center;font:400 120px/.86 var(--serif);letter-spacing:-.035em;color:var(--rust);white-space:nowrap;pointer-events:none}
+.cut{position:absolute;z-index:3;left:50%;bottom:0;translate:-50% 0;object-fit:contain;filter:drop-shadow(0 38px 38px rgba(94,30,11,.26));pointer-events:none}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(.6deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.hw{font-family:var(--hand);font-weight:600;color:var(--rust);line-height:1}
+
+/* botões e links */
+.btn{display:inline-flex;align-items:center;gap:10px;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:17px 28px;border-radius:999px;background:var(--rust);color:var(--paper);border:1px solid var(--rust);cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s}
+.btn:hover{background:var(--rust-deep);border-color:var(--rust-deep)}
+.btn.light{background:var(--peach);border-color:var(--peach);color:var(--rust)}
+.btn.light:hover{background:var(--paper);border-color:var(--paper)}
+.btn.sm{padding:12px 18px;font-size:11px}
+.btn svg{width:15px;height:15px;flex:none}
+.link{display:inline-flex;align-items:center;gap:8px;font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--rust);padding:6px 0;border:0;background:none;cursor:pointer;position:relative}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .45s var(--ease)}
+.link:hover::after{transform:scaleX(.35)}
+.link svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.link:hover svg{transform:translateX(3px)}
+
+/* ---------- header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--peach)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;border-bottom:1px solid transparent;transition:background .4s,border-color .4s,transform .5s var(--ease)}
+header.solid{background:color-mix(in srgb,var(--cream) 84%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+header.hide{transform:translateY(-100%)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--rust)}
+.logo{display:block;aspect-ratio:961/278;background:currentColor;-webkit-mask:url(img/logo-severos.png) center/contain no-repeat;mask:url(img/logo-severos.png) center/contain no-repeat}
+.brand .logo{height:38px}
+nav{display:flex;gap:34px}
+nav a{font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--rust-deep);position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rust);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
+@media (max-width:900px){nav{display:none}}
+
+/* ---------- abertura ---------- */
+.hero{background:#F0E4CD;position:relative}
+.hero-stage{height:clamp(660px,100svh,980px);background:radial-gradient(50% 50% at 50% 62%,rgba(255,250,245,.55) 0%,transparent 70%),#F0E4CD}
+.mega.sans{font-family:var(--sans);font-weight:500;letter-spacing:-.01em;line-height:.88}
+.hero .mega{top:calc(72px + 2%);translate:calc(var(--mx,0) * -14px) var(--gy,0px)}
+.hero .mega span{display:block;animation:rise 1.3s var(--ease) both}
+.hero .mega span:nth-child(2){animation-delay:.08s}.hero .mega span:nth-child(3){animation-delay:.16s}
+.hero .note{position:absolute;z-index:5;right:calc(50% + var(--gw,300px) + 8px);top:44%;display:grid;justify-items:start;color:#5A3424;transform:rotate(-8deg);animation:fade 1s .9s both}
+.hero .note .hw{color:#5A3424;font-size:clamp(1.7rem,2.8vw,2.6rem);line-height:.95}
+.hero .note svg{width:clamp(90px,10vw,130px);height:auto;margin:6px 0 0 30%}
+.hero .logo{position:absolute;z-index:5;left:calc(50% + var(--gw,300px) - 10px);top:50%;margin:0;color:var(--rust);transform:rotate(-14deg);animation:fade 1s 1s both}
+.logo-in{display:grid;justify-items:end}
+.logo-in small{font:400 clamp(7px,.7vw,9px)/1 var(--sans);letter-spacing:.45em;margin:0 6% 4px 0}
+.logo-in b{font:400 clamp(2.2rem,4.2vw,3.8rem)/.9 var(--serif)}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.hero .cut{height:min(66%,128vw);translate:calc(-50% + var(--mx,0) * 10px) calc(var(--my,0) * 6px + var(--py,0px));animation:up 1.4s .2s var(--ease) both;pointer-events:auto;cursor:pointer}
+@keyframes up{from{transform:translateY(16%);opacity:0}}
+.hero-ui{position:absolute;z-index:5;left:0;right:0;bottom:clamp(36px,7%,72px)}
+.hero-ui .wrap{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.hero-ui .l{display:grid;gap:22px;max-width:300px;animation:fade 1s .6s both}
+.hero-ui .l p{font-size:1.02rem;color:var(--rust-deep)}
+.hero-ui .r{display:grid;gap:14px;justify-items:end;text-align:right;margin-right:72px;animation:fade 1s .75s both}
+.launch{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:400 13px/1 var(--sans);color:var(--rust-deep)}
+.launch b{font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--paper);background:var(--biscuit);padding:7px 10px;border-radius:999px}
+.launch span{border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .3s}
+.launch:hover span{border-color:var(--rust)}
+.where{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:900px){
+  .hero-stage{height:clamp(520px,76svh,720px)}
+  .hero .cut{height:min(72%,132vw)}
+  .hero .note{right:auto;left:14px;top:62%}
+  .hero .note svg{width:70px;margin-left:10%}
+  .hero .logo{left:auto;right:16px;top:70%}
+  .hero-ui{position:relative;bottom:auto;padding-block:30px 56px}
+  .hero-ui .wrap{flex-direction:column;align-items:start}
+  .hero-ui .l{max-width:none}
+  .hero-ui .r{justify-items:start;text-align:left;margin-right:0}
+}
+
+/* ---------- compromissos ---------- */
+.claims{border-block:1px solid var(--line);background:var(--cream)}
+.claims ul{list-style:none;margin:0 auto;padding-block:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;font:400 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust-deep)}
+.claims li{display:flex;align-items:center}
+.claims li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--biscuit);margin-right:34px}
+@media (max-width:700px){.claims ul{gap:10px 22px}.claims li+li::before{display:none}}
+
+/* ---------- a explosão ---------- */
+.stage{height:clamp(680px,100svh,940px);background:radial-gradient(60% 55% at 50% 58%,var(--paper) 0%,transparent 70%),var(--cream)}
+.glow{position:absolute;left:50%;top:44%;width:120vmax;height:120vmax;translate:-50% -50%;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(255,250,245,1) 0%,rgba(226,176,122,.32) 24%,transparent 58%);opacity:0;transform:scale(.4);pointer-events:none}
+.stage .mega{top:17%;font-size:min(23vw,36vh)}
+.stage .mega span{display:inline-block;opacity:0;transform:translateY(.25em) scale(.86);transition:opacity .7s var(--ease),transform 1.1s var(--ease)}
+.burst .mega span{opacity:1;transform:none}
+.stage .mega span:nth-child(2){transition-delay:.04s}.stage .mega span:nth-child(3){transition-delay:.08s}.stage .mega span:nth-child(4){transition-delay:.12s}
+.stage .mega span:nth-child(5){transition-delay:.16s}.stage .mega span:nth-child(6){transition-delay:.2s}.stage .mega span:nth-child(7){transition-delay:.24s}.stage .mega span:nth-child(8){transition-delay:.28s}
+.stage .hw{position:absolute;z-index:5;opacity:0;translate:0 14px;transition:opacity .8s .35s var(--ease),translate 1s .35s var(--ease);pointer-events:none}
+.stage .uma{left:50%;top:calc(17% - .95em);transform:translateX(calc(-50% - min(28vw,38vh))) rotate(-7deg);font-size:clamp(2.2rem,4.6vw,4rem)}
+.stage .sabor{left:50%;top:calc(17% + min(21vw,33vh));transform:translateX(calc(-50% + min(25vw,34vh))) rotate(-5deg);font-size:clamp(2.4rem,5.4vw,4.8rem);white-space:nowrap}
+.burst .hw{opacity:1;translate:0 0}
+.gelato{position:absolute;z-index:3;left:50%;bottom:0;height:min(72%,140vw);aspect-ratio:634/1000;translate:-50% 0;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 90%;will-change:transform}
+.gelato img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(94,30,11,.28))}
+.intro{position:absolute;z-index:5;left:0;right:0;top:clamp(100px,14%,140px);display:grid;justify-items:center;gap:14px;text-align:center;padding-inline:var(--gl) var(--gr);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.intro h2{font-size:clamp(2.3rem,5.4vw,4.2rem)}
+.intro p{font:400 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.burst .intro{opacity:0;transform:translateY(-20px);pointer-events:none}
+.stage .foot{position:absolute;z-index:6;left:0;right:0;bottom:clamp(28px,6%,64px);opacity:0;translate:0 14px;transition:opacity .8s var(--ease),translate 1s var(--ease);pointer-events:none}
+.stage .foot .l{display:grid;gap:18px;justify-items:start}
+.stage .foot .row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.stage .foot p{font:400 11px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.done .foot{opacity:1;translate:0 0;pointer-events:auto}
+@media (max-width:900px){
+  .stage .foot p,.stage .foot .btn{display:none}
+  .stage .uma{transform:translateX(calc(-50% - 28vw)) rotate(-7deg)}
+  .stage .sabor{transform:translateX(calc(-50% + 18vw)) rotate(-5deg)}
+}
+
+/* selo "Novidade" */
+.stamp{position:absolute;z-index:6;width:clamp(96px,10vw,132px);aspect-ratio:1;border-radius:50%;background:var(--biscuit);color:var(--paper);display:grid;place-items:center;text-align:center;box-shadow:0 18px 30px -16px rgba(94,30,11,.6);transform:rotate(-10deg);pointer-events:none}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.stamp span{font:400 clamp(1rem,1.5vw,1.3rem)/.95 var(--serif)}
+.stage .stamp{left:calc(50% + min(22vh,30vw));top:64%;animation:pop .8s .2s var(--ease) both}
+.board .stamp{right:22px;top:20%;opacity:0;transform:rotate(-10deg) scale(.6);transition:opacity .4s var(--ease),transform .7s var(--ease)}
+.board .stamp.show{opacity:1;transform:rotate(-10deg) scale(1)}
+@keyframes pop{from{transform:rotate(-30deg) scale(.4);opacity:0}}
+@media (max-width:900px){.stage .stamp{left:auto;right:12px;top:58%;width:84px}.stamp span{font-size:.9rem}.board .stamp{width:78px;right:12px;top:24%}}
+
+/* ---------- lançamento ---------- */
+.novo{background:var(--rust);color:var(--peach);position:relative;overflow:hidden;padding-block:clamp(96px,12vw,150px)}
+.novo .ghost{position:absolute;left:0;right:0;top:4%;text-align:center;font:400 min(22vw,300px)/.9 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(249,220,195,.22);white-space:nowrap;pointer-events:none;letter-spacing:-.03em}
+.novo .wrap{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(48px,8vw,110px);align-items:center}
+.novo h2{color:var(--peach)}
+.novo .eyebrow{color:var(--peach);opacity:.75}
+.novo-photo{min-width:0}
+.novo-photo .frame{aspect-ratio:4/5;border-radius:6px 6px 999px 999px;overflow:hidden}
+.novo-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.6s var(--ease)}
+.novo-photo:hover img{transform:scale(1.16)}
+.novo-copy{min-width:0;display:grid;gap:26px}
+.novo-copy > p{max-width:42ch;opacity:.86}
+.layers{list-style:none;margin:0;padding:0}
+.layers li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(249,220,195,.2);align-items:baseline}
+.layers li:last-child{border-bottom:1px solid rgba(249,220,195,.2)}
+.layers span{font:400 10px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+.layers b{font:400 1.2rem/1.3 var(--serif)}
+.novo .actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.novo .note{font:400 10px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+@media (max-width:900px){.novo .wrap{grid-template-columns:1fr}.novo-photo{width:min(380px,88%);justify-self:center}.layers li{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- sabores: pôster interativo ---------- */
+.menu{padding-block:clamp(96px,12vw,150px)}
+.menu .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,90px);align-items:start}
+.menu .wrap > div{min-width:0}
+.menu-head{display:grid;gap:16px;margin-bottom:36px}
+.menu-head p{color:var(--muted);max-width:38ch}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.item button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:38px 1fr auto;gap:0 14px;align-items:baseline;padding:18px 0;cursor:pointer}
+.item button:focus-visible{outline:1.5px solid var(--rust);outline-offset:2px}
+.item .n{font:400 11px/1 var(--sans);letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+.item h3{font-size:clamp(1.4rem,2.2vw,1.85rem);line-height:1.05;transition:transform .5s var(--ease),opacity .3s;opacity:.55}
+.item h3 em{font:400 9px/1 var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--paper);background:var(--biscuit);padding:5px 8px;border-radius:999px;vertical-align:middle;margin-left:10px;position:relative;top:-3px}
+.item .price{font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.item .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.item .more > div{overflow:hidden;padding-left:52px}
+.item .more p{color:var(--muted);font-size:15px;max-width:38ch}
+.item .more .link{margin:12px 0 20px}
+.item.on h3,.item button:hover h3{opacity:1}
+.item.on h3{transform:translateX(6px)}
+.item.on .more{grid-template-rows:1fr}
+.board{position:sticky;top:96px;height:min(78vh,720px);min-height:520px;border-radius:999px 999px 8px 8px;background:var(--pbg,var(--peach));transition:background-color .9s var(--ease)}
+.board .mega{top:13%;line-height:.84;transition:opacity .35s var(--ease),transform .6s var(--ease)}
+.board .mega.out{opacity:0;transform:translateY(-14px)}
+.board .mega span{display:block}
+.m{position:absolute;z-index:3;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .5s var(--ease),transform .9s var(--ease);pointer-events:none}
+.m.on{opacity:1;transform:none}
+.m.cutm{left:50%;bottom:0;height:74%;translate:-50% 0;filter:drop-shadow(0 34px 34px rgba(94,30,11,.26))}
+.m.arch{left:50%;bottom:9%;width:min(50%,290px);aspect-ratio:3/4;translate:-50% 0;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 40px 60px -34px rgba(94,30,11,.55)}
+.m.arch img{width:100%;height:100%;object-fit:cover}
+.m.blank{display:grid;place-items:center;background:var(--rust)}
+.m.blank svg{width:46%;height:auto;aspect-ratio:1;color:var(--peach)}
+.board .cap{position:absolute;z-index:5;left:0;right:0;bottom:20px;display:flex;justify-content:space-between;padding-inline:28px;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust-deep);font-variant-numeric:tabular-nums}
+.chips,.pinfo{display:none}
+@media (max-width:900px){
+  .menu .wrap{grid-template-columns:1fr;gap:0}
+  .items{display:none}
+  .menu-head{margin-bottom:22px}
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gr)) 18px calc(-1 * var(--gl));padding:2px var(--gr) 4px var(--gl);scroll-snap-type:x proximity}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;scroll-snap-align:start;font:400 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--rust-deep);cursor:pointer;transition:all .3s}
+  .chips button[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+  .board{position:relative;top:0;height:min(68svh,560px);min-height:440px}
+  .pinfo{display:grid;gap:12px;padding-top:22px}
+  .pinfo h3{font-size:1.9rem}
+  .pinfo p{color:var(--muted);font-size:15px}
+  .pinfo .row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px}
+  .pinfo .price{font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+}
+
+/* ---------- feito à mão ---------- */
+.craft{background:var(--peach)}
+.craft-stage{height:clamp(620px,92svh,900px);background:radial-gradient(45% 45% at 50% 60%,rgba(255,250,245,.7) 0%,transparent 70%),var(--peach)}
+.craft .mega{top:10%}
+.craft .cut{height:min(56%,104vw);translate:-50% var(--py,0px)}
+.tagx{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;font:600 clamp(1.4rem,2.4vw,2.1rem)/1 var(--hand);color:var(--rust);opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.tagx svg{width:clamp(38px,5vw,64px);height:32px;flex:none;color:var(--rust)}
+.tagx.l{right:calc(50% + min(14vw,170px));text-align:right}
+.tagx.r{left:calc(50% + min(14vw,170px))}
+.tagx.a{top:46%}.tagx.b{top:50%}.tagx.c{top:68%}.tagx.d{top:72%}
+.tagx.r svg{order:-1}
+.seen .tagx{opacity:1;transform:none}
+.seen .tagx.b{transition-delay:.15s}.seen .tagx.c{transition-delay:.3s}.seen .tagx.d{transition-delay:.45s}
+.craft-copy{display:grid;justify-items:center;text-align:center;gap:20px;padding-block:0 clamp(90px,11vw,140px)}
+.craft-copy p{max-width:46ch;color:var(--rust-deep)}
+@media (max-width:700px){
+  .tagx{font-size:1.2rem}
+  .tagx svg{display:none}
+  .tagx.l{right:auto;left:16px;text-align:left}
+  .tagx.r{left:auto;right:16px;text-align:right}
+  .tagx.a,.tagx.b{top:27%}.tagx.c,.tagx.d{top:36%}
+  .tagx.l,.tagx.r{max-width:44%}
+  .craft .cut{height:min(54%,100vw)}
+}
+
+/* ---------- eventos ---------- */
+.events{background:var(--cream)}
+.events-stage{padding-block:clamp(96px,12vw,150px)}
+.events .mega{top:50%;margin-top:-.45em;color:#EEDCCB;text-align:left;left:2%}
+.events .wrap{position:relative;z-index:3;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(48px,7vw,100px);align-items:center}
+.events-photo{min-width:0;justify-self:center;width:min(380px,100%)}
+.events-photo .frame{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 50px 80px -46px rgba(94,30,11,.55)}
+.events-photo img{width:100%;height:100%;object-fit:cover}
+.events-copy{min-width:0;display:grid;gap:24px;justify-items:start}
+.events-copy > p{max-width:44ch;color:var(--muted)}
+.uses{display:flex;flex-wrap:wrap;gap:8px}
+.uses span{font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rust-deep);padding:9px 12px;border:1px solid var(--line);border-radius:999px}
+@media (max-width:900px){.events .wrap{grid-template-columns:1fr}.events .mega{top:8%;margin-top:0;left:0}}
+
+/* ---------- pedido ---------- */
+.order{background:var(--rust);color:var(--peach);text-align:center}
+.order-stage{padding-block:clamp(110px,14vw,180px)}
+.order .mega{top:50%;margin-top:-.45em;color:transparent;-webkit-text-stroke:1px rgba(249,220,195,.28)}
+.order .wrap{position:relative;z-index:3;display:grid;justify-items:center;gap:24px}
+.order h2{color:var(--peach);font-size:clamp(2.6rem,7vw,5.4rem)}
+.order p{max-width:42ch;opacity:.82}
+.phone{font:400 clamp(1.5rem,3.2vw,2rem)/1 var(--serif);user-select:all;font-variant-numeric:tabular-nums}
+.order .link{color:var(--peach)}
+
+footer{background:var(--rust-deep);color:var(--peach)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:30px 100px;font-size:13px;letter-spacing:.04em}
+footer a{color:var(--peach);text-decoration:none;opacity:.8}
+footer a:hover{opacity:1}
+
+.fab{opacity:0;pointer-events:none;scale:.8;transition:opacity .4s var(--ease),scale .5s var(--ease),transform .35s var(--ease)}
+.fab.on{opacity:1;pointer-events:auto;scale:1}
+.fab{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:45;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--rust);color:var(--paper);box-shadow:0 14px 28px -12px rgba(94,30,11,.55);transition:transform .35s var(--ease)}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:24px;height:24px}
+
+.rv{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+
+/* ================= natal ================= */
+.natal{--gold:#E7C077;background:radial-gradient(70% 60% at 20% 30%,#7E2A08 0%,transparent 70%),#3A0E02;color:var(--peach);position:relative;overflow:hidden;padding-block:clamp(96px,12vw,150px)}
+.natal .ghost{position:absolute;left:0;right:0;bottom:-4%;text-align:center;font:400 min(26vw,360px)/.9 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(231,192,119,.18);white-space:nowrap;pointer-events:none;letter-spacing:-.03em}
+.natal .lights i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px 6px rgba(231,192,119,.45);opacity:.2;animation:twinkle 3.2s ease-in-out infinite}
+.natal .lights i:nth-child(1){left:6%;top:12%}.natal .lights i:nth-child(2){left:18%;top:6%;animation-delay:.6s}.natal .lights i:nth-child(3){left:34%;top:14%;animation-delay:1.2s}
+.natal .lights i:nth-child(4){left:52%;top:5%;animation-delay:.3s}.natal .lights i:nth-child(5){left:68%;top:11%;animation-delay:1.8s}.natal .lights i:nth-child(6){left:84%;top:7%;animation-delay:.9s}
+.natal .lights i:nth-child(7){left:94%;top:30%;animation-delay:2.2s}.natal .lights i:nth-child(8){left:3%;top:48%;animation-delay:1.5s}.natal .lights i:nth-child(9){left:46%;top:92%;animation-delay:.4s}
+.natal .lights i:nth-child(10){left:76%;top:88%;animation-delay:2.6s}.natal .lights i:nth-child(11){left:90%;top:62%;animation-delay:1s}.natal .lights i:nth-child(12){left:12%;top:84%;animation-delay:2s}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.4)}}
+.natal .wrap{position:relative;display:grid;gap:clamp(36px,5vw,56px)}
+.natal-head{position:relative;display:grid;gap:20px;max-width:720px;margin-inline:auto;text-align:center;justify-items:center}
+.natal-head > p{max-width:46ch;opacity:.86}
+.natal .seal{position:absolute;right:-150px;top:10px;width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--gold);color:#3A0E02;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;transform:rotate(-10deg);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+.natal .seal b{display:block;font:400 2.1rem/1 var(--serif);letter-spacing:0;margin-bottom:4px}
+.natal .eyebrow{color:var(--gold)}
+.natal h2{color:var(--peach)}
+.natal h2 em{font-style:italic;color:var(--gold)}
+.gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);max-width:880px;width:100%;margin-inline:auto}
+.gifts li{min-width:0;display:grid;gap:18px}
+.gifts .ph{border-radius:14px;overflow:hidden;background:#2A0A01;box-shadow:0 40px 70px -40px rgba(0,0,0,.8);outline:1px solid rgba(231,192,119,.3);outline-offset:8px}
+.gifts .ph img{display:block;width:100%;height:auto}
+.gifts .tx{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:6px}
+.gifts b{display:block;font:400 1.35rem/1.15 var(--serif)}
+.gifts span{display:block;font-size:.9rem;opacity:.7;margin-top:4px}
+.gifts strong{font:400 2.4rem/1 var(--serif);color:var(--gold);white-space:nowrap}
+.gifts strong small{font:400 .9rem/1 var(--sans);margin-right:4px;vertical-align:.9em}
+.gifts strong sup{font-size:.9rem;vertical-align:.95em}
+.natal .actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;text-align:left}
+.natal .note{font:400 10px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#3A0E02}
+.btn.gold:hover{background:var(--paper);border-color:var(--paper)}
+@media (max-width:900px){
+  .gifts{grid-template-columns:1fr;gap:40px}
+  .natal .seal{right:0;top:-10px;width:84px}
+  .natal .seal b{font-size:1.5rem}
+  .natal-head{padding-top:70px}
+  .natal .seal{right:auto;left:50%;top:-24px;translate:-50% 0}
+  .gifts b{font-size:1.15rem}
+  .gifts strong{font-size:2rem}
+}
+/* ================= por dentro (vídeos) ================= */
+.inside{background:var(--cream);padding-block:clamp(96px,12vw,150px)}
+.inside-head{display:grid;gap:18px;justify-items:center;text-align:center;max-width:640px;margin:0 auto clamp(40px,5vw,64px)}
+.inside-head p{color:var(--muted);max-width:40ch}
+.inside h2 em{font-style:italic;color:var(--biscuit)}
+.reels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.reels li{min-width:0}
+.reels li:nth-child(even){transform:translateY(48px)}
+.reels figure{margin:0;position:relative;border-radius:999px 999px 14px 14px;overflow:hidden;aspect-ratio:9/16;background:#3B1A0E;box-shadow:0 40px 60px -36px rgba(94,30,11,.55)}
+.reels video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reels figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;background:linear-gradient(to top,rgba(43,14,4,.78),transparent);color:var(--paper);font:400 1.05rem/1.15 var(--serif)}
+.reels figcaption span{display:block;font:400 10px/1 var(--sans);letter-spacing:.24em;opacity:.75;margin-bottom:6px}
+@media (max-width:900px){
+  .reels{grid-template-columns:1fr 1fr;gap:12px}
+  .reels li:nth-child(even){transform:translateY(36px)}
+  .reels figure{border-radius:999px 999px 10px 10px}
+  .reels figcaption{padding:36px 12px 12px;font-size:.92rem}
+}
+/* ================= celular: mais limpo e imersivo ================= */
+.hand-m,.bnav,.craft-tags{display:none}
+.claims li.dup{display:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (max-width:900px){
+  .hero-stage{height:max(640px,100svh)}
+  .hero .mega{top:calc(72px + 2%)}
+  /* gelato inteiro: menor e apoiado logo acima do bloco do botão */
+  .hero .cut{height:min(calc(100% - var(--hui,230px) - 190px),100vw);bottom:calc(var(--hui,230px) - 18px)}
+  .hero .cut{translate:calc(-50% + var(--mx,0) * 16px) calc(var(--my,0) * 10px + var(--py,0px));rotate:calc(var(--mx,0) * 4deg);transform-origin:50% 90%}
+  .hero .note{display:none}
+  .hero-ui{position:absolute;z-index:6;left:0;right:0;bottom:0;padding-block:34px calc(26px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(240,228,205,0) 0%,#F0E4CD 30px)}
+  .hero-ui .wrap{flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .hero-ui .l{justify-items:center;gap:14px;max-width:none}
+  .hero-ui .l p,.hero-ui .r .link,.hero-ui .r .where{display:none}
+  .hero-ui .r{justify-items:center;text-align:center;margin:0}
+  .hand-m{display:block;font-size:1.75rem;color:#5A3424;transform:rotate(-4deg)}
+
+  .novo-photo{display:none}
+  .novo .ghost{top:2%}
+
+  .menu{padding-block:80px 90px}
+  .chips{margin:18px calc(-1 * var(--gr)) 0 calc(-1 * var(--gl))}
+  .board{height:min(72svh,600px)}
+  .board .cap{justify-content:center;align-items:center;gap:18px;bottom:14px}
+  #bcat{display:none}
+  .bnav{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,250,245,.75);color:var(--rust);font:400 24px/1 var(--serif);cursor:pointer;padding:0 0 3px}
+
+  .events .mega{top:2%;left:0;margin-top:0;text-align:center}
+  .events-stage{padding-top:clamp(120px,24vw,160px)}
+  .events-photo{width:min(300px,78%)}
+  .order .mega{top:3%;margin-top:0}
+}
+@media (max-width:700px){
+  .claims{overflow:hidden}
+  .claims ul.wrap{flex-wrap:nowrap;justify-content:flex-start;width:max-content;max-width:none;margin:0;gap:0;padding-inline:0;animation:slide 26s linear infinite}
+  .claims li,.claims li.dup{display:flex;white-space:nowrap}
+  .claims li::before,.claims li+li::before{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--biscuit);margin:0 26px}
+  .tagx{display:none}
+  .craft-stage{height:max(560px,82svh)}
+  .craft .cut{height:min(66%,120vw)}
+  .craft-tags{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;list-style:none;margin:6px 0 0;padding:0;width:100%;text-align:left}
+  .craft-tags li{padding:12px 0;border-top:1px solid var(--line);font:400 14px/1.3 var(--sans);color:var(--rust-deep);display:flex;gap:8px;align-items:baseline}
+  .craft-tags li::before{content:"sem";font:600 1.2rem/1 var(--hand);color:var(--rust)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="seal" viewBox="0 0 200 200">
+      <path id="sealPath" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/>
+      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text font-family="Jost, Futura, sans-serif" font-size="17" font-weight="400" letter-spacing="5.2" fill="currentColor"><textPath href="#sealPath">SEVERO’S GOURMET • SEVERO’S GOURMET •</textPath></text>
+      <text x="100" y="128" text-anchor="middle" font-family="Gloock, Didot, Georgia, serif" font-size="84" fill="currentColor">S</text>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.42 1.3-1.96 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.1-1.47-1.1-2.8s.7-1.99.95-2.26c.24-.27.53-.34.71-.34l.51.01c.16.01.38-.06.6.46.23.54.77 1.87.84 2 .07.14.11.29.02.47-.09.18-.14.29-.27.45-.14.16-.29.35-.41.47-.14.14-.28.28-.12.55.16.27.7 1.16 1.51 1.88 1.04.93 1.91 1.21 2.18 1.35.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
+    <symbol id="stampRing" viewBox="0 0 200 200">
+      <path id="stampPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" fill="none"/>
+      <text font-family="Jost, Futura, sans-serif" font-size="15" font-weight="500" fill="currentColor"><textPath href="#stampPath" textLength="486" lengthAdjust="spacing">NOVIDADE • GELATO DE BISCOFF • NOVIDADE • </textPath></text>
+    </symbol>
+    <symbol id="curl" viewBox="0 0 64 32"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2 10c14-8 30-8 44 4 4 3 8 8 12 14M58 28l-1-9M58 28l-8-3"/></symbol>
+  </defs>
+</svg>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="#topo" aria-label="Severo’s Gourmet, início">
+      <span class="logo" aria-hidden="true"></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#novidade">Novidade<sup>●</sup></a>
+      <a href="#natal">Natal</a>
+      <a href="#sabores">Sabores</a>
+      <a href="#artesanal">Feito à mão</a>
+      <a href="#eventos">Eventos</a>
+    </nav>
+    <a class="btn sm" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Pedir</a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- ABERTURA -->
+  <div class="hero" id="hero">
+    <div class="poster hero-stage" id="heroStage">
+      <canvas class="cv back"></canvas>
+      <p class="mega sans" id="heroMega" aria-hidden="true"><span>GELATO</span><span>GELATO</span><span>GELATO</span></p>
+      <img class="cut" id="heroCut" src="img/doce-de-leite-recorte.png" alt="Gelato de doce de leite com cobertura branca e crocante, mordido, segurado na mão" width="344" height="492" fetchpriority="high">
+      <canvas class="cv front"></canvas>
+      <div class="note" aria-hidden="true">
+        <span class="hw">100%<br>artesanal</span>
+        <svg viewBox="0 0 130 70"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M124 46c-6 16-26 20-32 6-5-12 8-24 16-12 7 11-6 26-26 24-24-2-46-20-60-44M22 20l-2 13M22 20l12 4"/></svg>
+      </div>
+      <h1 class="sr">Severo’s Gourmet, gelato artesanal no palito</h1>
+    </div>
+    <div class="hero-ui">
+      <div class="wrap">
+        <div class="l">
+          <span class="hw hand-m" aria-hidden="true">100% artesanal</span>
+          <p>Gelato artesanal no palito, croissant gelado e brownie 63% cacau. Você merece o melhor.</p>
+          <div><a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Pedir no WhatsApp</a></div>
+        </div>
+        <div class="r">
+          <a class="launch" href="#novidade"><b>Novo</b><span>Gelato de Biscoff</span></a>
+          <a class="link" href="#sabores">Ver sabores<svg><use href="#arrow"/></svg></a>
+          <span class="where">Paulista · Olinda e região</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="claims" aria-label="Nossos compromissos">
+    <ul class="wrap"><li>100% artesanal</li><li>sem glucose</li><li>sem liga neutra</li><li>sem gordura hidrogenada</li><li>sem gordura vegetal</li></ul>
+  </div>
+
+  <!-- A EXPLOSÃO -->
+  <section class="poster stage" id="novidade" aria-label="Novidade: Gelato de Biscoff">
+    <div class="glow" id="glow"></div>
+    <canvas class="cv back"></canvas>
+    <p class="mega" aria-hidden="true"><span>e</span><span>x</span><span>p</span><span>l</span><span>o</span><span>s</span><span>ã</span><span>o</span></p>
+    <span class="hw uma" aria-hidden="true">Uma</span>
+    <button class="gelato" id="gelato" type="button" aria-label="Morder o Gelato de Biscoff"><img src="img/biscoito-recorte.png" alt="" width="634" height="1000"></button>
+    <canvas class="cv front"></canvas>
+    <span class="hw sabor" aria-hidden="true">de sabor!</span>
+    <div class="stamp" aria-hidden="true"><svg><use href="#stampRing"/></svg><span>Novo<br>sabor</span></div>
+    <div class="intro">
+      <span class="eyebrow">Novidade</span>
+      <h2>Gelato de Biscoff</h2>
+      <p>Toque no gelato</p>
+    </div>
+    <div class="foot">
+      <div class="wrap">
+        <div class="l">
+          <p>Gelato de Biscoff<br>novo na Severo’s</p>
+          <div class="row">
+            <a class="btn" href="#biscoito">Conhecer o sabor</a>
+            <button class="link" type="button" id="replay"><svg><use href="#replay"/></svg>Ver de novo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite" id="live"></p>
+  </section>
+
+  <!-- LANÇAMENTO -->
+  <section class="novo" id="biscoito">
+    <div class="ghost" aria-hidden="true">biscoff</div>
+    <div class="wrap">
+      <div class="novo-photo rv"><div class="frame"><img src="img/biscoito.jpg" alt="Close do gelato de Biscoff com um biscoito inteiro dentro do gelato" loading="lazy"></div></div>
+      <div class="novo-copy rv">
+        <span class="eyebrow">O lançamento</span>
+        <h2>Gelato de Biscoff</h2>
+        <p>O encontro entre cremosidade e crocância. Gelato artesanal com pedaços do biscoito Biscoff caramelizado e um biscoito inteiro escondido lá dentro.</p>
+        <ul class="layers">
+          <li><span>Por fora</span><b>Gelato cremoso, feito à mão</b></li>
+          <li><span>Por dentro</span><b>Um Biscoff inteiro</b></li>
+          <li><span>Em cada mordida</span><b>Farelos crocantes de Biscoff</b></li>
+        </ul>
+        <div class="actions">
+          <a class="btn light" data-wa="Olá! Quero provar o novo Gelato de Biscoff da Severo’s. Vim pelo site." href="#"><svg><use href="#wa"/></svg>Quero provar</a>
+          <span class="note" id="bisc-price">Preço sob consulta</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATAL -->
+  <section class="natal" id="natal" aria-label="Natal Severo’s: caixinhas de brownie">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ghost" aria-hidden="true">natal</div>
+    <div class="wrap">
+      <div class="natal-head rv">
+        <span class="eyebrow">Edição de Natal</span>
+        <h2>Neste Natal, presenteie com <em>sabor e carinho</em></h2>
+        <p>Brownies artesanais feitos com chocolate 63% cacau, em caixinhas de presente prontas para entregar.</p>
+        <span class="seal" aria-hidden="true"><b>63%</b>cacau</span>
+      </div>
+      <ul class="gifts">
+        <li class="rv">
+          <div class="ph"><img src="img/natal-brownie-bits.jpg" alt="Caixinha de Natal aberta com 1 brownie e 3 bits de brownie" width="670" height="740" loading="lazy"></div>
+          <div class="tx"><div><b>Caixinha com 1 brownie + 3 bits</b><span>O brownie e três bolinhas de brownie</span></div><strong><small>R$</small>15<sup>,00</sup></strong></div>
+        </li>
+        <li class="rv">
+          <div class="ph"><img src="img/natal-brownie.jpg" alt="Caixinha de Natal aberta com 1 brownie" width="600" height="690" loading="lazy"></div>
+          <div class="tx"><div><b>Caixinha com 1 brownie</b><span>Um brownie inteiro, embalado para presente</span></div><strong><small>R$</small>10<sup>,00</sup></strong></div>
+        </li>
+      </ul>
+      <div class="actions rv">
+        <a class="btn gold" data-num="encomendas" data-wa="Olá, Luciano! Vi no site e quero encomendar caixinhas de brownie de Natal." href="#"><svg><use href="#wa"/></svg>Encomendar</a>
+        <span class="note">Encomendas com Luciano · (81) 9 9706-1481<br>Aceitamos grandes quantidades para empresas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SABORES -->
+  <section class="menu" id="sabores">
+    <div class="wrap">
+      <div>
+        <div class="menu-head rv">
+          <span class="eyebrow">Sabores</span>
+          <h2>O cardápio</h2>
+          <p>Escolha um sabor para ver de perto. O pedido chega pronto no nosso WhatsApp.</p>
+        </div>
+        <ol class="items" id="items"></ol>
+      </div>
+      <div>
+        <div class="poster board" id="board">
+          <canvas class="cv back"></canvas>
+          <p class="mega" id="bname" aria-hidden="true"></p>
+          <div id="bmedia"></div>
+          <canvas class="cv front"></canvas>
+          <div class="cap"><button class="bnav" id="bprev" type="button" aria-label="Sabor anterior">‹</button><span id="bnum"></span><span id="bcat"></span><button class="bnav" id="bnext" type="button" aria-label="Próximo sabor">›</button></div>
+          <div class="stamp" id="bstamp" aria-hidden="true"><svg><use href="#stampRing"/></svg><span>Novo<br>sabor</span></div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Escolher sabor"></div>
+        <div class="pinfo" id="pinfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR DENTRO: vídeos -->
+  <section class="inside" id="por-dentro" aria-label="Por dentro dos gelatos">
+    <div class="wrap">
+      <div class="inside-head rv">
+        <span class="eyebrow">Por dentro</span>
+        <h2>Corta que tem <em>recheio</em></h2>
+        <p>Cada palito esconde uma surpresa. Veja o que tem dentro antes de pedir.</p>
+      </div>
+      <ul class="reels">
+        <li class="rv"><figure><video src="video/bolo-de-rolo.mp4" poster="video/bolo-de-rolo.jpg" muted loop playsinline preload="none" aria-label="Gelato de Bolo de rolo com queijo sendo cortado ao meio"></video><figcaption><span>01</span>Bolo de rolo com queijo</figcaption></figure></li>
+        <li class="rv"><figure><video src="video/ninho-nutella.mp4" poster="video/ninho-nutella.jpg" muted loop playsinline preload="none" aria-label="Gelato de Ninho com Nutella sendo cortado ao meio"></video><figcaption><span>02</span>Ninho com Nutella</figcaption></figure></li>
+        <li class="rv"><figure><video src="video/doce-pacoca.mp4" poster="video/doce-pacoca.jpg" muted loop playsinline preload="none" aria-label="Gelato de Doce de leite com paçoca sendo cortado ao meio"></video><figcaption><span>03</span>Doce de leite com paçoca</figcaption></figure></li>
+        <li class="rv"><figure><video src="video/pistache.mp4" poster="video/pistache.jpg" muted loop playsinline preload="none" aria-label="Gelato de Pistache sendo cortado ao meio"></video><figcaption><span>04</span>Pistache</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FEITO À MÃO -->
+  <section class="craft" id="artesanal">
+    <div class="poster craft-stage" id="craftStage">
+      <canvas class="cv back"></canvas>
+      <p class="mega" data-fit=".94,.3" data-fit-m=".92,.2" aria-hidden="true">artesanal</p>
+      <img class="cut float" src="img/caramelo-recorte.png" alt="Gelato no palito coberto de caramelo e amendoim, segurado na mão" width="393" height="507" loading="lazy">
+      <canvas class="cv front"></canvas>
+      <span class="tagx l a">sem liga neutra<svg><use href="#curl"/></svg></span>
+      <span class="tagx r b"><svg style="transform:scaleX(-1)"><use href="#curl"/></svg>sem glucose</span>
+      <span class="tagx l c">sem gordura hidrogenada<svg style="transform:scaleY(-1)"><use href="#curl"/></svg></span>
+      <span class="tagx r d"><svg style="transform:scale(-1,-1)"><use href="#curl"/></svg>sem gordura vegetal</span>
+    </div>
+    <div class="wrap craft-copy rv">
+      <span class="eyebrow">Feito à mão</span>
+      <h2>Só o que precisa estar ali</h2>
+      <p>Cada palito é produzido por nós, em pequenos lotes, com ingredientes de verdade. A cremosidade vem da receita, não de aditivo.</p>
+      <ul class="craft-tags"><li>glucose</li><li>liga neutra</li><li>gordura hidrogenada</li><li>gordura vegetal</li></ul>
+    </div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section class="events" id="eventos">
+    <div class="poster events-stage" id="eventsStage">
+      <canvas class="cv back"></canvas>
+      <p class="mega" data-fit=".6,.5" data-fit-m=".9,.16" aria-hidden="true">festa</p>
+      <div class="wrap">
+        <div class="events-photo rv"><div class="frame"><img src="img/eventos.jpg" alt="Equipe Severo’s com camiseta da marca servindo gelato em um evento" loading="lazy"></div></div>
+        <div class="events-copy rv">
+          <span class="eyebrow">Eventos</span>
+          <h2>Severo’s na sua festa</h2>
+          <p>Levamos gelato no palito para aniversários, casamentos, eventos corporativos e confraternizações. Conte a data, o local e o número de convidados que a gente monta a proposta.</p>
+          <span class="uses"><span>Aniversários</span><span>Casamentos</span><span>Corporativo</span><span>Confraternizações</span></span>
+          <a class="btn" data-wa="Olá! Quero um orçamento da Severo’s para um evento. Data: ___ · Local: ___ · Convidados: ___" href="#"><svg><use href="#wa"/></svg>Pedir orçamento</a>
+        </div>
+      </div>
+      <canvas class="cv front"></canvas>
+    </div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section class="order" id="pedir">
+    <div class="poster order-stage" id="orderStage">
+      <canvas class="cv back"></canvas>
+      <p class="mega" data-fit=".96,.5" data-fit-m=".92,.13" aria-hidden="true">Severo’s</p>
+      <div class="wrap rv">
+        <span class="logo" style="width:min(260px,62vw);margin:0 auto 18px;color:var(--peach)" aria-hidden="true"></span>
+        <h2>Você merece Severo’s</h2>
+        <p>Pedidos pelo WhatsApp. Atendemos Paulista, Olinda e região.</p>
+        <a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+        <span class="phone" id="phone">(81) 98196-2601</span>
+        <button class="link" type="button" id="copy">Copiar número</button>
+      </div>
+      <canvas class="cv front"></canvas>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:16px"><span class="logo" style="height:30px" aria-hidden="true"></span>Paulista · Olinda e região</span>
+    <a href="https://www.instagram.com/severos_gourmet/" target="_blank" rel="noopener">@severos_gourmet</a>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#" aria-label="Pedir no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+/* ============================ EDITE AQUI ============================
+   price: null mostra "Sob consulta". Quando tiver, coloque o valor (ex.: 14).
+   media: "cut" = gelato recortado · "photo" = foto em arco · "none" = selo da marca
+   bg: cor de fundo do pôster · pal: cores dos pedacinhos (veja PALETTES)
+   bite: onde fica a mordida no recorte [x inicial, x final, y inicial, y final], de 0 a 1 */
+const WHATSAPP = "5581981962601";
+const WHATSAPP_ENCOMENDAS = "5581997061481";   // Luciano: encomendas de Natal e eventos
+const PRODUCTS = [
+  { cat:"Gelato", name:"Biscoff", isNew:true, price:null, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
+    desc:"Gelato cremoso com pedaços de Biscoff caramelizado e um biscoito inteiro por dentro." },
+  { cat:"Gelato", name:"Supermaltine", price:null, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
+    desc:"Gelato de chocolate com creme de Ovomaltine por dentro, banhado em chocolate." },
+  { cat:"Gelato", name:"Morango com ninho", price:null, media:"photo", img:"img/morango-ninho.jpg", bg:"#F7E1DC", pal:"morango",
+    desc:"Gelato de leite Ninho com recheio de morango e cobertura branca." },
+  { cat:"Gelato", name:"Ninho com Nutella", price:null, media:"photo", img:"img/ninho-nutella.jpg", bg:"#F5EBDD", pal:"ninhoNutella",
+    desc:"Gelato de leite Ninho com Nutella por dentro e cobertura branca." },
+  { cat:"Gelato", name:"Oreo com Nutella", price:null, media:"none", bg:"#ECE6E2", pal:"oreo",
+    desc:"Gelato com pedaços de Oreo e Nutella." },
+  { cat:"Gelato", name:"Tortinha de maracujá", price:null, media:"photo", img:"img/maracuja.jpg", bg:"#F8E9C4", pal:"maracuja",
+    desc:"Inspirado na torta de maracujá: gelato cremoso de maracujá com cobertura branca." },
+  { cat:"Gelato", name:"Tortinha de limão", price:null, media:"photo", img:"img/limao.jpg", bg:"#EEF0D2", pal:"limao",
+    desc:"Inspirado na torta de limão: gelato cremoso, cobertura branca e raspas de limão por cima." },
+  { cat:"Gelato", name:"Bolo de rolo com queijo", price:null, media:"photo", img:"img/bolo-de-rolo.jpg", bg:"#F5E4CC", pal:"boloRolo",
+    desc:"O clássico pernambucano no palito: bolo de rolo com queijo parmesão e cobertura branca." },
+  { cat:"Gelato", name:"Pistache", price:null, media:"photo", img:"img/pistache-ensaio.jpg", bg:"#EDE9D3", pal:"pistache",
+    desc:"Gelato de pistache com cobertura de pistache e pedaços crocantes." },
+  { cat:"Gelato", name:"Ferrero Rocher", price:null, media:"none", bg:"#F2E2C8", pal:"ferrero",
+    desc:"Chocolate, avelã e crocante, inspirado no Ferrero Rocher." },
+  { cat:"Gelato", name:"Duo", price:null, media:"none", bg:"#EFE3D6", pal:"duo",
+    desc:"Dois sabores no mesmo palito: Nutella e Ninho." },
+  { cat:"Gelato", name:"Caramelo crocante", price:null, media:"cut", img:"img/caramelo-recorte.png", bite:[.25,.85,0,.14], bg:"#F3DFC6", pal:"caramelo",
+    desc:"Banhado em cobertura de caramelo com pedaços crocantes de amendoim." },
+  { cat:"Gelato", name:"Doce de leite", price:null, media:"cut", img:"img/doce-de-leite-recorte.png", bite:[.45,.85,0,.14], bg:"#F7EEDD", pal:"doce",
+    desc:"Cobertura branca com crocante e um coração de doce de leite na primeira mordida." },
+  { cat:"Gelato", name:"Gotas de chocolate", price:null, media:"photo", img:"img/gotas-chocolate.jpg", bg:"#F4EBDD", pal:"gotas",
+    desc:"Base cremosa de leite com gotas de chocolate e cobertura branca." },
+  { cat:"Croissant gelado", name:"Croissant gelado", price:null, media:"none", bg:"#F6E3C6", pal:"croissant",
+    desc:"Croissant amanteigado recheado com gelato. Crocante por fora, gelado por dentro." },
+  { cat:"Brownie", name:"Brownie 63% cacau", price:null, media:"photo", img:"img/brownie.jpg", bg:"#EFDCCD", pal:"brownie",
+    desc:"Brownie denso de chocolate 63% cacau, úmido por dentro e com casquinha por cima." }
+];
+/* ==================================================================== */
+
+/* Como cada sabor explode: mode = movimento, mix = pedacinhos (formato, cores e quantidade) */
+const PALETTES = {
+  biscoito:  { mode:"burst", hi:"#F3C99A", sp:"#6E3512",
+               mix:[{ s:"crumb", w:1, c:["#C27A3A","#A85E25","#D89A57","#8E4A1C","#E2B07A","#B36B2E","#9C5320"] }] },
+  caramelo:  { mode:"burst", grav:70, hi:"#FBE3BE", sp:"#8A4B1C",
+               mix:[{ s:"drop", w:.45, c:["#C9813A","#B06A25","#E0A257","#A35E1E"] }, { s:"nut", w:.55, c:["#E6C08A","#D9A86A","#C99555","#F0D3A4"] }] },
+  doce:      { mode:"ring", hi:"#FFFFFF", sp:"#A5652A",
+               mix:[{ s:"shard", w:.5, c:["#F7F0DC","#EFE4C8","#FFF8E8","#E8DCBC"] }, { s:"drop", w:.3, c:["#C47A2C","#D9963F","#B86C22"] }, { s:"nut", w:.2, c:["#E3C08E","#D9AE77"] }] },
+  ovomaltine:{ mode:"burst", grav:50, hi:"#EBC48E", sp:"#4A2416",
+               mix:[{ s:"ball", w:.55, c:["#C08A4E","#D7A464","#A8733D","#E0B678"] }, { s:"shard", w:.45, c:["#4A2416","#6B3A22","#3A1B10"] }] },
+  gotas:     { mode:"rain", hi:"#8A6A54", sp:"#1C0F0A",
+               mix:[{ s:"chip", w:.8, c:["#2E1A12","#3B2216","#4A2A1C"] }, { s:"crumb", w:.2, c:["#F3E7CF","#E9D9BA"] }] },
+  pistache:  { mode:"swirl", drag:1.6, hi:"#E3E6A8", sp:"#4E5722",
+               mix:[{ s:"nut", w:.6, c:["#9AA552","#7E8A3A","#B5B865","#6C7830"] }, { s:"shard", w:.4, c:["#C4C77A","#E6D7A8","#A9B35E"] }] },
+  croissant: { mode:"flutter", grav:34, drag:3.2, flutter:90, hi:"#FFE7B8", sp:"#8A5320",
+               mix:[{ s:"flake", w:1, c:["#E0A85A","#C7822F","#F2CF8E","#D69443","#B06E26"] }] },
+  brownie:   { mode:"cloud", grav:18, drag:2.6, hi:"#9B6A4C", sp:"#1A0C07",
+               mix:[{ s:"dust", w:.6, c:["#3A1D12","#5A2E1B","#7A4428"] }, { s:"cube", w:.4, c:["#2A140C","#3A1D12","#5A2E1B","#4A2416"] }] },
+  morango:   { mode:"ring", hi:"#FFE3E6", sp:"#8E1B2A",
+               mix:[{ s:"drop", w:.45, c:["#D7263D","#B81D33","#E8475B","#C2203A"] }, { s:"dust", w:.35, c:["#FFFFFF","#FBF4EA","#F5EBDD"] }, { s:"shard", w:.2, c:["#FFF8EE","#F3E7D3"] }] },
+  ninhoNutella:{ mode:"swirl", drag:1.8, hi:"#FFFFFF", sp:"#3B1E12",
+               mix:[{ s:"dust", w:.45, c:["#FFFFFF","#FBF4EA","#F3E9D8"] }, { s:"drop", w:.35, c:["#4A2416","#5C2E1A","#3B1E12"] }, { s:"shard", w:.2, c:["#FFF8EE","#EFE2CC"] }] },
+  oreo:      { mode:"burst", grav:60, hi:"#6B6B6B", sp:"#0E0E10",
+               mix:[{ s:"crumb", w:.6, c:["#1B1B1F","#2A2A2E","#121215","#33302E"] }, { s:"shard", w:.25, c:["#F7F5F0","#EDEAE3"] }, { s:"drop", w:.15, c:["#4A2416","#3B1E12"] }] },
+  ferrero:   { mode:"burst", grav:50, hi:"#FFE6A6", sp:"#4A2416",
+               mix:[{ s:"ball", w:.35, c:["#8A5A2B","#A0692F","#6E4420"] }, { s:"nut", w:.35, c:["#C99555","#B9824A","#DDB07A"] }, { s:"shard", w:.3, c:["#E2B84A","#C9A03A","#F1D27A"] }] },
+  duo:       { mode:"rain", hi:"#FFF3DC", sp:"#2A140C",
+               mix:[{ s:"chip", w:.5, c:["#2E1A12","#3B2216","#4A2A1C"] }, { s:"chip", w:.5, c:["#FFF6E6","#F3E6CF","#FBEFDC"] }] },
+  maracuja:  { mode:"burst", grav:60, hi:"#FFF1B8", sp:"#3A2A10",
+               mix:[{ s:"chip", w:.45, c:["#1E1A12","#2B2416","#14110B"] }, { s:"drop", w:.4, c:["#F2B705","#F6C744","#E8A200","#FFD45C"] }, { s:"shard", w:.15, c:["#FFF8E6","#F5EBCF"] }] },
+  limao:     { mode:"ring", hi:"#F4FFD6", sp:"#3E5A12",
+               mix:[{ s:"flake", w:.45, c:["#8CC63F","#A7D65B","#6FA82E","#C3E27A"] }, { s:"shard", w:.35, c:["#FFFDF2","#F3F1DE","#FAF6E4"] }, { s:"dust", w:.2, c:["#DDEFA8","#FFFFFF"] }] },
+  boloRolo:  { mode:"swirl", drag:1.7, hi:"#FFE9C7", sp:"#6E1F1A",
+               mix:[{ s:"drop", w:.35, c:["#B3262E","#C8323A","#9E1F27"] }, { s:"cube", w:.35, c:["#F2D27A","#E8C25E","#F7DE96"] }, { s:"crumb", w:.3, c:["#E8B57A","#D99B5C","#F3CB97"] }] },
+  festa:     { mode:"burst", hi:"#FFF3DC", sp:"#6E3512",
+               mix:[{ s:"crumb", w:.4, c:["#C27A3A","#E2B07A","#C98B4E"] }, { s:"nut", w:.3, c:["#9AA552","#B5B865"] }, { s:"chip", w:.3, c:["#4A2416","#3B2216"] }] },
+  peach:     { mode:"burst", hi:"#FFFFFF", sp:"#C98B6A",
+               mix:[{ s:"crumb", w:1, c:["#F9DCC3","#F1C7A5","#FFF3E8","#E8B48E"] }] }
+};
+
+(() => {
+"use strict";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const rnd = Math.random;
+const waLink = (m, num = WHATSAPP) => `https://wa.me/${num}?text=${encodeURIComponent(m)}`;
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const fullName = p => p.cat === "Gelato" ? `Gelato ${p.name}` : p.name;
+const priceText = p => p.price != null ? brl(p.price) : "Sob consulta";
+const fontsReady = document.fonts ? Promise.race([Promise.all([document.fonts.load("100px Gloock"), document.fonts.load("500 100px Jost")]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
+
+/* ======================= motor de pedacinhos =======================
+   Cada pôster tem duas telas (atrás e na frente do gelato). Os pedacinhos
+   saem com força, perdem velocidade e ficam flutuando; o mouse/dedo afasta. */
+const FIELDS = [];
+const TAU = Math.PI * 2;
+function polyShape(n, jit, sy = 1){ const a = []; for (let i = 0; i < n; i++){ const ang = i / n * TAU + rnd() * jit, r = 1 - jit * .5 + rnd() * jit * .5; a.push([Math.cos(ang) * r, Math.sin(ang) * r * sy]); } return a; }
+const SHAPES = {
+  crumb: () => polyShape(5 + (rnd() * 4 | 0), .9),
+  nut:   () => polyShape(11, .25, .64),
+  shard: () => { const l = .9 + rnd() * .3; return [[-l, -.22 - rnd() * .15], [l * .9, -.12], [l, .18 + rnd() * .1], [-l * .7, .26]]; },
+  cube:  () => [[-.8, -.8], [.8, -.75], [.78, .8], [-.82, .76]].map(([x, y]) => [x + (rnd() - .5) * .15, y + (rnd() - .5) * .15]),
+  flake: () => polyShape(12, .3, .28)
+};
+const SIZES = { crumb:[2, 11], nut:[5, 11], shard:[6, 16], cube:[5, 12], flake:[9, 22], drop:[3, 10], ball:[3, 8], chip:[4, 9], dust:[1, 2.6] };
+
+class Field {
+  constructor(root, pal){
+    this.root = root; this.pal = PALETTES[pal];
+    this.cb = root.querySelector(".cv.back"); this.cf = root.querySelector(".cv.front");
+    this.xb = this.cb.getContext("2d"); this.xf = this.cf.getContext("2d");
+    this.parts = []; this.vis = false; this.raf = 0; this.last = 0; this.ptr = { x: -1e4, y: -1e4 };
+    this.tick = this.tick.bind(this);
+    this.size();
+    new IntersectionObserver(([e]) => { this.vis = e.isIntersecting; if (this.vis) this.start(); }).observe(root);
+    root.addEventListener("pointermove", e => { const r = root.getBoundingClientRect(); this.ptr.x = e.clientX - r.left; this.ptr.y = e.clientY - r.top; });
+    root.addEventListener("pointerleave", () => { this.ptr.x = this.ptr.y = -1e4; });
+    /* no celular: os farelos fogem do dedo, inclusive enquanto a página rola */
+    let off = 0;
+    const touch = e => { const t = e.touches[0]; if (!t) return; const r = root.getBoundingClientRect(); this.ptr.x = t.clientX - r.left; this.ptr.y = t.clientY - r.top; clearTimeout(off); };
+    root.addEventListener("touchstart", touch, { passive: true });
+    root.addEventListener("touchmove", touch, { passive: true });
+    root.addEventListener("touchend", () => { off = setTimeout(() => { this.ptr.x = this.ptr.y = -1e4; }, 350); }, { passive: true });
+    FIELDS.push(this);
+  }
+  size(){
+    const r = this.root.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    const ow = this.W || r.width, oh = this.H || r.height;
+    this.W = r.width; this.H = r.height;
+    for (const [cv, x] of [[this.cb, this.xb], [this.cf, this.xf]]){ cv.width = this.W * dpr; cv.height = this.H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    for (const q of this.parts){ q.x *= this.W / ow; q.y *= this.H / oh; }
+    if (reduce) this.draw();
+  }
+  get k(){ return Math.max(.55, Math.min(1, this.W / 1100)); }
+  pick(pal){ let t = rnd() * pal.mix.reduce((s, m) => s + m.w, 0); for (const m of pal.mix){ if ((t -= m.w) <= 0) return m; } return pal.mix[0]; }
+  make(x, y, vx, vy, o = {}){
+    const pal = o.pal || this.pal, m = this.pick(pal), kind = m.s, front = rnd() < (o.front ?? .42);
+    const [lo, hi] = SIZES[kind], chunk = kind === "crumb" && !o.amb && rnd() < .07;
+    const base = chunk ? 10 + rnd() * 12 : lo + Math.pow(rnd(), 2) * (hi - lo);
+    return { x, y, vx, vy, kind, front, sh: SHAPES[kind] ? SHAPES[kind]() : null, amb: !!o.amb, a: 1, age: 0, die: false,
+      s: base * this.k * (front ? 1.1 : .75) * (o.scale || 1),
+      c: m.c[rnd() * m.c.length | 0], hi: pal.hi, sp: pal.sp,
+      rot: rnd() * TAU, vr: (rnd() - .5) * (kind === "flake" ? 5 : 14), ph: rnd() * TAU,
+      drag: (pal.drag || 2.2) + rnd() * 1.4, g: kind === "dust" ? -10 : (pal.grav ?? 26),
+      flut: pal.flutter || 0, rain: !!o.rain, born: o.delay ? rnd() * o.delay : 0 };
+  }
+  /* cada sabor explode de um jeito (pal.mode) */
+  burst(el, o = {}){
+    const pal = o.pal || this.pal, mode = o.mode || pal.mode || "burst";
+    const n = Math.round((o.n || 300) * Math.max(.6, this.k) * (mode === "cloud" ? 1.5 : 1)), power = o.power || 1, reg = o.region || [.2, .8, 0, .15];
+    const g = el.getBoundingClientRect(), s = this.root.getBoundingClientRect();
+    const sc = Math.max(.55, Math.min(1.1, this.W / 1200)) * power;
+    if (o.replace) this.parts.forEach(q => { if (!q.amb) q.die = true; });
+    for (let i = 0; i < n; i++){
+      let x = g.left - s.left + g.width * (reg[0] + rnd() * (reg[1] - reg[0]));
+      let y = g.top - s.top + g.height * (reg[2] + rnd() * (reg[3] - reg[2]));
+      let a, sp, vx, vy, rain = false;
+      if (mode === "rain" && i < n * .72){            // chuva de gotas caindo do alto
+        x = rnd() * this.W; y = -20 - rnd() * this.H * .7; vx = (rnd() - .5) * 40; vy = 140 + rnd() * 220; rain = true;
+      } else if (mode === "ring"){                     // anel: sai igual para todos os lados
+        a = rnd() * TAU; sp = (480 + rnd() * 520) * sc; vx = Math.cos(a) * sp; vy = Math.sin(a) * sp * .85;
+      } else if (mode === "swirl"){                    // redemoinho em volta do gelato
+        a = rnd() * TAU; const out = (140 + rnd() * 380) * sc, tan = (420 + rnd() * 620) * sc;
+        vx = Math.cos(a) * out - Math.sin(a) * tan; vy = Math.sin(a) * out + Math.cos(a) * tan;
+      } else if (mode === "cloud"){                    // nuvem de cacau
+        a = rnd() * TAU; sp = (60 + Math.pow(rnd(), .7) * 520) * sc; vx = Math.cos(a) * sp; vy = Math.sin(a) * sp * .8 - 60;
+      } else {                                         // estouro para cima (biscoito, caramelo, flocos)
+        a = -Math.PI / 2 + (rnd() - .5) * Math.PI * (rnd() < .75 ? 1.5 : 2.2);
+        sp = (220 + Math.pow(rnd(), .8) * 1150) * sc * (mode === "flutter" ? .6 : 1); vx = Math.cos(a) * sp; vy = Math.sin(a) * sp;
+      }
+      this.parts.push(this.make(x, y, vx, vy, { pal, delay: rain ? 0 : .12, rain }));
+    }
+    if (this.parts.length > 1400) this.parts.splice(0, this.parts.length - 1400);
+    reduce ? this.settle() : this.start();
+  }
+  ambient(n, o = {}){
+    for (let i = 0, m = Math.round(n * Math.max(.6, this.k)); i < m; i++)
+      this.parts.push(this.make(rnd() * this.W, rnd() * this.H, (rnd() - .5) * 20, (rnd() - .5) * 20, { amb: true, front: o.front ?? .3, scale: o.scale || .8, pal: o.pal }));
+    reduce ? this.draw() : this.start();
+  }
+  settle(){ for (let i = 0; i < 180; i++) this.step(1 / 60, i / 60); this.draw(); }
+  start(){ if (reduce || this.raf || !this.vis) return; this.last = performance.now() / 1000; this.raf = requestAnimationFrame(this.tick); }
+  tick(ms){
+    const now = ms / 1000, dt = Math.min(.05, now - this.last); this.last = now;
+    this.step(dt, now); this.draw();
+    this.raf = this.vis ? requestAnimationFrame(this.tick) : 0;
+  }
+  step(dt, now){
+    const { W, H, ptr } = this;
+    for (const q of this.parts){
+      q.age += dt; if (q.age < q.born) continue;
+      if (q.rain){ q.vy += 120 * dt; q.vy = Math.min(q.vy, 420); q.vx += Math.sin(now + q.ph) * 6 * dt; }
+      else {
+        const k = Math.exp(-q.drag * dt); q.vx *= k; q.vy *= k;
+        const w = q.amb ? 16 : 9;
+        q.vx += Math.sin(now * .7 + q.ph) * w * dt;
+        q.vy += Math.cos(now * .6 + q.ph * 1.3) * w * dt + (q.amb ? 0 : (q.age < 1.4 ? q.g : Math.sign(q.g) * 4) * dt);
+        if (q.flut){ q.vx += Math.sin(q.age * 2.6 + q.ph) * q.flut * dt; q.rot = Math.sin(q.age * 2.2 + q.ph) * 1.1 + q.ph; }
+      }
+      const dx = q.x - ptr.x, dy = q.y - ptr.y, d2 = dx * dx + dy * dy;
+      if (d2 < 14400){ const d = Math.sqrt(d2) || 1, f = (1 - d / 120) * 900 * dt; q.vx += dx / d * f; q.vy += dy / d * f; }
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      if (!q.flut){ q.rot += q.vr * dt; q.vr *= Math.exp(-1.2 * dt); }
+      if (q.amb){ if (q.y < -30) q.y = H + 30; if (q.y > H + 30) q.y = -30; if (q.x < -30) q.x = W + 30; if (q.x > W + 30) q.x = -30; }
+      if (q.die) q.a -= dt * 1.6;
+    }
+    this.parts = this.parts.filter(q => q.a > 0 && (q.amb || q.y < H + 80));
+  }
+  draw(){
+    const { xb, xf, W, H } = this;
+    xb.clearRect(0, 0, W, H); xf.clearRect(0, 0, W, H);
+    for (const q of this.parts){
+      if (q.age < q.born) continue;
+      crumb(q.front ? xf : xb, q, Math.min(1, (q.age - q.born) * 10) * q.a * (q.front ? 1 : .78));
+    }
+  }
+}
+
+function crumb(c, q, a){
+  const s = q.s, co = Math.cos(q.rot), si = Math.sin(q.rot);
+  const poly = (m = 1, ox = 0, oy = 0) => { c.beginPath(); for (let i = 0; i < q.sh.length; i++){ const px = q.sh[i][0] * s * m, py = q.sh[i][1] * s * m, X = q.x + ox + px * co - py * si, Y = q.y + oy + px * si + py * co; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } };
+  const dot = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
+  c.globalAlpha = a; c.fillStyle = q.c;
+  switch (q.kind){
+    case "drop":                       // gota brilhante (caramelo, doce de leite)
+      dot(q.x, q.y, s * .5);
+      c.globalAlpha = a * .7; c.fillStyle = "#FFF6E6"; dot(q.x - s * .16, q.y - s * .17, s * .13);
+      break;
+    case "ball":                       // bolinha de malte
+      dot(q.x, q.y, s * .5);
+      c.globalAlpha = a * .45; c.fillStyle = q.hi; dot(q.x - s * .14, q.y - s * .14, s * .2);
+      c.globalAlpha = a * .6; c.fillStyle = q.sp; for (let k = 0; k < 3; k++) dot(q.x + Math.cos(q.ph + k * 2.1) * s * .28, q.y + Math.sin(q.ph + k * 2.1) * s * .28, Math.max(.5, s * .06));
+      break;
+    case "dust":                       // pó de cacau
+      c.globalAlpha = a * .45; dot(q.x, q.y, s * .5);
+      break;
+    case "chip": {                     // gota de chocolate
+      c.save(); c.translate(q.x, q.y); c.rotate(q.rot);
+      c.beginPath(); c.moveTo(0, -s * .9); c.quadraticCurveTo(s * .55, -s * .1, s * .5, s * .25); c.arc(0, s * .25, s * .5, 0, Math.PI); c.quadraticCurveTo(-s * .55, -s * .1, 0, -s * .9); c.fill();
+      c.globalAlpha = a * .4; c.fillStyle = q.hi; c.beginPath(); c.arc(-s * .15, s * .15, s * .14, 0, TAU); c.fill();
+      c.restore();
+      break;
+    }
+    default:
+      poly(); c.fill();
+      if (q.kind === "nut"){ c.globalAlpha = a * .5; c.strokeStyle = q.sp; c.lineWidth = Math.max(.6, s * .07); c.beginPath(); c.moveTo(q.x - co * s * .6, q.y - si * s * .6); c.lineTo(q.x + co * s * .6, q.y + si * s * .6); c.stroke(); }
+      else if (q.kind === "shard" || q.kind === "flake"){ c.globalAlpha = a * .45; c.fillStyle = q.hi; poly(.55, -si * s * .08, co * s * .08 - s * .06); c.fill(); }
+      else if (q.kind === "cube"){ c.globalAlpha = a * .25; c.fillStyle = q.hi; poly(.5, -s * .2, -s * .2); c.fill(); }
+      else if (s > 5){
+        c.globalAlpha = a * .35; c.fillStyle = q.hi; poly(.55, -s * .18, -s * .18); c.fill();
+        c.globalAlpha = a * .55; c.fillStyle = q.sp; for (let k = 0; k < 3; k++) dot(q.x + Math.cos(q.ph + k * 2.1) * s * .4, q.y + Math.sin(q.ph + k * 2.1) * s * .4, Math.max(.6, s * .06));
+      }
+  }
+  c.globalAlpha = 1;
+}
+
+/* ajusta palavras gigantes à largura do pôster */
+const measure = document.createElement("canvas").getContext("2d");
+function fit(el, fw, fh, lines, font){
+  const r = el.parentElement.getBoundingClientRect();
+  lines = lines || [el.firstChild?.textContent || el.textContent];
+  measure.font = font || "100px Gloock, Georgia, serif";
+  const w = Math.max(...lines.map(t => measure.measureText(t).width)) || 1;
+  el.style.fontSize = Math.min(100 * r.width * fw / w, r.height * fh / (lines.length * .86)) + "px";
+}
+function fitAll(){
+  const mob = matchMedia("(max-width:900px)").matches;
+  document.querySelectorAll("[data-fit]").forEach(el => { const [fw, fh] = ((mob && el.dataset.fitM) || el.dataset.fit).split(",").map(Number); fit(el, fw, fh); });
+  const hm = $("heroMega");
+  fit(hm, .97, .55, ["GELATO", "GELATO", "GELATO"], "500 100px Jost, Futura, sans-serif");
+  measure.font = `500 ${hm.style.fontSize} Jost, Futura, sans-serif`;
+  $("heroStage").style.setProperty("--gw", measure.measureText("GELATO").width / 2 + "px");
+}
+
+/* ======================= links, header, reveal ======================= */
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa, a.dataset.num === "encomendas" ? WHATSAPP_ENCOMENDAS : WHATSAPP); a.target = "_blank"; a.rel = "noopener"; });
+const bisc = PRODUCTS.find(p => p.isNew);
+if (bisc?.price != null) $("bisc-price").textContent = brl(bisc.price);
+
+const hdr = $("hdr"), fab = document.querySelector(".fab"); let lastY = scrollY;
+const claimsUl = document.querySelector(".claims ul");
+[...claimsUl.children].forEach(li => { const d = li.cloneNode(true); d.classList.add("dup"); d.setAttribute("aria-hidden", "true"); claimsUl.appendChild(d); });
+fab.classList.toggle("on", scrollY > innerHeight * .5);
+addEventListener("scroll", () => {
+  const y = scrollY;
+  fab.classList.toggle("on", y > innerHeight * .5);
+  hdr.classList.toggle("solid", y > 30);
+  if (y > lastY + 2 && y > 500) hdr.classList.add("hide"); else if (y < lastY - 2) hdr.classList.remove("hide");
+  lastY = y;
+}, { passive: true });
+
+if (!reduce && "IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove("pre"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach(el => { if (el.getBoundingClientRect().top > innerHeight){ el.classList.add("pre"); io.observe(el); } });
+}
+
+$("copy").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText("+55 81 98196-2601"); b.textContent = "Número copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("phone")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Número selecionado"; }
+  setTimeout(() => b.textContent = "Copiar número", 2200);
+});
+
+/* palavras gigantes com leve paralaxe na rolagem */
+const parEls = [...document.querySelectorAll(".craft .mega, .events .mega, .order .mega, .novo .ghost")];
+function parallax(){
+  if (reduce) return;
+  // abertura: as letras sobem mais rápido que o gelato (profundidade)
+  const hs = document.getElementById("heroStage"), hr = hs.getBoundingClientRect();
+  if (hr.bottom > 0){ hs.style.setProperty("--gy", (hr.top * .18) + "px"); hs.style.setProperty("--py", (-hr.top * .16) + "px"); }
+  const cs = document.getElementById("craftStage"), cr = cs.getBoundingClientRect();
+  if (cr.bottom > 0 && cr.top < innerHeight) cs.style.setProperty("--py", ((cr.top + cr.height / 2 - innerHeight / 2) * .1) + "px");
+  for (const el of parEls){
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) continue;
+    el.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) / innerHeight * -60}px)`;
+  }
+}
+addEventListener("scroll", parallax, { passive: true });
+
+/* ============================ ABERTURA ============================ */
+const heroStage = $("heroStage"), heroCut = $("heroCut");
+/* no celular o gelato fica logo acima do bloco do botão: mede a altura desse bloco */
+const heroUI = document.querySelector(".hero-ui");
+const setHui = () => heroStage.style.setProperty("--hui", heroUI.offsetHeight + "px");
+setHui(); addEventListener("resize", setHui); document.fonts && document.fonts.ready.then(setHui);
+const heroField = new Field(heroStage, "doce");
+if (!reduce && matchMedia("(hover:hover)").matches){
+  heroStage.addEventListener("pointermove", e => {
+    const r = heroStage.getBoundingClientRect();
+    heroStage.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5) * 2);
+    heroStage.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5) * 2);
+  });
+} else if (!reduce){
+  /* celular: o gelato acompanha a inclinação do aparelho e o dedo;
+     parado, ele balança de leve sozinho para a abertura nunca ficar estática */
+  const tgt = { x: 0, y: 0 }, cur = { x: 0, y: 0 }; let src = "idle", lastIn = 0, hraf = 0, heroVis = true;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  const onTilt = e => { if (e.gamma == null) return; tgt.x = clamp(e.gamma / 22); tgt.y = clamp((e.beta - 45) / 28); src = "tilt"; lastIn = performance.now(); };
+  addEventListener("deviceorientation", onTilt);
+  const onTouch = e => { const t = e.touches[0]; if (!t) return; const r = heroStage.getBoundingClientRect(); tgt.x = clamp(((t.clientX - r.left) / r.width - .5) * 2.4); tgt.y = clamp(((t.clientY - r.top) / r.height - .5) * 2.4); src = "touch"; lastIn = performance.now(); };
+  heroStage.addEventListener("touchstart", onTouch, { passive: true });
+  heroStage.addEventListener("touchmove", onTouch, { passive: true });
+  /* iPhone pede permissão para usar a inclinação: pede no primeiro toque na abertura */
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function"){
+    heroStage.addEventListener("touchend", () => { DeviceOrientationEvent.requestPermission().catch(() => {}); }, { once: true });
+  }
+  const loop = now => {
+    if (now - lastIn > (src === "touch" ? 900 : 2500)) src = "idle";
+    if (src === "idle"){ const t = now / 1000; tgt.x = Math.sin(t * .8) * .55; tgt.y = Math.sin(t * 1.1 + 1) * .35; }
+    cur.x += (tgt.x - cur.x) * .08; cur.y += (tgt.y - cur.y) * .08;
+    heroStage.style.setProperty("--mx", cur.x.toFixed(3)); heroStage.style.setProperty("--my", cur.y.toFixed(3));
+    hraf = heroVis ? requestAnimationFrame(loop) : 0;
+  };
+  new IntersectionObserver(([en]) => { heroVis = en.isIntersecting; if (heroVis && !hraf) hraf = requestAnimationFrame(loop); }).observe(heroStage);
+}
+const heroBurst = n => heroField.burst(heroCut, { n, power: .6, region: [.45, .85, 0, .14] });
+heroCut.addEventListener("click", () => heroBurst(220));
+
+
+/* ============================ POR DENTRO ============================
+   Os vídeos só tocam quando aparecem na tela (economiza bateria e dados) */
+document.querySelectorAll(".reels video").forEach(v => {
+  if (reduce){ v.removeAttribute("loop"); return; }
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting){ if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); }
+    else v.pause();
+  }, { threshold: .35 }).observe(v);
+});
+/* ============================ A EXPLOSÃO ============================ */
+const stage = $("novidade"), gelato = $("gelato"), glow = $("glow"), live = $("live");
+const boomField = new Field(stage, "biscoito");
+const SHAKE = .6, BITE = [.12, .7, .03, .19];
+let bState = "idle", bT0 = 0, bRaf = 0, played = false;
+function pose(t){
+  if (t < SHAKE){
+    const k = Math.pow(t / SHAKE, 2);
+    gelato.style.transform = `translate(${Math.sin(t * 70) * k * 6}px,${Math.cos(t * 61) * k * 3}px) rotate(${Math.sin(t * 40) * k * 2}deg) scale(${1 - k * .03})`;
+    return;
+  }
+  const u = t - SHAKE;
+  gelato.style.transform = `scale(${1 + .07 * Math.exp(-u * 5) * Math.cos(u * 16)})`;
+  glow.style.opacity = Math.min(1, u / .12) * Math.exp(-u * 2.2);
+  glow.style.transform = `scale(${.4 + Math.min(1, u * 1.6)})`;
+}
+function bTick(ms){
+  const t = ms / 1000 - bT0;
+  pose(t);
+  if (t >= SHAKE && !stage.classList.contains("burst")){
+    stage.classList.add("burst");
+    boomField.burst(gelato, { n: 520, region: BITE });
+  }
+  if (t > SHAKE + 2.4 && bState === "playing"){ bState = "done"; stage.classList.add("done"); live.textContent = "Uma explosão de sabor."; }
+  bRaf = t < SHAKE + 2.6 ? requestAnimationFrame(bTick) : 0;
+}
+function play(){
+  cancelAnimationFrame(bRaf);
+  boomField.parts = []; boomField.draw(); glow.style.opacity = 0; gelato.style.transform = "";
+  stage.classList.remove("burst", "done");
+  bState = "playing"; played = true; bT0 = performance.now() / 1000;
+  bRaf = requestAnimationFrame(bTick);
+}
+function boomFinal(){ boomField.parts = []; stage.classList.add("burst", "done"); bState = "done"; boomField.burst(gelato, { n: 520, region: BITE }); }
+gelato.addEventListener("click", () => { if (reduce) return; if (bState !== "playing") play(); });
+$("replay").addEventListener("click", () => reduce ? boomFinal() : play());
+let autoTimer = 0;
+new IntersectionObserver(([en]) => {
+  if (reduce) return;
+  if (en.intersectionRatio >= .55 && !played){ clearTimeout(autoTimer); autoTimer = setTimeout(play, 450); }
+  if (!en.isIntersecting) clearTimeout(autoTimer);
+}, { threshold: [0, .55] }).observe(stage);
+
+/* ============================ SABORES ============================ */
+const board = $("board"), bname = $("bname"), bmedia = $("bmedia"), items = $("items"), chips = $("chips"), pinfo = $("pinfo");
+const boardField = new Field(board, PRODUCTS[0].pal);
+bmedia.innerHTML = PRODUCTS.map(p =>
+  p.media === "cut" ? `<img class="m cutm" src="${p.img}" alt="${esc(fullName(p))}" loading="lazy">`
+  : p.media === "photo" ? `<div class="m arch"><img src="${p.img}" alt="${esc(fullName(p))}" loading="lazy"></div>`
+  : `<div class="m arch blank" role="img" aria-label="${esc(p.name)}"><svg aria-hidden="true"><use href="#seal"/></svg></div>`).join("");
+items.innerHTML = PRODUCTS.map((p, i) => `
+  <li class="item" data-i="${i}">
+    <button type="button">
+      <span class="n">${String(i + 1).padStart(2, "0")}</span>
+      <h3>${esc(p.name)}${p.isNew ? "<em>Novo</em>" : ""}</h3>
+      <span class="price">${priceText(p)}</span>
+    </button>
+    <div class="more"><div><p>${esc(p.desc)}</p><a class="link" href="${waLink(`Olá! Quero pedir: ${fullName(p)}. Vim pelo site.`)}" target="_blank" rel="noopener">Pedir no WhatsApp<svg><use href="#arrow"/></svg></a></div></div>
+  </li>`).join("");
+chips.innerHTML = PRODUCTS.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(p.name)}</button>`).join("");
+const rows = [...items.children], medias = [...bmedia.children], chipBtns = [...chips.children];
+let cur = -1;
+function nameLines(p){
+  const w = p.name.toLowerCase().split(" ");
+  if (w.length < 2 || p.name.length < 10) return [w.join(" ")];
+  const h = Math.ceil(w.length / 2);
+  return [w.slice(0, h).join(" "), w.slice(h).join(" ")];
+}
+function setName(p){
+  const lines = nameLines(p);
+  bname.innerHTML = lines.map(l => `<span>${esc(l)}</span>`).join("");
+  fit(bname, .8, .44, lines);
+}
+const biteOf = p => p.media === "cut" ? p.bite : [.2, .8, 0, .06];
+function select(i, burst = true){
+  if (i === cur) return;
+  cur = i; const p = PRODUCTS[i];
+  rows.forEach((r, k) => r.classList.toggle("on", k === i));
+  chipBtns.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+  const cb = chipBtns[i]; if (cb && chips.offsetParent) chips.scrollTo({ left: cb.offsetLeft - chips.clientWidth / 2 + cb.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" });
+  medias.forEach((m, k) => m.classList.toggle("on", k === i));
+  board.style.setProperty("--pbg", p.bg);
+  $("bstamp").classList.toggle("show", !!p.isNew);
+  bname.classList.add("out");
+  setTimeout(() => { setName(p); bname.classList.remove("out"); }, reduce ? 0 : 300);
+  $("bnum").textContent = `${String(i + 1).padStart(2, "0")} / ${String(PRODUCTS.length).padStart(2, "0")}`;
+  $("bcat").textContent = p.cat;
+  pinfo.innerHTML = `<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">${priceText(p)}</span><a class="btn sm" href="${waLink(`Olá! Quero pedir: ${fullName(p)}. Vim pelo site.`)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir</a></div>`;
+  boardField.pal = PALETTES[p.pal];
+  if (burst) setTimeout(() => boardField.burst(medias[i], { n: 240, power: .7, replace: true, pal: PALETTES[p.pal], region: biteOf(p) }), reduce ? 0 : 200);
+}
+items.addEventListener("click", e => { const r = e.target.closest(".item"); if (r && !e.target.closest("a")) select(+r.dataset.i); });
+items.addEventListener("pointerover", e => { const r = e.target.closest(".item"); if (r && e.pointerType === "mouse") select(+r.dataset.i); });
+items.addEventListener("focusin", e => { const r = e.target.closest(".item"); if (r) select(+r.dataset.i); });
+chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) select(+b.dataset.i); });
+const N = PRODUCTS.length, step = d => select((cur + d + N) % N);
+$("bprev").addEventListener("click", () => step(-1));
+$("bnext").addEventListener("click", () => step(1));
+board.addEventListener("click", e => { if (e.target.closest("button")) return; const p = PRODUCTS[cur]; boardField.burst(medias[cur], { n: 200, power: .7, pal: PALETTES[p.pal], region: biteOf(p) }); });
+let tx = 0, ty = 0;
+board.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+board.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); }, { passive: true });
+let boardPlayed = false;
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting || boardPlayed) return;
+  boardPlayed = true;
+  setTimeout(() => { const p = PRODUCTS[cur]; boardField.burst(medias[cur], { n: 240, power: .7, pal: PALETTES[p.pal], region: biteOf(p) }); }, 300);
+}, { threshold: .5 }).observe(board);
+
+/* ============================ FEITO À MÃO, EVENTOS, PEDIDO ============================ */
+const craftStage = $("craftStage");
+const craftField = new Field(craftStage, "caramelo");
+new IntersectionObserver(([e]) => { if (e.isIntersecting) craftStage.classList.add("seen"); }, { threshold: .35 }).observe(craftStage);
+const eventsField = new Field($("eventsStage"), "festa");
+const orderField = new Field($("orderStage"), "peach");
+
+/* ============================ início ============================ */
+select(0, false);
+fontsReady.then(() => {
+  fitAll(); setName(PRODUCTS[cur]);
+  heroField.ambient(46, { scale: .9 });
+  craftField.ambient(40, { scale: .9 });
+  eventsField.ambient(34, { scale: .8, front: .15 });
+  orderField.ambient(40, { scale: .8, front: .2 });
+  parallax();
+  if (reduce){ boomFinal(); craftStage.classList.add("seen"); }
+  (heroCut.decode ? heroCut.decode().catch(() => {}) : Promise.resolve()).then(() => setTimeout(() => heroBurst(150), reduce ? 0 : 700));
+});
+let lastW = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === lastW) return;
+  lastW = innerWidth;
+  FIELDS.forEach(f => f.size()); fitAll(); if (cur >= 0) setName(PRODUCTS[cur]);
+});
+})();
+</script>
+</body>
+</html>
