@@ -317,44 +317,40 @@ footer a:hover{opacity:1}
 .rv.pre{opacity:0;transform:translateY(32px)}
 
 /* ================= natal ================= */
-.natal{--gold:#E7C077;background:radial-gradient(70% 60% at 20% 30%,#7E2A08 0%,transparent 70%),#3A0E02;color:var(--peach);position:relative;overflow:hidden;padding-block:clamp(96px,12vw,150px)}
-.natal .ghost{position:absolute;left:0;right:0;bottom:-4%;text-align:center;font:400 min(26vw,360px)/.9 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(231,192,119,.18);white-space:nowrap;pointer-events:none;letter-spacing:-.03em}
-.natal .lights i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px 6px rgba(231,192,119,.45);opacity:.2;animation:twinkle 3.2s ease-in-out infinite}
-.natal .lights i:nth-child(1){left:6%;top:12%}.natal .lights i:nth-child(2){left:18%;top:6%;animation-delay:.6s}.natal .lights i:nth-child(3){left:34%;top:14%;animation-delay:1.2s}
-.natal .lights i:nth-child(4){left:52%;top:5%;animation-delay:.3s}.natal .lights i:nth-child(5){left:68%;top:11%;animation-delay:1.8s}.natal .lights i:nth-child(6){left:84%;top:7%;animation-delay:.9s}
-.natal .lights i:nth-child(7){left:94%;top:30%;animation-delay:2.2s}.natal .lights i:nth-child(8){left:3%;top:48%;animation-delay:1.5s}.natal .lights i:nth-child(9){left:46%;top:92%;animation-delay:.4s}
-.natal .lights i:nth-child(10){left:76%;top:88%;animation-delay:2.6s}.natal .lights i:nth-child(11){left:90%;top:62%;animation-delay:1s}.natal .lights i:nth-child(12){left:12%;top:84%;animation-delay:2s}
-@keyframes twinkle{50%{opacity:1;transform:scale(1.4)}}
-.natal .wrap{position:relative;display:grid;gap:clamp(36px,5vw,56px)}
-.natal-head{position:relative;display:grid;gap:20px;max-width:720px;margin-inline:auto;text-align:center;justify-items:center}
+.natal{--gold:#E7C077;background:var(--rust);color:var(--peach)}
+.natal-stage{padding-block:clamp(96px,12vw,150px)}
+.natal .ghost{position:absolute;z-index:0;left:0;right:0;bottom:-3%;text-align:center;font:400 min(26vw,360px)/.9 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(255,217,181,.2);white-space:nowrap;pointer-events:none;letter-spacing:-.03em;translate:0 var(--py,0px)}
+.natal .wrap{position:relative;z-index:3;display:grid;gap:clamp(30px,4vw,48px);justify-items:center}
+.natal-head{display:grid;gap:18px;max-width:720px;text-align:center;justify-items:center}
 .natal-head > p{max-width:46ch;opacity:.86}
-.natal .seal{position:absolute;right:-150px;top:10px;width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--gold);color:#3A0E02;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;transform:rotate(-10deg);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
-.natal .seal b{display:block;font:400 2.1rem/1 var(--serif);letter-spacing:0;margin-bottom:4px}
-.natal .eyebrow{color:var(--gold)}
+.natal .eyebrow{color:var(--peach);opacity:.75}
 .natal h2{color:var(--peach)}
 .natal h2 em{font-style:italic;color:var(--gold)}
-.gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);max-width:880px;width:100%;margin-inline:auto}
-.gifts li{min-width:0;display:grid;gap:18px}
-.gifts .ph{border-radius:14px;overflow:hidden;background:#2A0A01;box-shadow:0 40px 70px -40px rgba(0,0,0,.8);outline:1px solid rgba(231,192,119,.3);outline-offset:8px}
-.gifts .ph img{display:block;width:100%;height:auto}
-.gifts .tx{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:6px}
-.gifts b{display:block;font:400 1.35rem/1.15 var(--serif)}
-.gifts span{display:block;font-size:.9rem;opacity:.7;margin-top:4px}
-.gifts strong{font:400 2.4rem/1 var(--serif);color:var(--gold);white-space:nowrap}
-.gifts strong small{font:400 .9rem/1 var(--sans);margin-right:4px;vertical-align:.9em}
-.gifts strong sup{font-size:.9rem;vertical-align:.95em}
-.natal .actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;text-align:left}
-.natal .note{font:400 10px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#3A0E02}
-.btn.gold:hover{background:var(--paper);border-color:var(--paper)}
+.boxes{position:relative;width:min(800px,92%)}
+.boxes-img{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 50px 50px rgba(30,6,0,.5));animation:bob 6s ease-in-out infinite}
+.boxes-img img{display:block;width:100%;height:auto}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-.6deg)}}
+.tag{position:absolute;z-index:2;display:grid;justify-items:center;text-align:center;align-content:center;background:var(--paper);color:var(--rust-deep);border-radius:18px;padding:14px 12px;box-shadow:0 24px 40px -20px rgba(30,6,0,.65);transform:rotate(var(--r))}
+.tag::before{content:"";position:absolute;top:-9px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--rust);border:3px solid var(--paper)}
+.tag span{font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.tag b{font:400 clamp(.95rem,2.2vw,1.65rem)/1.1 var(--serif);margin:8px 0 10px}
+.tag strong{font:400 clamp(1.9rem,5vw,3.8rem)/1 var(--serif);color:var(--rust);font-weight:400;white-space:nowrap}
+.tag strong small{font:400 .8rem/1 var(--sans);margin-right:3px;vertical-align:1.1em}
+.tag strong sup{font-size:.85rem;vertical-align:1.05em}
+.tag.t1{--r:-3deg;left:-2.5%;top:51.5%;width:33%;height:41%}
+.tag.t2{--r:3deg;left:78.5%;top:56.5%;width:25%;height:38%}
+.natal .seal{position:absolute;z-index:2;left:50%;top:-4%;width:96px;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--gold);color:var(--rust-deep);font:500 9px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;transform:translateX(-50%) rotate(-10deg);box-shadow:0 20px 40px -16px rgba(30,6,0,.6)}
+.natal .seal b{display:block;font:400 1.8rem/1 var(--serif);letter-spacing:0;margin-bottom:3px}
+.natal .actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center}
+.natal .note{font:400 10px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
 @media (max-width:900px){
-  .gifts{grid-template-columns:1fr;gap:40px}
-  .natal .seal{right:0;top:-10px;width:84px}
-  .natal .seal b{font-size:1.5rem}
-  .natal-head{padding-top:70px}
-  .natal .seal{right:auto;left:50%;top:-24px;translate:-50% 0}
-  .gifts b{font-size:1.15rem}
-  .gifts strong{font-size:2rem}
+  .boxes{width:90%;margin-inline:auto}
+  .tag{padding:9px 6px;border-radius:12px}
+  .tag span{font-size:7px;letter-spacing:.16em}
+  .tag b{font-size:.78rem;margin:4px 0 5px}
+  .tag strong{font-size:1.45rem}
+  .natal .seal{width:70px;top:-10%}
+  .natal .seal b{font-size:1.3rem}
 }
 /* ================= por dentro (vídeos) ================= */
 .inside{background:var(--cream);padding-block:clamp(96px,12vw,150px)}
@@ -536,11 +532,11 @@ footer a:hover{opacity:1}
       <div class="novo-copy rv">
         <span class="eyebrow">O lançamento</span>
         <h2>Gelato de Biscoff</h2>
-        <p>O encontro entre cremosidade e crocância. Gelato artesanal com pedaços do biscoito Biscoff caramelizado e um biscoito inteiro escondido lá dentro.</p>
+        <p>O encontro entre cremosidade e crocância. Biscoff na massa, recheio de doce de leite com uma fina camada de chocolate branco e um Biscoff inteiro por fora.</p>
         <ul class="layers">
-          <li><span>Por fora</span><b>Gelato cremoso, feito à mão</b></li>
-          <li><span>Por dentro</span><b>Um Biscoff inteiro</b></li>
-          <li><span>Em cada mordida</span><b>Farelos crocantes de Biscoff</b></li>
+          <li><span>Na massa</span><b>Gelato cremoso com Biscoff</b></li>
+          <li><span>No recheio</span><b>Doce de leite e chocolate branco</b></li>
+          <li><span>Por fora</span><b>Um Biscoff inteiro · 167 g</b></li>
         </ul>
         <div class="actions">
           <a class="btn light" data-wa="Olá! Quero provar o novo Gelato de Biscoff da Severo’s. Vim pelo site." href="#"><svg><use href="#wa"/></svg>Quero provar</a>
@@ -552,29 +548,27 @@ footer a:hover{opacity:1}
 
   <!-- NATAL -->
   <section class="natal" id="natal" aria-label="Natal Severo’s: caixinhas de brownie">
-    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="ghost" aria-hidden="true">natal</div>
-    <div class="wrap">
-      <div class="natal-head rv">
-        <span class="eyebrow">Edição de Natal</span>
-        <h2>Neste Natal, presenteie com <em>sabor e carinho</em></h2>
-        <p>Brownies artesanais feitos com chocolate 63% cacau, em caixinhas de presente prontas para entregar.</p>
-        <span class="seal" aria-hidden="true"><b>63%</b>cacau</span>
+    <div class="poster natal-stage" id="natalStage">
+      <canvas class="cv back"></canvas>
+      <div class="ghost" aria-hidden="true">natal</div>
+      <div class="wrap">
+        <div class="natal-head rv">
+          <span class="eyebrow">Edição de Natal</span>
+          <h2>Neste Natal, presenteie com <em>sabor e carinho</em></h2>
+          <p>Brownies artesanais feitos com chocolate 63% cacau, em caixinhas de presente prontas para entregar.</p>
+        </div>
+        <div class="boxes rv">
+          <button class="boxes-img" type="button" id="natalBoxes" aria-label="Caixinhas de Natal com brownie"><img src="img/natal-caixinhas.png" alt="Duas caixinhas de presente de Natal abertas: uma com 1 brownie e 3 bits, outra com 1 brownie" width="960" height="755" loading="lazy"></button>
+          <div class="tag t1"><span>Caixinha com</span><b>1 brownie + 3 bits</b><strong><small>R$</small>15<sup>,00</sup></strong></div>
+          <div class="tag t2"><span>Caixinha com</span><b>1 brownie</b><strong><small>R$</small>10<sup>,00</sup></strong></div>
+          <span class="seal" aria-hidden="true"><b>63%</b>cacau</span>
+        </div>
+        <div class="actions rv">
+          <a class="btn light" data-num="encomendas" data-wa="Olá, Luciano! Vi no site e quero encomendar caixinhas de brownie de Natal." href="#"><svg><use href="#wa"/></svg>Encomendar</a>
+          <span class="note">Encomendas com Luciano · (81) 9 9706-1481<br>Aceitamos grandes quantidades para empresas</span>
+        </div>
       </div>
-      <ul class="gifts">
-        <li class="rv">
-          <div class="ph"><img src="img/natal-brownie-bits.jpg" alt="Caixinha de Natal aberta com 1 brownie e 3 bits de brownie" width="670" height="740" loading="lazy"></div>
-          <div class="tx"><div><b>Caixinha com 1 brownie + 3 bits</b><span>O brownie e três bolinhas de brownie</span></div><strong><small>R$</small>15<sup>,00</sup></strong></div>
-        </li>
-        <li class="rv">
-          <div class="ph"><img src="img/natal-brownie.jpg" alt="Caixinha de Natal aberta com 1 brownie" width="600" height="690" loading="lazy"></div>
-          <div class="tx"><div><b>Caixinha com 1 brownie</b><span>Um brownie inteiro, embalado para presente</span></div><strong><small>R$</small>10<sup>,00</sup></strong></div>
-        </li>
-      </ul>
-      <div class="actions rv">
-        <a class="btn gold" data-num="encomendas" data-wa="Olá, Luciano! Vi no site e quero encomendar caixinhas de brownie de Natal." href="#"><svg><use href="#wa"/></svg>Encomendar</a>
-        <span class="note">Encomendas com Luciano · (81) 9 9706-1481<br>Aceitamos grandes quantidades para empresas</span>
-      </div>
+      <canvas class="cv front"></canvas>
     </div>
   </section>
 
@@ -707,20 +701,20 @@ footer a:hover{opacity:1}
 const WHATSAPP = "5581981962601";
 const WHATSAPP_ENCOMENDAS = "5581997061481";   // Luciano: encomendas de Natal e eventos
 const PRODUCTS = [
-  { cat:"Gelato", name:"Biscoff", isNew:true, price:null, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
-    desc:"Gelato cremoso com pedaços de Biscoff caramelizado e um biscoito inteiro por dentro." },
+  { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
+    desc:"Base de leite e creme de leite com Biscoff na massa, recheado com doce de leite e uma fina camada de chocolate branco. Por fora, um belo Biscoff inteiro." },
   { cat:"Gelato", name:"Supermaltine", price:11.5, g:137, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
     desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com Ovomaltine." },
-  { cat:"Gelato", name:"Morango com ninho", price:null, media:"photo", img:"img/morango-ninho.jpg", bg:"#F7E1DC", pal:"morango",
-    desc:"Gelato de leite Ninho com recheio de morango e cobertura branca." },
-  { cat:"Gelato", name:"Ninho com Nutella", price:null, media:"photo", img:"img/ninho-nutella.jpg", bg:"#F5EBDD", pal:"ninhoNutella",
-    desc:"Gelato de leite Ninho com Nutella por dentro e cobertura branca." },
-  { cat:"Gelato", name:"Oreo com Nutella", price:null, media:"none", bg:"#ECE6E2", pal:"oreo",
-    desc:"Gelato com pedaços de Oreo e Nutella." },
+  { cat:"Gelato", name:"Morango com ninho", price:11.5, g:137, media:"photo", img:"img/morango-ninho.jpg", bg:"#F7E1DC", pal:"morango",
+    desc:"Base de leite e creme de leite, recheado com geleia de morango e creme de leite Ninho." },
+  { cat:"Gelato", name:"Ninho com Nutella", price:11.5, g:137, media:"photo", img:"img/ninho-nutella.jpg", bg:"#F5EBDD", pal:"ninhoNutella",
+    desc:"Base de leite e creme de leite, recheado com Nutella e leite Ninho em pó." },
+  { cat:"Gelato", name:"Oreo com Nutella", price:11.5, g:137, media:"none", bg:"#ECE6E2", pal:"oreo",
+    desc:"Base de leite e creme de leite com pedaços de Oreo na massa, recheado com Nutella." },
   { cat:"Gelato", name:"Tortinha de maracujá", price:null, media:"photo", img:"img/maracuja.jpg", bg:"#F8E9C4", pal:"maracuja",
     desc:"Inspirado na torta de maracujá: gelato cremoso de maracujá com cobertura branca." },
-  { cat:"Gelato", name:"Tortinha de limão", price:null, media:"photo", img:"img/limao.jpg", bg:"#EEF0D2", pal:"limao",
-    desc:"Inspirado na torta de limão: gelato cremoso, cobertura branca e raspas de limão por cima." },
+  { cat:"Gelato", name:"Tortinha de limão", price:11.5, g:137, media:"photo", img:"img/limao.jpg", bg:"#EEF0D2", pal:"limao",
+    desc:"Base de leite e creme de leite, recheado com mousse de limão e biscoito maizena." },
   { cat:"Gelato", name:"Bolo de rolo com queijo", price:12.5, g:137, media:"photo", img:"img/bolo-de-rolo.jpg", bg:"#F5E4CC", pal:"boloRolo",
     desc:"Base de leite e creme de leite com pedaços de bolo de rolo e queijo parmesão. No recheio, mais pedaços de bolo de rolo." },
   { cat:"Gelato", name:"Pistache", price:15, g:148, media:"photo", img:"img/pistache-ensaio.jpg", bg:"#EDE9D3", pal:"pistache",
@@ -733,6 +727,8 @@ const PRODUCTS = [
     desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com ganache de brigadeiro 50% cacau." },
   { cat:"Gelato", name:"Delícia de abacaxi", price:11.5, g:137, media:"none", bg:"#F8EDC2", pal:"abacaxi",
     desc:"Base de leite e creme de leite com pedaços de abacaxi. No recheio, creme de leite condensado com abacaxi." },
+  { cat:"Gelato", name:"Doce de leite com paçoca", price:11.5, g:137, media:"photo", img:"img/doce-pacoca.jpg", bg:"#F3E0C4", pal:"pacoca",
+    desc:"Base de leite e creme de leite com amendoim e paçoca, recheado com doce de leite." },
   { cat:"Gelato", name:"Caramelo crocante", price:null, media:"cut", img:"img/caramelo-recorte.png", bite:[.25,.85,0,.14], bg:"#F3DFC6", pal:"caramelo",
     desc:"Banhado em cobertura de caramelo com pedaços crocantes de amendoim." },
   { cat:"Gelato", name:"Doce de leite", price:null, media:"cut", img:"img/doce-de-leite-recorte.png", bite:[.45,.85,0,.14], bg:"#F7EEDD", pal:"doce",
@@ -782,6 +778,10 @@ const PALETTES = {
                mix:[{ s:"drop", w:.35, c:["#B3262E","#C8323A","#9E1F27"] }, { s:"cube", w:.35, c:["#F2D27A","#E8C25E","#F7DE96"] }, { s:"crumb", w:.3, c:["#E8B57A","#D99B5C","#F3CB97"] }] },
   abacaxi:   { mode:"burst", grav:55, hi:"#FFF6C9", sp:"#8A6A10",
                mix:[{ s:"cube", w:.5, c:["#F7D046","#F2C230","#FBDD6A","#E9B21E"] }, { s:"drop", w:.3, c:["#FFF4D6","#FBE9B8","#FFFBEA"] }, { s:"shard", w:.2, c:["#FFF8E6","#F5EBCF"] }] },
+  pacoca:    { mode:"burst", grav:65, hi:"#FCE7C2", sp:"#6E3512",
+               mix:[{ s:"crumb", w:.45, c:["#D9A86A","#C99555","#E6C08A","#B9824A"] }, { s:"nut", w:.3, c:["#E3C08E","#D3A56C"] }, { s:"drop", w:.25, c:["#B86C22","#C47A2C","#A35E1E"] }] },
+  natal:     { mode:"burst", grav:40, drag:2.4, hi:"#FFF3DC", sp:"#3A1D12",
+               mix:[{ s:"dust", w:.4, c:["#FFFFFF","#FFF3DC","#FFE9C7"] }, { s:"flake", w:.25, c:["#E7C077","#F1D27A","#D9AE5C"] }, { s:"crumb", w:.35, c:["#3A1D12","#5A2E1B","#4A2416"] }] },
   festa:     { mode:"burst", hi:"#FFF3DC", sp:"#6E3512",
                mix:[{ s:"crumb", w:.4, c:["#C27A3A","#E2B07A","#C98B4E"] }, { s:"nut", w:.3, c:["#9AA552","#B5B865"] }, { s:"chip", w:.3, c:["#4A2416","#3B2216"] }] },
   peach:     { mode:"burst", hi:"#FFFFFF", sp:"#C98B6A",
@@ -1013,7 +1013,7 @@ $("copy").addEventListener("click", async e => {
 });
 
 /* palavras gigantes com leve paralaxe na rolagem */
-const parEls = [...document.querySelectorAll(".craft .mega, .events .mega, .order .mega, .novo .ghost")];
+const parEls = [...document.querySelectorAll(".craft .mega, .events .mega, .order .mega, .novo .ghost, .natal .ghost")];
 function parallax(){
   if (reduce) return;
   // abertura: as letras sobem mais rápido que o gelato (profundidade)
@@ -1192,6 +1192,8 @@ const craftStage = $("craftStage");
 const craftField = new Field(craftStage, "caramelo");
 new IntersectionObserver(([e]) => { if (e.isIntersecting) craftStage.classList.add("seen"); }, { threshold: .35 }).observe(craftStage);
 const eventsField = new Field($("eventsStage"), "festa");
+const natalField = new Field($("natalStage"), "natal");
+$("natalBoxes").addEventListener("click", () => { if (!reduce) natalField.burst($("natalBoxes"), { n: 200, power: .8, region: [.2, .8, .3, .5] }); });
 const orderField = new Field($("orderStage"), "peach");
 
 /* ============================ início ============================ */
@@ -1201,6 +1203,7 @@ fontsReady.then(() => {
   heroField.ambient(46, { scale: .9 });
   craftField.ambient(40, { scale: .9 });
   eventsField.ambient(34, { scale: .8, front: .15 });
+  natalField.ambient(44, { scale: .85, front: .25 });
   orderField.ambient(40, { scale: .8, front: .2 });
   parallax();
   if (reduce){ boomFinal(); craftStage.classList.add("seen"); }
