@@ -274,7 +274,16 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .events-stage{padding-block:clamp(96px,12vw,150px)}
 .events .mega{top:50%;margin-top:-.45em;color:#EEDCCB;text-align:left;left:2%}
 .events .wrap{position:relative;z-index:3;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(48px,7vw,100px);align-items:center}
-.events-photo{min-width:0;justify-self:center;width:min(380px,100%)}
+.events-photo{min-width:0;justify-self:center;width:min(380px,100%);position:relative}
+.events-photo .bub{position:absolute;width:42%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--cream);box-shadow:0 30px 50px -26px rgba(94,30,11,.6);z-index:2}
+.events-photo .bub img{width:100%;height:100%;object-fit:cover}
+.events-photo .b1{left:-18%;bottom:8%}
+.events-photo .b2{right:-14%;top:16%;width:34%}
+.events-photo .live{position:absolute;z-index:3;left:50%;bottom:-16px;translate:-50% 0;white-space:nowrap;background:var(--rust);color:var(--peach);font:400 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:11px 16px;border-radius:999px;box-shadow:0 14px 26px -14px rgba(94,30,11,.7)}
+.events-photo .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF6B4A;margin-right:9px;vertical-align:1px;animation:twinkle 1.6s ease-in-out infinite}
+.pack-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;width:100%;max-width:460px}
+.pack-list li{display:grid;gap:4px;font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.pack-list b{font:400 1.25rem/1 var(--serif);color:var(--rust-deep)}
 .events-photo .frame{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 50px 80px -46px rgba(94,30,11,.55)}
 .events-photo img{width:100%;height:100%;object-fit:cover}
 .events-copy{min-width:0;display:grid;gap:24px;justify-items:start}
@@ -395,7 +404,9 @@ footer a:hover{opacity:1}
 
   .events .mega{top:2%;left:0;margin-top:0;text-align:center}
   .events-stage{padding-top:clamp(120px,24vw,160px)}
-  .events-photo{width:min(300px,78%)}
+  .events-photo{width:min(270px,64%)}
+  .events-photo .b1{left:-24%}
+  .events-photo .b2{right:-22%}
   .order .mega{top:3%;margin-top:0}
 }
 @media (max-width:700px){
@@ -636,13 +647,24 @@ footer a:hover{opacity:1}
       <canvas class="cv back"></canvas>
       <p class="mega" data-fit=".6,.5" data-fit-m=".9,.16" aria-hidden="true">festa</p>
       <div class="wrap">
-        <div class="events-photo rv"><div class="frame"><img src="img/eventos.jpg" alt="Equipe Severo’s com camiseta da marca servindo gelato em um evento" loading="lazy"></div></div>
+        <div class="events-photo rv">
+          <div class="frame"><img src="img/eventos-luciano.jpg" alt="Luciano, da Severo’s, montando um croissant gelado ao vivo em um evento" loading="lazy"></div>
+          <div class="bub b1"><img src="img/eventos-croissant.jpg" alt="Croissant gelado com Nutella e pedaços de gelato" loading="lazy"></div>
+          <div class="bub b2"><img src="img/eventos-nutella.jpg" alt="Nutella escorrendo sobre o croissant" loading="lazy"></div>
+          <span class="live">Ao vivo no seu evento</span>
+        </div>
         <div class="events-copy rv">
           <span class="eyebrow">Eventos</span>
           <h2>Severo’s na sua festa</h2>
-          <p>Levamos gelato no palito para aniversários, casamentos, eventos corporativos e confraternizações. Conte a data, o local e o número de convidados que a gente monta a proposta.</p>
+          <p>Levamos gelato no palito e croissant gelado montado na hora para aniversários, casamentos, eventos corporativos e confraternizações. Conte a data, o local e o número de convidados que a gente monta a proposta.</p>
+          <ul class="pack-list">
+            <li><b>30 unidades</b>pedido mínimo</li>
+            <li><b>Você escolhe</b>os sabores</li>
+            <li><b>Servimos</b>até acabar os gelatos</li>
+            <li><b>Freezer</b>incluso no pacote</li>
+          </ul>
           <span class="uses"><span>Aniversários</span><span>Casamentos</span><span>Corporativo</span><span>Confraternizações</span></span>
-          <a class="btn" data-wa="Olá! Quero um orçamento da Severo’s para um evento. Data: ___ · Local: ___ · Convidados: ___" href="#"><svg><use href="#wa"/></svg>Pedir orçamento</a>
+          <a class="btn" data-num="encomendas" data-wa="Olá, Luciano! Quero um orçamento da Severo’s para um evento. Data: ___ · Local: ___ · Convidados: ___" href="#"><svg><use href="#wa"/></svg>Pedir orçamento</a>
         </div>
       </div>
       <canvas class="cv front"></canvas>
