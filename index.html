@@ -472,7 +472,7 @@ footer a:hover{opacity:1}
       <div class="wrap">
         <div class="l">
           <span class="hw hand-m" aria-hidden="true">100% artesanal</span>
-          <p>Gelato artesanal no palito, croissant gelado e brownie 63% cacau. Você merece o melhor.</p>
+          <p>Gelato artesanal no palito, croissant gelado e brownie 75% cacau. Você merece o melhor.</p>
           <div><a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Pedir no WhatsApp</a></div>
         </div>
         <div class="r">
@@ -678,7 +678,7 @@ footer a:hover{opacity:1}
 
 <script>
 /* ============================ EDITE AQUI ============================
-   price: null mostra "Sob consulta". Quando tiver, coloque o valor (ex.: 14).
+   price: null mostra "Sob consulta". Quando tiver, coloque o valor (ex.: 14). g: peso em gramas (aparece junto do preço).
    media: "cut" = gelato recortado · "photo" = foto em arco · "none" = selo da marca
    bg: cor de fundo do pôster · pal: cores dos pedacinhos (veja PALETTES)
    bite: onde fica a mordida no recorte [x inicial, x final, y inicial, y final], de 0 a 1 */
@@ -687,8 +687,8 @@ const WHATSAPP_ENCOMENDAS = "5581997061481";   // Luciano: encomendas de Natal e
 const PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:null, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
     desc:"Gelato cremoso com pedaços de Biscoff caramelizado e um biscoito inteiro por dentro." },
-  { cat:"Gelato", name:"Supermaltine", price:null, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
-    desc:"Gelato de chocolate com creme de Ovomaltine por dentro, banhado em chocolate." },
+  { cat:"Gelato", name:"Supermaltine", price:11.5, g:137, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
+    desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com Ovomaltine." },
   { cat:"Gelato", name:"Morango com ninho", price:null, media:"photo", img:"img/morango-ninho.jpg", bg:"#F7E1DC", pal:"morango",
     desc:"Gelato de leite Ninho com recheio de morango e cobertura branca." },
   { cat:"Gelato", name:"Ninho com Nutella", price:null, media:"photo", img:"img/ninho-nutella.jpg", bg:"#F5EBDD", pal:"ninhoNutella",
@@ -699,24 +699,28 @@ const PRODUCTS = [
     desc:"Inspirado na torta de maracujá: gelato cremoso de maracujá com cobertura branca." },
   { cat:"Gelato", name:"Tortinha de limão", price:null, media:"photo", img:"img/limao.jpg", bg:"#EEF0D2", pal:"limao",
     desc:"Inspirado na torta de limão: gelato cremoso, cobertura branca e raspas de limão por cima." },
-  { cat:"Gelato", name:"Bolo de rolo com queijo", price:null, media:"photo", img:"img/bolo-de-rolo.jpg", bg:"#F5E4CC", pal:"boloRolo",
-    desc:"O clássico pernambucano no palito: bolo de rolo com queijo parmesão e cobertura branca." },
-  { cat:"Gelato", name:"Pistache", price:null, media:"photo", img:"img/pistache-ensaio.jpg", bg:"#EDE9D3", pal:"pistache",
-    desc:"Gelato de pistache com cobertura de pistache e pedaços crocantes." },
-  { cat:"Gelato", name:"Ferrero Rocher", price:null, media:"none", bg:"#F2E2C8", pal:"ferrero",
-    desc:"Chocolate, avelã e crocante, inspirado no Ferrero Rocher." },
-  { cat:"Gelato", name:"Duo", price:null, media:"none", bg:"#EFE3D6", pal:"duo",
-    desc:"Dois sabores no mesmo palito: Nutella e Ninho." },
+  { cat:"Gelato", name:"Bolo de rolo com queijo", price:12.5, g:137, media:"photo", img:"img/bolo-de-rolo.jpg", bg:"#F5E4CC", pal:"boloRolo",
+    desc:"Base de leite e creme de leite com pedaços de bolo de rolo e queijo parmesão. No recheio, mais pedaços de bolo de rolo." },
+  { cat:"Gelato", name:"Pistache", price:15, g:148, media:"photo", img:"img/pistache-ensaio.jpg", bg:"#EDE9D3", pal:"pistache",
+    desc:"Base de leite e creme de leite com pedaços de pistache e ganache de pistache. No recheio, mais ganache de pistache." },
+  { cat:"Gelato", name:"Ferrero Rocher", price:14, g:145, media:"none", bg:"#F2E2C8", pal:"ferrero",
+    desc:"Base de leite e creme de leite com chocolate 50% cacau e pedaços de amendoim, recheado com Nutella e amendoim." },
+  { cat:"Gelato", name:"Duo", price:14, g:147, media:"none", bg:"#EFE3D6", pal:"duo",
+    desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com Nutella e ganache de leite Ninho." },
+  { cat:"Gelato", name:"Brownie cremoso", price:11.5, g:137, media:"photo", img:"img/brownie.jpg", bg:"#EFDCCD", pal:"brownie",
+    desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com ganache de brigadeiro 50% cacau." },
+  { cat:"Gelato", name:"Delícia de abacaxi", price:11.5, g:137, media:"none", bg:"#F8EDC2", pal:"abacaxi",
+    desc:"Base de leite e creme de leite com pedaços de abacaxi. No recheio, creme de leite condensado com abacaxi." },
   { cat:"Gelato", name:"Caramelo crocante", price:null, media:"cut", img:"img/caramelo-recorte.png", bite:[.25,.85,0,.14], bg:"#F3DFC6", pal:"caramelo",
     desc:"Banhado em cobertura de caramelo com pedaços crocantes de amendoim." },
   { cat:"Gelato", name:"Doce de leite", price:null, media:"cut", img:"img/doce-de-leite-recorte.png", bite:[.45,.85,0,.14], bg:"#F7EEDD", pal:"doce",
     desc:"Cobertura branca com crocante e um coração de doce de leite na primeira mordida." },
   { cat:"Gelato", name:"Gotas de chocolate", price:null, media:"photo", img:"img/gotas-chocolate.jpg", bg:"#F4EBDD", pal:"gotas",
     desc:"Base cremosa de leite com gotas de chocolate e cobertura branca." },
-  { cat:"Croissant gelado", name:"Croissant gelado", price:null, media:"none", bg:"#F6E3C6", pal:"croissant",
-    desc:"Croissant amanteigado recheado com gelato. Crocante por fora, gelado por dentro." },
-  { cat:"Brownie", name:"Brownie 63% cacau", price:null, media:"photo", img:"img/brownie.jpg", bg:"#EFDCCD", pal:"brownie",
-    desc:"Brownie denso de chocolate 63% cacau, úmido por dentro e com casquinha por cima." }
+  { cat:"Croissant gelado", name:"Croissant gelado", price:28, media:"none", bg:"#F6E3C6", pal:"croissant",
+    desc:"Você escolhe 2 recheios (Nutella, brigadeiro de ninho, doce de leite ou pistache) e um sabor de gelato. O gelato é cortado e colocado dentro do croissant, com um toque especial do chef por cima." },
+  { cat:"Brownie", name:"Brownie 75% cacau", price:7.5, g:89, media:"none", bg:"#EFDCCD", pal:"brownie",
+    desc:"O nosso brownie é feito com chocolate 75% cacau." }
 ];
 /* ==================================================================== */
 
@@ -754,6 +758,8 @@ const PALETTES = {
                mix:[{ s:"flake", w:.45, c:["#8CC63F","#A7D65B","#6FA82E","#C3E27A"] }, { s:"shard", w:.35, c:["#FFFDF2","#F3F1DE","#FAF6E4"] }, { s:"dust", w:.2, c:["#DDEFA8","#FFFFFF"] }] },
   boloRolo:  { mode:"swirl", drag:1.7, hi:"#FFE9C7", sp:"#6E1F1A",
                mix:[{ s:"drop", w:.35, c:["#B3262E","#C8323A","#9E1F27"] }, { s:"cube", w:.35, c:["#F2D27A","#E8C25E","#F7DE96"] }, { s:"crumb", w:.3, c:["#E8B57A","#D99B5C","#F3CB97"] }] },
+  abacaxi:   { mode:"burst", grav:55, hi:"#FFF6C9", sp:"#8A6A10",
+               mix:[{ s:"cube", w:.5, c:["#F7D046","#F2C230","#FBDD6A","#E9B21E"] }, { s:"drop", w:.3, c:["#FFF4D6","#FBE9B8","#FFFBEA"] }, { s:"shard", w:.2, c:["#FFF8E6","#F5EBCF"] }] },
   festa:     { mode:"burst", hi:"#FFF3DC", sp:"#6E3512",
                mix:[{ s:"crumb", w:.4, c:["#C27A3A","#E2B07A","#C98B4E"] }, { s:"nut", w:.3, c:["#9AA552","#B5B865"] }, { s:"chip", w:.3, c:["#4A2416","#3B2216"] }] },
   peach:     { mode:"burst", hi:"#FFFFFF", sp:"#C98B6A",
@@ -769,7 +775,7 @@ const waLink = (m, num = WHATSAPP) => `https://wa.me/${num}?text=${encodeURIComp
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const fullName = p => p.cat === "Gelato" ? `Gelato ${p.name}` : p.name;
-const priceText = p => p.price != null ? brl(p.price) : "Sob consulta";
+const priceText = p => (p.g ? `${p.g} g · ` : "") + (p.price != null ? brl(p.price) : "Sob consulta");
 const fontsReady = document.fonts ? Promise.race([Promise.all([document.fonts.load("100px Gloock"), document.fonts.load("500 100px Jost")]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
 
 /* ======================= motor de pedacinhos =======================
