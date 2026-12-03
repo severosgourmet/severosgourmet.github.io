@@ -341,6 +341,12 @@ footer a:hover{opacity:1}
 .qty button:hover{background:rgba(138,45,18,.08)}
 .qty output{min-width:2ch;text-align:center;font:400 15px/1 var(--sans);font-variant-numeric:tabular-nums}
 .add .hint{font-size:13px;color:var(--muted)}
+.off-tag{display:inline-block;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:999px;padding:12px 16px}
+.item.off h3{text-decoration:line-through;text-decoration-thickness:1px;opacity:.35}
+.item.off.on h3{opacity:.6}
+.item.off .price{color:#B3261E}
+.chips button.off{opacity:.45;text-decoration:line-through}
+.bag li.gone{display:block;padding:14px 16px;margin-top:10px;border:0;border-radius:12px;background:#FBE3DC;color:#8A2D12;font-size:14px}
 .item .badge{display:none;margin-left:10px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--rust);color:var(--paper);font:400 11px/22px var(--sans);text-align:center;vertical-align:middle;position:relative;top:-3px}
 .item.has .badge{display:inline-block}
 .chips button .badge{display:none;margin-left:6px;font-weight:500}
@@ -825,6 +831,9 @@ body.bag-on .fab{opacity:0;pointer-events:none}
    bite: onde fica a mordida no recorte [x inicial, x final, y inicial, y final], de 0 a 1 */
 const WHATSAPP = "5581981962601";
 const WHATSAPP_ENCOMENDAS = "5581997061481";   // Luciano: encomendas de Natal e eventos
+/* ESTOQUE: link da planilha do Google publicada como CSV (Arquivo > Compartilhar > Publicar na Web > CSV).
+   Coluna A = nome do sabor como está no site, coluna B = "Sim" ou "Não". Vazio = todos disponíveis. */
+const ESTOQUE_CSV = "";
 const PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
     desc:"Base de leite e creme de leite com Biscoff na massa, recheado com doce de leite e uma fina camada de chocolate branco. Por fora, um belo Biscoff inteiro." },
@@ -1254,6 +1263,7 @@ Object.keys(bag).forEach(k => { if (!PRODUCTS[k] || !(bag[k] > 0)) delete bag[k]
 const qtyOf = i => bag[i] || 0;
 function addCtl(i){
   const q = qtyOf(i), p = PRODUCTS[i];
+  if (p.off) return `<div class="add" data-i="${i}"><span class="off-tag">Indisponível hoje</span></div>`;
   return `<div class="add" data-i="${i}">${q
     ? `<div class="qty" role="group" aria-label="Quantidade de ${esc(p.name)}"><button type="button" data-d="-1" aria-label="Tirar um">−</button><output aria-live="polite">${q}</output><button type="button" data-d="1" aria-label="Pôr mais um">+</button></div><span class="hint">no seu pedido</span>`
     : `<button class="add-btn" type="button" data-d="1"><b>+</b>Adicionar ao pedido</button>`}</div>`;
@@ -1435,6 +1445,48 @@ const orderField = new Field($("orderStage"), "peach");
 /* ============================ início ============================ */
 select(0, false);
 renderBag();
+
+/* ---------- estoque: lê a planilha e marca os sabores indisponíveis ---------- */
+const norm = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9%]+/g, " ").trim();
+function parseCSV(t){
+  const rows = []; let row = [], cell = "", q = false;
+  for (let k = 0; k < t.length; k++){
+    const c = t[k];
+    if (q){ if (c === '"' && t[k + 1] === '"'){ cell += '"'; k++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ","){ row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r"){ if (c === "\r" && t[k + 1] === "\n") k++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function applyStock(offNames){
+  const removed = [];
+  PRODUCTS.forEach((p, i) => {
+    p.off = offNames.has(norm(p.name));
+    if (p.off && bag[i]){ removed.push(p.name); delete bag[i]; }
+  });
+  if (removed.length){ try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (e) {} }
+  rows.forEach((r, i) => { const p = PRODUCTS[i]; r.classList.toggle("off", !!p.off); r.querySelector(".price").textContent = p.off ? "Indisponível" : priceText(p); });
+  chipBtns.forEach((b, i) => b.classList.toggle("off", !!PRODUCTS[i].off));
+  renderBag();
+  if (removed.length){
+    const n = document.createElement("li"); n.className = "gone";
+    n.textContent = `${removed.join(", ")} ${removed.length > 1 ? "acabaram" : "acabou"} hoje e ${removed.length > 1 ? "saíram" : "saiu"} do seu pedido.`;
+    $("bagList").prepend(n);
+  }
+}
+if (ESTOQUE_CSV){
+  fetch(ESTOQUE_CSV + (ESTOQUE_CSV.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject(r.status))
+    .then(t => {
+      const off = new Set();
+      parseCSV(t).forEach(([name, ok]) => { if (name && /^n(a|ã)o|^esgot|^indispon|^0$/i.test((ok || "").trim())) off.add(norm(name)); });
+      applyStock(off);
+    })
+    .catch(() => {});   // se a planilha não abrir, o site segue com todos os sabores disponíveis
+}
 fontsReady.then(() => {
   fitAll(); setName(PRODUCTS[cur]);
   heroField.ambient(46, { scale: .9 });
