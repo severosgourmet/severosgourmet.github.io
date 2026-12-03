@@ -203,8 +203,8 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .menu-head p{color:var(--muted);max-width:38ch}
 .items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .item{border-bottom:1px solid var(--line)}
-.item button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:38px 1fr auto;gap:0 14px;align-items:baseline;padding:18px 0;cursor:pointer}
-.item button:focus-visible{outline:1.5px solid var(--rust);outline-offset:2px}
+.item > button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:38px 1fr auto;gap:0 14px;align-items:baseline;padding:18px 0;cursor:pointer}
+.item > button:focus-visible{outline:1.5px solid var(--rust);outline-offset:2px}
 .item .n{font:400 11px/1 var(--sans);letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
 .item h3{font-size:clamp(1.4rem,2.2vw,1.85rem);line-height:1.05;transition:transform .5s var(--ease),opacity .3s;opacity:.55}
 .item h3 em{font:400 9px/1 var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--paper);background:var(--biscuit);padding:5px 8px;border-radius:999px;vertical-align:middle;margin-left:10px;position:relative;top:-3px}
@@ -213,7 +213,7 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .item .more > div{overflow:hidden;padding-left:52px}
 .item .more p{color:var(--muted);font-size:15px;max-width:38ch}
 .item .more .link{margin:12px 0 20px}
-.item.on h3,.item button:hover h3{opacity:1}
+.item.on h3,.item > button:hover h3{opacity:1}
 .item.on h3{transform:translateX(6px)}
 .item.on .more{grid-template-rows:1fr}
 .board{position:sticky;top:96px;height:min(78vh,720px);min-height:520px;border-radius:999px 999px 8px 8px;background:var(--pbg,var(--peach));transition:background-color .9s var(--ease)}
