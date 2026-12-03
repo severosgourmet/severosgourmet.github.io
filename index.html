@@ -346,6 +346,12 @@ footer a:hover{opacity:1}
 .item.off.on h3{opacity:.6}
 .item.off .price{color:#B3261E}
 .chips button.off{opacity:.45;text-decoration:line-through}
+.avail-tag{display:inline-flex;align-items:center;gap:8px;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#2F6B3A}
+.avail-tag::before,.item .av::before,.chips button.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#3E9A50;box-shadow:0 0 0 3px rgba(62,154,80,.18);flex:none}
+#items .avail-tag{display:none}
+.item .av{display:none;align-items:center;gap:7px;margin-left:12px;font:400 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#2F6B3A;vertical-align:middle;position:relative;top:-3px}
+.item.avail .av{display:inline-flex}
+.chips button.avail{display:inline-flex;align-items:center;gap:7px}
 .off-tag.prod{color:var(--rust-deep);background:#F6E1B8;border:1px solid #E7C077}
 .item.prod h3{text-decoration:none;opacity:.45}
 .item.prod .price{color:var(--biscuit)}
@@ -837,7 +843,7 @@ const WHATSAPP = "5581981962601";
 const WHATSAPP_ENCOMENDAS = "5581997061481";   // Luciano: encomendas de Natal e eventos
 /* ESTOQUE: link da planilha do Google publicada como CSV (Arquivo > Compartilhar > Publicar na Web > CSV).
    Coluna A = nome do sabor como está no site. Sem link = todos disponíveis.
-   Coluna B aceita: "Disponível" (ou Sim), "Indisponível" (ou Não) e "Em produção". */
+   Coluna B: "Disponível" (ou Sim) mostra o selo Disponível; qualquer outra coisa ("Em produção", "Indisponível", "Não") mostra Em produção. */
 const ESTOQUE_CSV = "";
 const PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
@@ -1268,10 +1274,10 @@ Object.keys(bag).forEach(k => { if (!PRODUCTS[k] || !(bag[k] > 0)) delete bag[k]
 const qtyOf = i => bag[i] || 0;
 function addCtl(i){
   const q = qtyOf(i), p = PRODUCTS[i];
-  if (p.off) return `<div class="add" data-i="${i}"><span class="off-tag ${p.off}">${p.off === "prod" ? "Em produção · volta em breve" : "Indisponível hoje"}</span></div>`;
+  if (p.off) return `<div class="add" data-i="${i}"><span class="off-tag prod">Em produção · volta em breve</span></div>`;
   return `<div class="add" data-i="${i}">${q
     ? `<div class="qty" role="group" aria-label="Quantidade de ${esc(p.name)}"><button type="button" data-d="-1" aria-label="Tirar um">−</button><output aria-live="polite">${q}</output><button type="button" data-d="1" aria-label="Pôr mais um">+</button></div><span class="hint">no seu pedido</span>`
-    : `<button class="add-btn" type="button" data-d="1"><b>+</b>Adicionar ao pedido</button>`}</div>`;
+    : `<button class="add-btn" type="button" data-d="1"><b>+</b>Adicionar ao pedido</button>${p.avail ? `<span class="avail-tag">Disponível</span>` : ""}`}</div>`;
 }
 function setQty(i, q){
   q = Math.max(0, Math.min(99, q));
@@ -1383,7 +1389,7 @@ items.innerHTML = PRODUCTS.map((p, i) => `
   <li class="item" data-i="${i}">
     <button type="button">
       <span class="n">${String(i + 1).padStart(2, "0")}</span>
-      <h3>${esc(p.name)}${p.isNew ? "<em>Novo</em>" : ""}<span class="badge"></span></h3>
+      <h3>${esc(p.name)}${p.isNew ? "<em>Novo</em>" : ""}<span class="badge"></span><span class="av" title="Disponível">Disponível</span></h3>
       <span class="price">${priceText(p)}</span>
     </button>
     <div class="more"><div><p>${esc(p.desc)}</p>${addCtl(i)}</div></div>
@@ -1469,12 +1475,14 @@ function parseCSV(t){
 function applyStock(states){
   const removed = [];
   PRODUCTS.forEach((p, i) => {
-    p.off = states.get(norm(p.name)) || false;   // "out" = indisponível, "prod" = em produção
+    const st = states.get(norm(p.name));
+    p.off = st === "prod" ? "prod" : false;     // indisponível aparece como "Em produção"
+    p.avail = st === "ok";                       // só mostra "Disponível" quando a planilha confirma
     if (p.off && bag[i]){ removed.push(p.name); delete bag[i]; }
   });
   if (removed.length){ try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (e) {} }
-  rows.forEach((r, i) => { const p = PRODUCTS[i]; r.classList.toggle("off", !!p.off); r.classList.toggle("prod", p.off === "prod"); r.querySelector(".price").textContent = p.off === "prod" ? "Em produção" : p.off ? "Indisponível" : priceText(p); });
-  chipBtns.forEach((b, i) => { b.classList.toggle("off", !!PRODUCTS[i].off); b.classList.toggle("prod", PRODUCTS[i].off === "prod"); });
+  rows.forEach((r, i) => { const p = PRODUCTS[i]; r.classList.toggle("off", !!p.off); r.classList.toggle("prod", p.off === "prod"); r.classList.toggle("avail", !!p.avail); r.querySelector(".price").textContent = p.off === "prod" ? "Em produção" : p.off ? "Indisponível" : priceText(p); });
+  chipBtns.forEach((b, i) => { b.classList.toggle("off", !!PRODUCTS[i].off); b.classList.toggle("prod", PRODUCTS[i].off === "prod"); b.classList.toggle("avail", !!PRODUCTS[i].avail); });
   renderBag();
   if (removed.length){
     const n = document.createElement("li"); n.className = "gone";
@@ -1490,8 +1498,7 @@ if (ESTOQUE_CSV){
       parseCSV(t).forEach(([name, v]) => {
         const k = norm(name || ""), st = norm(v || "");
         if (!k) return;
-        if (/^(em )?produ/.test(st)) states.set(k, "prod");
-        else if (/^(nao|indispon|esgot|0$)/.test(st)) states.set(k, "out");
+        states.set(k, /^(disponivel|sim|tem|1$)/.test(st) ? "ok" : "prod");
       });
       applyStock(states);
     })
