@@ -346,6 +346,13 @@ footer a:hover{opacity:1}
 .item.off.on h3{opacity:.6}
 .item.off .price{color:#B3261E}
 .chips button.off{opacity:.45;text-decoration:line-through}
+.closed-bar{position:fixed;z-index:46;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px);padding:14px 22px;border-radius:22px;background:var(--rust-deep);color:var(--peach);box-shadow:0 20px 40px -16px rgba(60,15,0,.6);font:400 14px/1.35 var(--sans)}
+.closed-bar[hidden]{display:none}
+.closed-bar b{display:block;font:400 1.15rem/1.1 var(--serif);margin-bottom:2px}
+.closed-bar span:not(.dot){opacity:.85}
+.closed-bar .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#FF6B4A}
+body.closed .fab{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+@media (max-width:600px){.closed-bar{left:12px;right:12px;translate:none}}
 .bag li.gone{display:block;padding:14px 16px;margin-top:10px;border:0;border-radius:12px;background:#FBE3DC;color:#8A2D12;font-size:14px}
 .item .badge{display:none;margin-left:10px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--rust);color:var(--paper);font:400 11px/22px var(--sans);text-align:center;vertical-align:middle;position:relative;top:-3px}
 .item.has .badge{display:inline-block}
@@ -794,6 +801,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
   </div>
 </footer>
 
+<div class="closed-bar" id="closedBar" role="status" hidden><span class="dot" aria-hidden="true"></span><div><b>Pedidos fechados agora</b><span id="closedNote"></span></div></div>
 <button class="bagbar" id="bagbar" type="button" aria-label="Ver meu pedido"><span class="ct" id="bagCt">0</span><span id="bagSum">gelatos</span><span class="go">Ver pedido</span></button>
 <dialog class="bag" id="bag" aria-labelledby="bagTitle">
   <div class="bag-h"><h2 id="bagTitle">Seu pedido</h2><button class="x" type="button" id="bagClose" aria-label="Fechar">×</button></div>
@@ -832,7 +840,8 @@ body.bag-on .fab{opacity:0;pointer-events:none}
 const WHATSAPP = "5581981962601";
 const WHATSAPP_ENCOMENDAS = "5581997061481";   // Luciano: encomendas de Natal e eventos
 /* ESTOQUE: link da planilha do Google publicada como CSV (Arquivo > Compartilhar > Publicar na Web > CSV).
-   Coluna A = nome do sabor como está no site, coluna B = "Sim" ou "Não". Vazio = todos disponíveis. */
+   Coluna A = nome do sabor como está no site, coluna B = "Sim" ou "Não". Vazio = todos disponíveis.
+   Linhas especiais: "Pedidos abertos?" (Sim/Não) abre e fecha a loja; "Aviso" (texto) aparece quando está fechada. */
 const ESTOQUE_CSV = "";
 const PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
@@ -1261,8 +1270,10 @@ let bag = {};
 try { bag = JSON.parse(localStorage.getItem(BAG_KEY)) || {}; } catch (e) { bag = {}; }
 Object.keys(bag).forEach(k => { if (!PRODUCTS[k] || !(bag[k] > 0)) delete bag[k]; });
 const qtyOf = i => bag[i] || 0;
+let STORE = { open: true, note: "" };
 function addCtl(i){
   const q = qtyOf(i), p = PRODUCTS[i];
+  if (!STORE.open) return `<div class="add" data-i="${i}"><span class="off-tag">Pedidos fechados agora</span></div>`;
   if (p.off) return `<div class="add" data-i="${i}"><span class="off-tag">Indisponível hoje</span></div>`;
   return `<div class="add" data-i="${i}">${q
     ? `<div class="qty" role="group" aria-label="Quantidade de ${esc(p.name)}"><button type="button" data-d="-1" aria-label="Tirar um">−</button><output aria-live="polite">${q}</output><button type="button" data-d="1" aria-label="Pôr mais um">+</button></div><span class="hint">no seu pedido</span>`
@@ -1313,8 +1324,8 @@ function renderBag(){
   document.querySelectorAll("#items .item").forEach((r, k) => { r.classList.toggle("has", !!qtyOf(k)); r.querySelector(".badge").textContent = qtyOf(k) || ""; });
   document.querySelectorAll("#chips button").forEach((b, k) => { b.classList.toggle("has", !!qtyOf(k)); b.querySelector(".badge").textContent = qtyOf(k) ? `· ${qtyOf(k)}` : ""; });
   refreshAdd(document.getElementById("items")); refreshAdd(document.getElementById("pinfo"));
-  bagbar.classList.toggle("on", m.units > 0);
-  document.body.classList.toggle("bag-on", m.units > 0);
+  bagbar.classList.toggle("on", m.units > 0 && STORE.open);
+  document.body.classList.toggle("bag-on", m.units > 0 && STORE.open);
   $("bagCt").textContent = m.units;
   $("bagSum").textContent = `${m.units === 1 ? "gelato" : "itens"} · ${brl(m.tot)}${m.open ? " +" : ""}`;
   $("bagList").innerHTML = L.length ? L.map(({ i, p, q }) => `
@@ -1477,12 +1488,25 @@ function applyStock(offNames){
     $("bagList").prepend(n);
   }
 }
+function setClosed(){
+  document.body.classList.add("closed");
+  if (bagEl.open) bagEl.close();
+  const el = $("closedBar");
+  $("closedNote").textContent = STORE.note || "Você ainda pode chamar no WhatsApp para tirar dúvidas.";
+  el.hidden = false;
+}
 if (ESTOQUE_CSV){
   fetch(ESTOQUE_CSV + (ESTOQUE_CSV.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject(r.status))
     .then(t => {
-      const off = new Set();
-      parseCSV(t).forEach(([name, ok]) => { if (name && /^n(a|ã)o|^esgot|^indispon|^0$/i.test((ok || "").trim())) off.add(norm(name)); });
+      const off = new Set(), NO = /^n(a|ã)o|^esgot|^indispon|^fechad|^0$/i;
+      parseCSV(t).forEach(([name, ok]) => {
+        const k = norm(name || ""), v = (ok || "").trim();
+        if (k === "pedidos abertos") STORE.open = !NO.test(v);
+        else if (k === "aviso") STORE.note = v;
+        else if (k && NO.test(v)) off.add(k);
+      });
+      if (!STORE.open) setClosed();
       applyStock(off);
     })
     .catch(() => {});   // se a planilha não abrir, o site segue com todos os sabores disponíveis
