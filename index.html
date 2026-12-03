@@ -314,6 +314,8 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .order p{max-width:42ch;opacity:.82}
 .phone{font:400 clamp(1.5rem,3.2vw,2rem)/1 var(--serif);user-select:all;font-variant-numeric:tabular-nums}
 .order .link{color:var(--peach)}
+.soon{display:inline-flex;align-items:center;gap:9px;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust-deep);background:var(--gold,#E7C077);padding:10px 16px;border-radius:999px;transform:rotate(-2deg)}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:twinkle 1.6s ease-in-out infinite}
 
 footer{background:var(--rust-deep);color:var(--peach)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:30px 100px;font-size:13px;letter-spacing:.04em}
@@ -362,6 +364,9 @@ body.bag-on .fab{opacity:0;pointer-events:none}
 .ship h3{grid-column:1/-1;font-size:1.35rem;margin:0}
 .ship label{display:grid;gap:6px;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);min-width:0}
 .ship label.full{grid-column:1/-1}
+.ship .fees{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.ship select{font:400 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--rust-deep);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--rust) 50%),linear-gradient(135deg,var(--rust) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.ship select:focus{outline:none;border-color:var(--rust)}
 .ship input{font:400 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--rust-deep);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
 .ship input:focus{outline:none;border-color:var(--rust)}
 .ship input::placeholder{color:#B9A08F}
@@ -375,6 +380,9 @@ body.bag-on .fab{opacity:0;pointer-events:none}
 .bag .qty button{width:36px;height:36px;font-size:18px}
 .bag .empty{padding:40px 26px;color:var(--muted)}
 .bag .bag-f{padding:18px 26px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:12px;background:var(--paper)}
+.bag .sub{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.bag .sub:empty{display:none}
+.bag .sub div{display:flex;justify-content:space-between}
 .bag .tot{display:flex;justify-content:space-between;align-items:baseline;font:400 1.5rem/1 var(--serif)}
 .bag .tot span{font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .bag .note{font-size:13px;color:var(--muted);margin:0}
@@ -747,7 +755,8 @@ body.bag-on .fab{opacity:0;pointer-events:none}
       <div class="wrap rv">
         <span class="logo" style="width:min(260px,62vw);margin:0 auto 18px;color:var(--peach)" aria-hidden="true"></span>
         <h2>Porque você merece!</h2>
-        <p>Pedidos pelo WhatsApp. Atendemos Paulista, Olinda e região.</p>
+        <p>Pedidos pelo WhatsApp. Entregamos em Paulista (R$ 6,00) e Olinda (R$ 8,00). Recife, a combinar.</p>
+        <span class="soon">Em breve também no iFood</span>
         <a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
         <span class="phone" id="phone">(81) 98196-2601</span>
         <button class="link" type="button" id="copy">Copiar número</button>
@@ -775,12 +784,13 @@ body.bag-on .fab{opacity:0;pointer-events:none}
       <label class="full">Seu nome<input name="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>
       <label class="full">Rua e número<input name="rua" autocomplete="address-line1" placeholder="Ex.: Rua do Sol, 120"></label>
       <label>Bairro<input name="bairro" autocomplete="address-level3" placeholder="Ex.: Janga"></label>
-      <label>Cidade<input name="cidade" autocomplete="address-level2" placeholder="Paulista, Olinda…" list="cidades"></label>
+      <label>Cidade<select name="cidade"><option value="">Escolha</option><option>Paulista</option><option>Olinda</option><option>Recife</option><option>Outra cidade</option></select></label>
       <label class="full">Complemento ou ponto de referência<input name="ref" autocomplete="address-line2" placeholder="Apto, bloco, perto de…"></label>
-      <datalist id="cidades"><option value="Paulista"><option value="Olinda"><option value="Recife"><option value="Abreu e Lima"></datalist>
+      <p class="fees full">Entrega: Paulista R$ 6,00 · Olinda R$ 8,00 · Recife e outras cidades a combinar</p>
     </form>
   </div>
   <div class="bag-f">
+    <div class="sub" id="bagSub"></div>
     <div class="tot"><span>Total</span><strong id="bagTot"></strong></div>
     <p class="note" id="bagNote"></p>
     <a class="btn" id="bagSend" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido no WhatsApp</a>
@@ -1242,11 +1252,13 @@ function bagLines(){
 const SHIP_KEY = "severos-entrega";
 let ship = {};
 try { ship = JSON.parse(localStorage.getItem(SHIP_KEY)) || {}; } catch (e) { ship = {}; }
+const FEES = { Paulista: 6, Olinda: 8 };   // taxa de entrega por cidade; as outras ficam "a combinar"
+const feeOf = () => ship.cidade ? (FEES[ship.cidade] ?? null) : undefined;   // número, null (a combinar) ou undefined (sem cidade)
 function shipText(){
   const v = k => (ship[k] || "").trim();
   const place = [v("rua"), v("bairro"), v("cidade")].filter(Boolean).join(" · ");
   if (!place) return `${v("nome") ? `\n\nMeu nome: ${v("nome")}` : ""}\n\nPode me passar a entrega e as formas de pagamento?`;
-  return `\n\nEntregar para: ${v("nome") || "(nome)"}\nEndereço: ${place}${v("ref") ? `\nReferência: ${v("ref")}` : ""}\n\nQual a taxa de entrega e as formas de pagamento?`;
+  return `\n\nEntregar para: ${v("nome") || "(nome)"}\nEndereço: ${place}${v("ref") ? `\nReferência: ${v("ref")}` : ""}\n\nQuais as formas de pagamento?`;
 }
 function bagMessage(){
   const L = bagLines();
@@ -1255,8 +1267,13 @@ function bagMessage(){
     if (p.price == null){ open = true; return `• ${q}x ${fullName(p)} (valor a confirmar)`; }
     tot += p.price * q; return `• ${q}x ${fullName(p)} — ${brl(p.price * q)}`;
   });
-  const units = L.reduce((s, l) => s + l.q, 0);
-  return { tot, open, units, text: `Olá! Vim pelo site e quero fazer este pedido:\n\n${rows.join("\n")}\n\n${units} ${units === 1 ? "unidade" : "unidades"} · Total: ${brl(tot)}${open ? " + itens a confirmar" : ""}${shipText()}` };
+  const units = L.reduce((s, l) => s + l.q, 0), fee = feeOf(), sub = tot;
+  if (typeof fee === "number") tot += fee;
+  const later = [open && "itens a confirmar", fee === null && "entrega a combinar"].filter(Boolean).join(" e ");
+  const money = fee === undefined
+    ? `${units} ${units === 1 ? "unidade" : "unidades"} · Total: ${brl(tot)}${open ? " + itens a confirmar" : ""}`
+    : `${units} ${units === 1 ? "unidade" : "unidades"} · Gelatos: ${brl(sub)}\nEntrega (${ship.cidade}): ${fee === null ? "a combinar" : brl(fee)}\nTotal: ${brl(tot)}${later ? ` + ${later}` : ""}`;
+  return { tot, sub, fee, open, units, text: `Olá! Vim pelo site e quero fazer este pedido:\n\n${rows.join("\n")}\n\n${money}${shipText()}` };
 }
 const bagEl = $("bag"), bagbar = $("bagbar");
 function refreshAdd(scope){
@@ -1277,7 +1294,8 @@ function renderBag(){
       ${addCtl(i).replace('<span class="hint">no seu pedido</span>', "")}</li>`).join("")
     : `<li class="empty">Seu pedido está vazio. Escolha os sabores no cardápio.</li>`;
   $("bagTot").textContent = brl(m.tot);
-  $("bagNote").textContent = m.open ? "Alguns sabores ainda estão com valor a confirmar. A Severo’s confirma no WhatsApp, junto com a entrega." : "A taxa de entrega e o pagamento são combinados no WhatsApp.";
+  $("bagSub").innerHTML = m.fee === undefined ? "" : `<div><span>Gelatos</span><span>${brl(m.sub)}</span></div><div><span>Entrega · ${esc(ship.cidade)}</span><span>${m.fee === null ? "a combinar" : brl(m.fee)}</span></div>`;
+  $("bagNote").textContent = m.open ? "Alguns sabores ainda estão com valor a confirmar. A Severo’s confirma no WhatsApp, junto com a entrega." : (m.fee === undefined ? "Escolha a cidade para somar a entrega. O pagamento é combinado no WhatsApp." : m.fee === null ? "A entrega para essa cidade é combinada no WhatsApp, junto com o pagamento." : "O pagamento é combinado no WhatsApp.");
   const send = $("bagSend");
   send.href = waLink(m.text);
   send.toggleAttribute("aria-disabled", !m.units);
@@ -1299,7 +1317,7 @@ shipForm.addEventListener("input", e => {
   if (!e.target.name) return;
   ship[e.target.name] = e.target.value;
   try { localStorage.setItem(SHIP_KEY, JSON.stringify(ship)); } catch (err) {}
-  $("bagSend").href = waLink(bagMessage().text);
+  renderBag();
 });
 shipForm.addEventListener("submit", e => e.preventDefault());
 $("bagClose").addEventListener("click", () => bagEl.close());
