@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Severo’s Gourmet</title>
+<title>Severo’s Gourmet · Porque você merece!</title>
 <meta name="description" content="Gelato artesanal no palito em Paulista, Olinda e região. Novidade: Gelato de Biscoff, uma explosão de sabor. Peça pelo WhatsApp.">
 <meta name="theme-color" content="#FFD9B5">
 <!-- prévia: fora do Google até o dono aprovar. Para liberar, apague esta linha e o robots.txt -->
@@ -58,6 +58,7 @@ p{margin:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}}
 .hw{font-family:var(--hand);font-weight:600;color:var(--rust);line-height:1}
+.motto{font-style:normal;font-weight:400;color:var(--rust)}
 
 /* botões e links */
 .btn{display:inline-flex;align-items:center;gap:10px;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:17px 28px;border-radius:999px;background:var(--rust);color:var(--paper);border:1px solid var(--rust);cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s}
@@ -344,7 +345,15 @@ body.bag-on .fab{opacity:0;pointer-events:none}
 .bag .bag-h{display:flex;justify-content:space-between;align-items:center;padding:26px 26px 18px;border-bottom:1px solid var(--line)}
 .bag h2{font-size:2rem}
 .bag .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--rust);font:300 24px/1 var(--sans);cursor:pointer}
-.bag ul{list-style:none;margin:0;padding:6px 26px;overflow:auto;flex:1}
+.bag .bag-body{overflow:auto;flex:1;overscroll-behavior:contain}
+.bag ul{list-style:none;margin:0;padding:6px 26px}
+.ship{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 26px 26px}
+.ship h3{grid-column:1/-1;font-size:1.35rem;margin:0}
+.ship label{display:grid;gap:6px;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);min-width:0}
+.ship label.full{grid-column:1/-1}
+.ship input{font:400 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--rust-deep);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+.ship input:focus{outline:none;border-color:var(--rust)}
+.ship input::placeholder{color:#B9A08F}
 .bag li{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .bag li .ph{width:52px;height:64px;border-radius:26px 26px 6px 6px;overflow:hidden;background:var(--peach);display:grid;place-items:center}
 .bag li .ph img{width:100%;height:100%;object-fit:cover}
@@ -529,7 +538,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
       <div class="wrap">
         <div class="l">
           <span class="hw hand-m" aria-hidden="true">100% artesanal</span>
-          <p>Gelato artesanal no palito, croissant gelado e brownie 75% cacau. Você merece o melhor.</p>
+          <p>Gelato artesanal no palito, croissant gelado e brownie 75% cacau. <em class="motto">Porque você merece!</em></p>
           <div><a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Pedir no WhatsApp</a></div>
         </div>
         <div class="r">
@@ -722,7 +731,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
       <p class="mega" data-fit=".96,.5" data-fit-m=".92,.13" aria-hidden="true">Severo’s</p>
       <div class="wrap rv">
         <span class="logo" style="width:min(260px,62vw);margin:0 auto 18px;color:var(--peach)" aria-hidden="true"></span>
-        <h2>Você merece Severo’s</h2>
+        <h2>Porque você merece!</h2>
         <p>Pedidos pelo WhatsApp. Atendemos Paulista, Olinda e região.</p>
         <a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
         <span class="phone" id="phone">(81) 98196-2601</span>
@@ -743,7 +752,18 @@ body.bag-on .fab{opacity:0;pointer-events:none}
 <button class="bagbar" id="bagbar" type="button" aria-label="Ver meu pedido"><span class="ct" id="bagCt">0</span><span id="bagSum">gelatos</span><span class="go">Ver pedido</span></button>
 <dialog class="bag" id="bag" aria-labelledby="bagTitle">
   <div class="bag-h"><h2 id="bagTitle">Seu pedido</h2><button class="x" type="button" id="bagClose" aria-label="Fechar">×</button></div>
-  <ul id="bagList"></ul>
+  <div class="bag-body">
+    <ul id="bagList"></ul>
+    <form class="ship" id="ship" autocomplete="on">
+      <h3>Para onde vai?</h3>
+      <label class="full">Seu nome<input name="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>
+      <label class="full">Rua e número<input name="rua" autocomplete="address-line1" placeholder="Ex.: Rua do Sol, 120"></label>
+      <label>Bairro<input name="bairro" autocomplete="address-level3" placeholder="Ex.: Janga"></label>
+      <label>Cidade<input name="cidade" autocomplete="address-level2" placeholder="Paulista, Olinda…" list="cidades"></label>
+      <label class="full">Complemento ou ponto de referência<input name="ref" autocomplete="address-line2" placeholder="Apto, bloco, perto de…"></label>
+      <datalist id="cidades"><option value="Paulista"><option value="Olinda"><option value="Recife"><option value="Abreu e Lima"></datalist>
+    </form>
+  </div>
   <div class="bag-f">
     <div class="tot"><span>Total</span><strong id="bagTot"></strong></div>
     <p class="note" id="bagNote"></p>
@@ -1203,6 +1223,15 @@ function setQty(i, q){
 function bagLines(){
   return Object.keys(bag).map(Number).sort((a, b) => a - b).map(i => ({ i, p: PRODUCTS[i], q: bag[i] }));
 }
+const SHIP_KEY = "severos-entrega";
+let ship = {};
+try { ship = JSON.parse(localStorage.getItem(SHIP_KEY)) || {}; } catch (e) { ship = {}; }
+function shipText(){
+  const v = k => (ship[k] || "").trim();
+  const place = [v("rua"), v("bairro"), v("cidade")].filter(Boolean).join(" · ");
+  if (!place) return `${v("nome") ? `\n\nMeu nome: ${v("nome")}` : ""}\n\nPode me passar a entrega e as formas de pagamento?`;
+  return `\n\nEntregar para: ${v("nome") || "(nome)"}\nEndereço: ${place}${v("ref") ? `\nReferência: ${v("ref")}` : ""}\n\nQual a taxa de entrega e as formas de pagamento?`;
+}
 function bagMessage(){
   const L = bagLines();
   let tot = 0, open = false;
@@ -1211,7 +1240,7 @@ function bagMessage(){
     tot += p.price * q; return `• ${q}x ${fullName(p)} — ${brl(p.price * q)}`;
   });
   const units = L.reduce((s, l) => s + l.q, 0);
-  return { tot, open, units, text: `Olá! Vim pelo site e quero fazer este pedido:\n\n${rows.join("\n")}\n\n${units} ${units === 1 ? "unidade" : "unidades"} · Total: ${brl(tot)}${open ? " + itens a confirmar" : ""}\n\nPode me passar a entrega e as formas de pagamento?` };
+  return { tot, open, units, text: `Olá! Vim pelo site e quero fazer este pedido:\n\n${rows.join("\n")}\n\n${units} ${units === 1 ? "unidade" : "unidades"} · Total: ${brl(tot)}${open ? " + itens a confirmar" : ""}${shipText()}` };
 }
 const bagEl = $("bag"), bagbar = $("bagbar");
 function refreshAdd(scope){
@@ -1232,7 +1261,7 @@ function renderBag(){
       ${addCtl(i).replace('<span class="hint">no seu pedido</span>', "")}</li>`).join("")
     : `<li class="empty">Seu pedido está vazio. Escolha os sabores no cardápio.</li>`;
   $("bagTot").textContent = brl(m.tot);
-  $("bagNote").textContent = m.open ? "Alguns sabores ainda estão com valor a confirmar. A Severo’s confirma no WhatsApp, junto com a entrega." : "A entrega e o pagamento são combinados no WhatsApp.";
+  $("bagNote").textContent = m.open ? "Alguns sabores ainda estão com valor a confirmar. A Severo’s confirma no WhatsApp, junto com a entrega." : "A taxa de entrega e o pagamento são combinados no WhatsApp.";
   const send = $("bagSend");
   send.href = waLink(m.text);
   send.toggleAttribute("aria-disabled", !m.units);
@@ -1248,6 +1277,15 @@ document.addEventListener("click", e => {
   again?.focus({ preventScroll: true });
 }, true);
 bagbar.addEventListener("click", () => bagEl.showModal());
+const shipForm = $("ship");
+[...shipForm.elements].forEach(el => { if (el.name) el.value = ship[el.name] || ""; });
+shipForm.addEventListener("input", e => {
+  if (!e.target.name) return;
+  ship[e.target.name] = e.target.value;
+  try { localStorage.setItem(SHIP_KEY, JSON.stringify(ship)); } catch (err) {}
+  $("bagSend").href = waLink(bagMessage().text);
+});
+shipForm.addEventListener("submit", e => e.preventDefault());
 $("bagClose").addEventListener("click", () => bagEl.close());
 bagEl.addEventListener("click", e => { if (e.target === bagEl) bagEl.close(); });
 $("bagClear").addEventListener("click", () => { bag = {}; setQty(0, 0); });
