@@ -776,8 +776,8 @@ body.bag-on .fab{opacity:0;pointer-events:none}
           <ul class="pack-list">
             <li><b>30 unidades</b>pedido mínimo</li>
             <li><b>Você escolhe</b>os sabores</li>
-            <li><b>Servimos</b>até acabar os gelatos</li>
-            <li><b>Freezer</b>incluso no pacote</li>
+            <li><b>Preço de revenda</b>a partir de 40 pessoas</li>
+            <li><b>Com nossa equipe</b>valor a combinar pela distância</li>
           </ul>
           <span class="uses"><span>Aniversários</span><span>Casamentos</span><span>Corporativo</span><span>Confraternizações</span></span>
           <a class="btn" data-num="encomendas" data-wa="Olá, Luciano! Quero um orçamento da Severo’s para um evento. Data: ___ · Local: ___ · Convidados: ___" href="#"><svg><use href="#wa"/></svg>Pedir orçamento</a>
@@ -795,7 +795,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
       <div class="wrap rv">
         <span class="logo" style="width:min(260px,62vw);margin:0 auto 18px;color:var(--peach)" aria-hidden="true"></span>
         <h2>Porque você merece!</h2>
-        <p>Pedidos pelo WhatsApp. Entregamos em Paulista (R$ 6,00) e Olinda (R$ 8,00). Recife, a combinar. Aceitamos Pix e cartão.</p>
+        <p>Pedidos pelo WhatsApp. Entregamos em Paulista (R$ 6,00) e Olinda (R$ 8,00). Recife, a combinar. Aceitamos Pix ou cartão por link de pagamento.</p>
         <span class="soon">Em breve também no iFood</span>
         <a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
         <span class="phone" id="phone">(81) 98196-2601</span>
@@ -830,7 +830,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
       <p class="fees full">Entrega: Paulista R$ 6,00 · Olinda R$ 8,00 · Recife e outras cidades a combinar</p>
       <fieldset class="pay full"><legend>Como vai pagar?</legend>
         <label><input type="radio" name="pag" value="Pix"><span>Pix</span></label>
-        <label><input type="radio" name="pag" value="Cartão"><span>Cartão</span></label>
+        <label><input type="radio" name="pag" value="Cartão (link de pagamento)"><span>Cartão · link</span></label>
       </fieldset>
     </form>
   </div>
@@ -891,7 +891,7 @@ const ALL_PRODUCTS = [
     desc:"Cobertura branca com crocante e um coração de doce de leite na primeira mordida." },
   { cat:"Gelato", name:"Gotas de chocolate", soon:true, price:null, media:"photo", img:"img/gotas-chocolate.jpg", bg:"#F4EBDD", pal:"gotas",
     desc:"Base cremosa de leite com gotas de chocolate e cobertura branca." },
-  { cat:"Croissant gelado", name:"Croissant gelado", price:28, media:"photo", img:"img/croissant.jpg", bg:"#F6E3C6", pal:"croissant",
+  { cat:"Croissant gelado", name:"Croissant gelado", price:28, g:"cerca de 300", media:"photo", img:"img/croissant.jpg", bg:"#F6E3C6", pal:"croissant",
     desc:"Você escolhe 2 recheios (Nutella, brigadeiro de ninho, doce de leite ou pistache) e um sabor de gelato. O gelato é cortado e colocado dentro do croissant, com um toque especial do chef por cima." },
   { cat:"Brownie", name:"Brownie 75% cacau", price:7.5, g:89, media:"none", bg:"#EFDCCD", pal:"brownie",
     desc:"O nosso brownie é feito com chocolate 75% cacau." }
@@ -1349,7 +1349,7 @@ function renderBag(){
     : `<li class="empty">Seu pedido está vazio. Escolha os sabores no cardápio.</li>`;
   $("bagTot").textContent = brl(m.tot);
   $("bagSub").innerHTML = m.fee === undefined ? "" : `<div><span>Gelatos</span><span>${brl(m.sub)}</span></div><div><span>Entrega · ${esc(ship.cidade)}</span><span>${m.fee === null ? "a combinar" : brl(m.fee)}</span></div>`;
-  $("bagNote").textContent = m.open ? "Alguns sabores ainda estão com valor a confirmar. A Severo’s confirma no WhatsApp, junto com a entrega." : (m.fee === undefined ? "Escolha a cidade para somar a entrega. Aceitamos Pix e cartão." : m.fee === null ? "A entrega para essa cidade é combinada no WhatsApp. Aceitamos Pix e cartão." : "Aceitamos Pix e cartão. A Severo’s confirma o pedido no WhatsApp.");
+  $("bagNote").textContent = m.open ? "Alguns sabores ainda estão com valor a confirmar. A Severo’s confirma no WhatsApp, junto com a entrega." : (m.fee === undefined ? "Escolha a cidade para somar a entrega. Aceitamos Pix ou cartão por link." : m.fee === null ? "A entrega para essa cidade é combinada no WhatsApp. Aceitamos Pix ou cartão por link." : "Aceitamos Pix ou cartão por link. A Severo’s confirma o pedido no WhatsApp.");
   const send = $("bagSend");
   send.href = waLink(m.text);
   send.toggleAttribute("aria-disabled", !m.units);
