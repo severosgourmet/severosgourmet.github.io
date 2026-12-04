@@ -334,6 +334,8 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .phone{font:400 clamp(1.5rem,3.2vw,2rem)/1 var(--serif);user-select:all;font-variant-numeric:tabular-nums}
 .order .link{color:var(--peach)}
 .soon{display:inline-flex;align-items:center;gap:9px;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust-deep);background:var(--gold,#E7C077);padding:10px 16px;border-radius:999px;transform:rotate(-2deg)}
+.soon .soon-logo{width:24px;height:24px;border-radius:6px;margin:-7px 0 -7px -6px;display:block;flex:none}
+.soon:has(.soon-logo)::before{display:none}
 .soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:twinkle 1.6s ease-in-out infinite}
 
 footer{background:var(--rust-deep);color:var(--peach)}
@@ -822,7 +824,8 @@ body.bag-on .fab{opacity:0;pointer-events:none}
         <span class="logo" style="width:min(260px,62vw);margin:0 auto 18px;color:var(--peach)" aria-hidden="true"></span>
         <h2>Porque você merece!</h2>
         <p>Pedidos pelo WhatsApp, com 1 dia de antecedência. Entregamos em Paulista (R$ 6,00) e Olinda (R$ 8,00). Recife, a combinar. Aceitamos Pix ou cartão por link de pagamento.</p>
-        <span class="soon">Em breve também no 99Food</span>
+        <!-- quando a loja estiver no 99Food: trocar este <span> por <a class="soon" href="LINK_DA_LOJA_NO_99FOOD" target="_blank" rel="noopener"> -->
+        <span class="soon"><img class="soon-logo" src="img/99food-icone.png" alt="" width="24" height="24">Em breve também no 99Food</span>
         <a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
         <span class="phone" id="phone">(81) 98196-2601</span>
         <button class="link" type="button" id="copy">Copiar número</button>
