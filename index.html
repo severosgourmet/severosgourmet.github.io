@@ -308,6 +308,15 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .events-copy > p{max-width:44ch;color:var(--muted)}
 .uses{display:flex;flex-wrap:wrap;gap:8px}
 .uses span{font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rust-deep);padding:9px 12px;border:1px solid var(--line);border-radius:999px}
+.events-film{position:relative;z-index:3;display:grid;grid-template-columns:auto minmax(0,30ch);gap:clamp(32px,5vw,72px);align-items:center;justify-content:center;margin-top:clamp(72px,9vw,120px)}
+.film{position:relative;width:min(300px,78vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:var(--rust);box-shadow:0 50px 80px -46px rgba(94,30,11,.6)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film .snd{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:0;border-radius:999px;background:rgba(40,12,2,.62);color:var(--peach);font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px)}
+.film .snd svg{width:15px;height:15px}
+.film-copy{display:grid;gap:16px;justify-items:start}
+.film-copy h3{margin:0;font:400 clamp(1.7rem,3vw,2.4rem)/1.05 var(--serif);color:var(--rust)}
+.film-copy p{margin:0;color:var(--muted)}
+@media (max-width:900px){.events-film{grid-template-columns:1fr;justify-items:center;text-align:center}.film-copy{justify-items:center}}
 @media (max-width:900px){.events .wrap{grid-template-columns:1fr}.events .mega{top:8%;margin-top:0;left:0}}
 
 /* ---------- pedido ---------- */
@@ -786,6 +795,14 @@ body.bag-on .fab{opacity:0;pointer-events:none}
           <a class="btn" data-num="encomendas" data-wa="Olá, Luciano! Quero um orçamento da Severo’s para um evento. Data: ___ · Local: ___ · Convidados: ___" href="#"><svg><use href="#wa"/></svg>Pedir orçamento</a>
         </div>
       </div>
+      <div class="wrap events-film rv">
+        <figure class="film" style="margin:0"><video id="filmVid" src="video/casamento.mp4" poster="video/casamento.jpg" muted loop playsinline preload="none" aria-label="Convidados de um casamento comendo gelatos da Severo’s na festa"></video><button class="snd" type="button" id="filmSnd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="filmWave" d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Ouvir com som</span></button></figure>
+        <div class="film-copy">
+          <span class="eyebrow">Num casamento</span>
+          <h3>O melhor gelato da festa</h3>
+          <p>Gelatos da Severo’s passando de mão em mão na pista. É isso que a gente leva para o seu evento.</p>
+        </div>
+      </div>
       <canvas class="cv front"></canvas>
     </div>
   </section>
@@ -1238,6 +1255,20 @@ document.querySelectorAll(".reels video").forEach(v => {
     else v.pause();
   }, { threshold: .35 }).observe(v);
 });
+/* vídeo do casamento em Eventos: toca sem som quando aparece; o botão liga o som */
+(() => {
+  const v = document.getElementById("filmVid"), b = document.getElementById("filmSnd");
+  if (!v) return;
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting){ if (v.preload === "none") v.preload = "auto"; if (!reduce || !v.muted) v.play().catch(() => {}); }
+    else v.pause();
+  }, { threshold: .35 }).observe(v);
+  b.addEventListener("click", () => {
+    v.muted = !v.muted; b.setAttribute("aria-pressed", String(!v.muted));
+    b.querySelector("span").textContent = v.muted ? "Ouvir com som" : "Tirar o som";
+    if (!v.muted){ v.currentTime = v.currentTime; v.play().catch(() => {}); }
+  });
+})();
 /* ============================ A EXPLOSÃO ============================ */
 const stage = $("novidade"), gelato = $("gelato"), glow = $("glow"), live = $("live");
 const boomField = new Field(stage, "biscoito");
