@@ -239,9 +239,14 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .m.blank svg{width:46%;height:auto;aspect-ratio:1;color:var(--peach)}
 .board .cap{position:absolute;z-index:5;left:0;right:0;bottom:20px;display:flex;justify-content:space-between;padding-inline:28px;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust-deep);font-variant-numeric:tabular-nums}
 .chips,.pinfo{display:none}
+.soon-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:22px 0 0;padding:16px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:15px}
+.soon-line b{font:400 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--biscuit)}
+.soon-line.soon-m{display:none}
 @media (max-width:900px){
   .menu .wrap{grid-template-columns:1fr;gap:0}
   .items{display:none}
+  .soon-line.soon-d{display:none}
+  .soon-line.soon-m{display:flex}
   .menu-head{margin-bottom:22px}
   .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gr)) 18px calc(-1 * var(--gl));padding:2px var(--gr) 4px var(--gl);scroll-snap-type:x proximity}
   .chips::-webkit-scrollbar{display:none}
@@ -697,6 +702,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
           <p>Escolha os sabores, a quantidade de cada um e mande tudo de uma vez. O pedido chega pronto no nosso WhatsApp.</p>
         </div>
         <ol class="items" id="items"></ol>
+        <p class="soon-line soon-d" data-soon></p>
       </div>
       <div>
         <div class="poster board" id="board">
@@ -709,6 +715,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
         </div>
         <div class="chips" id="chips" role="group" aria-label="Escolher sabor"></div>
         <div class="pinfo" id="pinfo" aria-live="polite"></div>
+        <p class="soon-line soon-m" data-soon></p>
       </div>
     </div>
   </section>
@@ -849,7 +856,7 @@ const WHATSAPP_ENCOMENDAS = "5581997061481";   // Luciano: encomendas de Natal e
    Coluna A = nome do sabor como está no site. Sem link = todos disponíveis.
    Coluna B: "Disponível" (ou Sim) mostra o selo Disponível; qualquer outra coisa ("Em produção", "Indisponível", "Não") mostra Em produção. */
 const ESTOQUE_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRGVGc2h9-yAXKH6VYlZ6-rwfSlbG34ns2TM-9aF8YnCYJ7B_Q5-0wxLsPHlfaQapv6FVsESu_fCvyI/pub?gid=0&single=true&output=csv";
-const PRODUCTS = [
+const ALL_PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
     desc:"Base de leite e creme de leite com Biscoff na massa, recheado com doce de leite e uma fina camada de chocolate branco. Por fora, um belo Biscoff inteiro." },
   { cat:"Gelato", name:"Supermaltine", price:11.5, g:137, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
@@ -860,7 +867,7 @@ const PRODUCTS = [
     desc:"Base de leite e creme de leite, recheado com Nutella e leite Ninho em pó." },
   { cat:"Gelato", name:"Oreo com Nutella", price:11.5, g:137, media:"none", bg:"#ECE6E2", pal:"oreo",
     desc:"Base de leite e creme de leite com pedaços de Oreo na massa, recheado com Nutella." },
-  { cat:"Gelato", name:"Tortinha de maracujá", price:null, media:"photo", img:"img/maracuja.jpg", bg:"#F8E9C4", pal:"maracuja",
+  { cat:"Gelato", name:"Tortinha de maracujá", soon:true, price:null, media:"photo", img:"img/maracuja.jpg", bg:"#F8E9C4", pal:"maracuja",
     desc:"Inspirado na torta de maracujá: gelato cremoso de maracujá com cobertura branca." },
   { cat:"Gelato", name:"Tortinha de limão", price:11.5, g:137, media:"photo", img:"img/limao.jpg", bg:"#EEF0D2", pal:"limao",
     desc:"Base de leite e creme de leite, recheado com mousse de limão e biscoito maizena." },
@@ -878,17 +885,20 @@ const PRODUCTS = [
     desc:"Base de leite e creme de leite com pedaços de abacaxi. No recheio, creme de leite condensado com abacaxi." },
   { cat:"Gelato", name:"Doce de leite com paçoca", price:11.5, g:137, media:"photo", img:"img/doce-pacoca.jpg", bg:"#F3E0C4", pal:"pacoca",
     desc:"Base de leite e creme de leite com amendoim e paçoca, recheado com doce de leite." },
-  { cat:"Gelato", name:"Caramelo crocante", price:null, media:"cut", img:"img/caramelo-recorte.png", bite:[.25,.85,0,.14], bg:"#F3DFC6", pal:"caramelo",
+  { cat:"Gelato", name:"Caramelo crocante", soon:true, price:null, media:"cut", img:"img/caramelo-recorte.png", bite:[.25,.85,0,.14], bg:"#F3DFC6", pal:"caramelo",
     desc:"Banhado em cobertura de caramelo com pedaços crocantes de amendoim." },
   { cat:"Gelato", name:"Doce de leite", price:null, media:"cut", img:"img/doce-de-leite-recorte.png", bite:[.45,.85,0,.14], bg:"#F7EEDD", pal:"doce",
     desc:"Cobertura branca com crocante e um coração de doce de leite na primeira mordida." },
-  { cat:"Gelato", name:"Gotas de chocolate", price:null, media:"photo", img:"img/gotas-chocolate.jpg", bg:"#F4EBDD", pal:"gotas",
+  { cat:"Gelato", name:"Gotas de chocolate", soon:true, price:null, media:"photo", img:"img/gotas-chocolate.jpg", bg:"#F4EBDD", pal:"gotas",
     desc:"Base cremosa de leite com gotas de chocolate e cobertura branca." },
   { cat:"Croissant gelado", name:"Croissant gelado", price:28, media:"photo", img:"img/croissant.jpg", bg:"#F6E3C6", pal:"croissant",
     desc:"Você escolhe 2 recheios (Nutella, brigadeiro de ninho, doce de leite ou pistache) e um sabor de gelato. O gelato é cortado e colocado dentro do croissant, com um toque especial do chef por cima." },
   { cat:"Brownie", name:"Brownie 75% cacau", price:7.5, g:89, media:"none", bg:"#EFDCCD", pal:"brownie",
     desc:"O nosso brownie é feito com chocolate 75% cacau." }
 ];
+/* soon:true = sabor em pausa: sai do cardápio e aparece só na linha "Voltam em breve". Para voltar, apague o soon:true. */
+const PRODUCTS = ALL_PRODUCTS.filter(p => !p.soon);
+const SOON = ALL_PRODUCTS.filter(p => p.soon).map(p => p.name);
 /* ==================================================================== */
 
 /* Como cada sabor explode: mode = movimento, mix = pedacinhos (formato, cores e quantidade) */
@@ -1271,7 +1281,7 @@ new IntersectionObserver(([en]) => {
 }, { threshold: [0, .55] }).observe(stage);
 
 /* ============================ SACOLA (vários sabores num pedido só) ============================ */
-const BAG_KEY = "severos-pedido";
+const BAG_KEY = "severos-pedido-v2";   // v2: o cardápio mudou de ordem, sacolas antigas começam vazias
 let bag = {};
 try { bag = JSON.parse(localStorage.getItem(BAG_KEY)) || {}; } catch (e) { bag = {}; }
 Object.keys(bag).forEach(k => { if (!PRODUCTS[k] || !(bag[k] > 0)) delete bag[k]; });
@@ -1383,6 +1393,10 @@ bagEl.addEventListener("click", e => { if (e.target === bagEl) bagEl.close(); })
 $("bagClear").addEventListener("click", () => { bag = {}; setQty(0, 0); });
 
 /* ============================ SABORES ============================ */
+document.querySelectorAll("[data-soon]").forEach(el => {
+  if (!SOON.length){ el.remove(); return; }
+  el.innerHTML = `<b>Voltam em breve</b><span>${SOON.map(esc).join(" · ")}</span>`;
+});
 const board = $("board"), bname = $("bname"), bmedia = $("bmedia"), items = $("items"), chips = $("chips"), pinfo = $("pinfo");
 const boardField = new Field(board, PRODUCTS[0].pal);
 bmedia.innerHTML = PRODUCTS.map(p =>
