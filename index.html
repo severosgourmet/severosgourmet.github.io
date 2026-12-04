@@ -587,7 +587,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
     <div class="poster hero-stage" id="heroStage">
       <canvas class="cv back"></canvas>
       <p class="mega sans" id="heroMega" aria-hidden="true"><span>GELATO</span><span>GELATO</span><span>GELATO</span></p>
-      <img class="cut" id="heroCut" src="img/doce-de-leite-recorte.png" alt="Gelato de doce de leite com cobertura branca e crocante, mordido, segurado na mão" width="344" height="492" fetchpriority="high">
+      <img class="cut" id="heroCut" src="img/doce-de-leite-recorte.png" alt="Gelato de doce de leite com paçoca, com cobertura branca e crocante, mordido, segurado na mão" width="344" height="492" fetchpriority="high">
       <canvas class="cv front"></canvas>
       <div class="note" aria-hidden="true">
         <span class="hw">100%<br>artesanal</span>
@@ -887,8 +887,6 @@ const ALL_PRODUCTS = [
     desc:"Base de leite e creme de leite com amendoim e paçoca, recheado com doce de leite." },
   { cat:"Gelato", name:"Caramelo crocante", soon:true, price:null, media:"cut", img:"img/caramelo-recorte.png", bite:[.25,.85,0,.14], bg:"#F3DFC6", pal:"caramelo",
     desc:"Banhado em cobertura de caramelo com pedaços crocantes de amendoim." },
-  { cat:"Gelato", name:"Doce de leite", price:null, media:"cut", img:"img/doce-de-leite-recorte.png", bite:[.45,.85,0,.14], bg:"#F7EEDD", pal:"doce",
-    desc:"Cobertura branca com crocante e um coração de doce de leite na primeira mordida." },
   { cat:"Gelato", name:"Gotas de chocolate", soon:true, price:null, media:"photo", img:"img/gotas-chocolate.jpg", bg:"#F4EBDD", pal:"gotas",
     desc:"Base cremosa de leite com gotas de chocolate e cobertura branca." },
   { cat:"Croissant gelado", name:"Croissant gelado", price:28, g:"cerca de 300", media:"photo", img:"img/croissant.jpg", bg:"#F6E3C6", pal:"croissant",
@@ -1281,7 +1279,7 @@ new IntersectionObserver(([en]) => {
 }, { threshold: [0, .55] }).observe(stage);
 
 /* ============================ SACOLA (vários sabores num pedido só) ============================ */
-const BAG_KEY = "severos-pedido-v2";   // v2: o cardápio mudou de ordem, sacolas antigas começam vazias
+const BAG_KEY = "severos-pedido-v3";   // v3: o cardápio mudou de ordem, sacolas antigas começam vazias
 let bag = {};
 try { bag = JSON.parse(localStorage.getItem(BAG_KEY)) || {}; } catch (e) { bag = {}; }
 Object.keys(bag).forEach(k => { if (!PRODUCTS[k] || !(bag[k] > 0)) delete bag[k]; });
