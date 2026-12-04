@@ -118,6 +118,11 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .hero .cut{height:min(66%,128vw);translate:calc(-50% + var(--mx,0) * 10px) calc(var(--my,0) * 6px + var(--py,0px));animation:up 1.4s .2s var(--ease) both;pointer-events:auto;cursor:pointer}
 @keyframes up{from{transform:translateY(16%);opacity:0}}
 .hero-ui{position:absolute;z-index:5;left:0;right:0;bottom:clamp(36px,7%,72px)}
+.tilt-hint{position:absolute;z-index:8;left:50%;bottom:calc(var(--hui,220px) + 14px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rust);background:rgba(255,250,245,.88);border:1px solid rgba(126,42,8,.22);border-radius:999px;padding:10px 15px;box-shadow:0 8px 24px rgba(96,25,0,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;animation:fade .8s 1.4s both;transition:opacity .5s,transform .5s}
+.tilt-hint svg{width:17px;height:17px;flex:none;animation:tilt 2.4s ease-in-out infinite}
+.tilt-hint[hidden]{display:none}
+.tilt-hint.off{opacity:0;transform:translateX(-50%) translateY(8px);pointer-events:none}
+@keyframes tilt{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 .hero-ui .wrap{display:flex;justify-content:space-between;align-items:end;gap:32px}
 .hero-ui .l{display:grid;gap:22px;max-width:300px;animation:fade 1s .6s both}
 .hero-ui .l p{font-size:1.02rem;color:var(--rust-deep)}
@@ -605,6 +610,7 @@ body.bag-on .fab{opacity:0;pointer-events:none}
         <span class="hw">100%<br>artesanal</span>
         <svg viewBox="0 0 130 70"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M124 46c-6 16-26 20-32 6-5-12 8-24 16-12 7 11-6 26-26 24-24-2-46-20-60-44M22 20l-2 13M22 20l12 4"/></svg>
       </div>
+      <button class="tilt-hint" id="tiltHint" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9c-1.4 2-1.4 4 0 6M21 9c1.4 2 1.4 4 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Toque e incline o celular</button>
       <h1 class="sr">Severo’s Gourmet, gelato artesanal no palito</h1>
     </div>
     <div class="hero-ui">
@@ -1224,14 +1230,26 @@ if (!reduce && matchMedia("(hover:hover)").matches){
      parado, ele balança de leve sozinho para a abertura nunca ficar estática */
   const tgt = { x: 0, y: 0 }, cur = { x: 0, y: 0 }; let src = "idle", lastIn = 0, hraf = 0, heroVis = true;
   const clamp = v => Math.max(-1, Math.min(1, v));
-  const onTilt = e => { if (e.gamma == null) return; tgt.x = clamp(e.gamma / 22); tgt.y = clamp((e.beta - 45) / 28); src = "tilt"; lastIn = performance.now(); };
+  const hint = $("tiltHint"); let tiltOn = false;
+  const hideHint = () => { if (hint) hint.classList.add("off"); };
+  const onTilt = e => { if (e.gamma == null) return; if (!tiltOn){ tiltOn = true; hideHint(); } tgt.x = clamp(e.gamma / 22); tgt.y = clamp((e.beta - 45) / 28); src = "tilt"; lastIn = performance.now(); };
   addEventListener("deviceorientation", onTilt);
   const onTouch = e => { const t = e.touches[0]; if (!t) return; const r = heroStage.getBoundingClientRect(); tgt.x = clamp(((t.clientX - r.left) / r.width - .5) * 2.4); tgt.y = clamp(((t.clientY - r.top) / r.height - .5) * 2.4); src = "touch"; lastIn = performance.now(); };
   heroStage.addEventListener("touchstart", onTouch, { passive: true });
   heroStage.addEventListener("touchmove", onTouch, { passive: true });
-  /* iPhone pede permissão para usar a inclinação: pede no primeiro toque na abertura */
+  /* iPhone só libera a inclinação depois que a pessoa autoriza, e o pedido só vale num toque simples
+     (o começo de uma rolagem não conta). Por isso: pede em qualquer toque simples na página, tenta de novo
+     até a pessoa responder, e mostra um convite discreto na abertura enquanto não houver resposta. */
   if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function"){
-    heroStage.addEventListener("touchend", () => { DeviceOrientationEvent.requestPermission().catch(() => {}); }, { once: true });
+    if (hint) hint.hidden = false;
+    let answered = false;
+    const ask = e => {
+      if (answered || (e.target.closest("a") && !e.target.closest("#tiltHint"))) return;
+      DeviceOrientationEvent.requestPermission()
+        .then(st => { answered = true; hideHint(); removeEventListener("click", ask, true); })
+        .catch(() => {});   // toque não aceito como gesto: tenta de novo no próximo
+    };
+    addEventListener("click", ask, true);
   }
   const loop = now => {
     if (now - lastIn > (src === "touch" ? 900 : 2500)) src = "idle";
