@@ -333,19 +333,27 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .order p{max-width:42ch;opacity:.82}
 .phone{font:400 clamp(1.5rem,3.2vw,2rem)/1 var(--serif);user-select:all;font-variant-numeric:tabular-nums}
 .order .link{color:var(--peach)}
-.order-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.order-actions{width:min(560px,100%);display:grid;gap:14px;margin-top:6px}
+.order-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.order-btns .btn{justify-content:center;padding:19px 18px}
+.phone-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;margin:10px 0 6px}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.social,.spot{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:18px;background:rgba(249,220,195,.07);border:1px solid rgba(249,220,195,.2);color:var(--peach);text-decoration:none;text-align:left;transition:background .3s,border-color .3s}
+.social:hover,.spot:hover{background:rgba(249,220,195,.13);border-color:rgba(249,220,195,.45)}
+.social svg,.spot svg{width:20px;height:20px;flex:none}
+.social span{font:400 1.2rem/1 var(--serif)}
+.social small,.spots-t{display:block;font:400 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.social small{margin-bottom:6px}
+.spots-t{margin-top:14px}
+.spot-txt{flex:1;min-width:0}
+.spot-txt b{display:block;font:400 1.25rem/1.1 var(--serif);margin-bottom:5px}
+.spot-txt span{display:block;font-size:14px;opacity:.8;line-height:1.4}
+.spot-go{flex:none;font:400 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+@media (max-width:560px){.order-btns{grid-template-columns:1fr}.spot{flex-wrap:wrap;align-items:flex-start}.spot svg{margin-top:2px}.spot-txt{flex:1 1 calc(100% - 40px)}.spot-go{margin-left:34px}}
+body.at-order .fab{opacity:0;pointer-events:none}
 .btn.food{background:transparent;border-color:rgba(249,220,195,.55);color:var(--peach)}
 .btn.food:hover{background:rgba(249,220,195,.12);border-color:var(--peach)}
 .btn.food img{width:22px;height:22px;border-radius:6px;margin:-4px 0 -4px -8px;display:block}
-.spots{display:grid;justify-items:center;gap:12px;margin-top:18px;width:min(560px,100%)}
-.spots > small{font:400 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.75}
-.spot{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:16px 20px;border:1px solid rgba(249,220,195,.35);border-radius:20px}
-.spot svg{width:22px;height:22px;flex:none;color:var(--peach)}
-.spot div{flex:1;min-width:0}
-.spot b{display:block;font:400 1.3rem/1.1 var(--serif);margin-bottom:4px}
-.spot span{display:block;font-size:14px;opacity:.82}
-.spot a{flex:none;color:var(--peach);font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-underline-offset:4px}
-@media (max-width:560px){.spot{flex-wrap:wrap;align-items:flex-start}.spot div{flex:1 1 calc(100% - 40px)}.spot a{margin:4px 0 0 38px}}
 .soon{display:inline-flex;align-items:center;gap:9px;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust-deep);background:var(--gold,#E7C077);padding:10px 16px;border-radius:999px;transform:rotate(-2deg)}
 .soon .soon-logo{width:24px;height:24px;border-radius:6px;margin:-7px 0 -7px -6px;display:block;flex:none}
 .soon:has(.soon-logo)::before{display:none}
@@ -837,12 +845,15 @@ body.bag-on .fab{opacity:0;pointer-events:none}
         <span class="logo" style="width:min(260px,62vw);margin:0 auto 18px;color:var(--peach)" aria-hidden="true"></span>
         <h2>Porque você merece!</h2>
         <p>Peça pelo WhatsApp, com 1 dia de antecedência, ou pelo 99Food. Entregamos em Paulista (R$ 6,00) e Olinda (R$ 8,00). Recife, a combinar. Aceitamos Pix ou cartão por link de pagamento.</p>
-        <div class="order-btns"><a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a><a class="btn food" href="https://oia.99app.com/dlp9/4GmvQ8?area=BR" target="_blank" rel="noopener"><img src="img/99food-icone.png" alt="" width="22" height="22">Pedir no 99Food</a></div>
-        <span class="phone" id="phone">(81) 98196-2601</span>
-        <button class="link" type="button" id="copy">Copiar número</button>
-        <div class="cards"><a class="ig-card" href="https://www.instagram.com/severos_gourmet/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span><small>Siga no Instagram</small>@severos_gourmet</span></a><a class="ig-card" href="https://g.page/r/CQdHTXQhqeOwEBM/review" target="_blank" rel="noopener"><svg><use href="#star"/></svg><span><small>Gostou? Conta pra gente</small>Avalie no Google</span></a></div>
-        <div class="spots"><small>Pontos de venda</small>
-          <div class="spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Fornario</b><span>R. Dr. Joaquim Nabuco, 182 · Centro · São Lourenço da Mata</span></div><a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Joaquim+Nabuco,+182,+Centro,+S%C3%A3o+Louren%C3%A7o+da+Mata,+PE" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="order-actions">
+          <div class="order-btns"><a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a><a class="btn food" href="https://oia.99app.com/dlp9/4GmvQ8?area=BR" target="_blank" rel="noopener"><img src="img/99food-icone.png" alt="" width="22" height="22">Pedir no 99Food</a></div>
+          <div class="phone-line"><span class="phone" id="phone">(81) 98196-2601</span><button class="link" type="button" id="copy">Copiar número</button></div>
+          <div class="socials">
+            <a class="social" href="https://www.instagram.com/severos_gourmet/" target="_blank" rel="noopener" aria-label="Instagram da Severo’s: @severos_gourmet"><svg><use href="#ig"/></svg><span><small>Siga no</small>Instagram</span></a>
+            <a class="social" href="https://g.page/r/CQdHTXQhqeOwEBM/review" target="_blank" rel="noopener"><svg><use href="#star"/></svg><span><small>Avalie no</small>Google</span></a>
+          </div>
+          <span class="spots-t">Pontos de venda</span>
+          <a class="spot" href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Joaquim+Nabuco,+182,+Centro,+S%C3%A3o+Louren%C3%A7o+da+Mata,+PE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="spot-txt"><b>Fornario</b><span>R. Dr. Joaquim Nabuco, 182 · Centro · São Lourenço da Mata</span></span><span class="spot-go">Ver no mapa →</span></a>
         </div>
       </div>
       <canvas class="cv front"></canvas>
@@ -1304,6 +1315,8 @@ document.querySelectorAll(".reels video").forEach(v => {
     if (!v.muted){ v.currentTime = v.currentTime; v.play().catch(() => {}); }
   });
 })();
+/* no bloco de pedido os botões já estão na tela: esconde o botão flutuante do WhatsApp */
+new IntersectionObserver(([en]) => document.body.classList.toggle("at-order", en.isIntersecting), { threshold: .25 }).observe(document.getElementById("pedir"));
 /* ============================ A EXPLOSÃO ============================ */
 const stage = $("novidade"), gelato = $("gelato"), glow = $("glow"), live = $("live");
 const boomField = new Field(stage, "biscoito");
