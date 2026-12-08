@@ -657,6 +657,86 @@ footer{background:#1C0C05}
 .novo.dark .note#bisc-price{font:400 1.5rem/1 var(--serif);letter-spacing:0;text-transform:none;opacity:1;color:var(--vanilla)}
 header.solid{background:color-mix(in srgb,var(--cream) 88%,transparent)}
 
+/* ================= fim do site: caminhos e assinatura ================= */
+.order-stage{padding-bottom:clamp(80px,9vw,120px)}
+.order-btns.one{grid-template-columns:1fr;justify-items:center}
+.order-btns.one .btn{min-width:min(340px,100%)}
+.kicker{display:block;font:400 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--caramel)}
+.paths{width:100%;max-width:1120px;margin-top:clamp(80px,10vw,130px);display:grid;gap:clamp(90px,11vw,140px);text-align:left}
+/* 99Food: foto em arco, selo girando, título editorial */
+.app{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,96px);align-items:center;color:var(--vanilla);text-decoration:none;position:relative}
+.app-ph{margin:0;aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;box-shadow:0 60px 90px -50px rgba(0,0,0,.85)}
+.app-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s var(--ease)}
+.app:hover .app-ph img{transform:scale(1.1)}
+.app-seal{position:absolute;left:calc(40% - clamp(40px,4vw,56px));bottom:5%;width:clamp(104px,10vw,132px);aspect-ratio:1;border-radius:50%;background:var(--espresso);color:var(--caramel);display:grid;place-items:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.8);border:1px solid rgba(243,228,207,.14)}
+.app-seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
+.app-seal img{width:42%;height:auto;border-radius:12px}
+.app-copy{display:grid;gap:22px;justify-items:start}
+.app-t{font:400 clamp(3rem,7vw,6rem)/.92 var(--serif);letter-spacing:-.03em;color:var(--vanilla)}
+.app-t em{font-style:italic;color:var(--caramel)}
+.app-p{max-width:40ch;color:rgba(243,228,207,.72);font-size:1rem}
+.app-go{display:inline-flex;align-items:center;gap:18px;font:400 clamp(1.25rem,2vw,1.6rem)/1 var(--serif);color:var(--vanilla);padding-bottom:10px;border-bottom:1px solid rgba(243,228,207,.35);transition:border-color .4s,gap .5s var(--ease)}
+.app-go i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(243,228,207,.4);transition:background .4s var(--ease),color .4s,border-color .4s}
+.app-go svg{width:20px;height:20px}
+.app:hover .app-go,.app:focus-visible .app-go{gap:26px;border-color:var(--caramel)}
+.app:hover .app-go i,.app:focus-visible .app-go i{background:var(--caramel);border-color:var(--caramel);color:var(--espresso)}
+/* pontos de venda: índice, não cartões */
+.where-to{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(36px,6vw,96px);align-items:start}
+.where-h{display:grid;gap:18px;position:sticky;top:110px}
+.where-h h3{font:400 clamp(2.2rem,4vw,3.4rem)/1 var(--serif);color:var(--vanilla)}
+.where-h h3 em{font-style:italic;color:var(--caramel)}
+.where-h p{color:rgba(243,228,207,.66);max-width:30ch}
+.places{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,228,207,.18)}
+.places li{border-bottom:1px solid rgba(243,228,207,.18)}
+.places a{display:grid;grid-template-columns:34px 104px minmax(0,1fr) auto;gap:22px;align-items:center;padding:30px 6px;color:var(--vanilla);text-decoration:none;position:relative;transition:padding .5s var(--ease)}
+.places a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,144,79,.10),transparent 70%);opacity:0;transition:opacity .5s}
+.places a:hover{padding-left:16px}
+.places a:hover::before{opacity:1}
+.pl-n{font:400 14px/1 var(--serif);color:var(--caramel)}
+.pl-logo{height:58px;display:grid;place-items:center start}
+.pl-logo img{max-height:58px;width:auto;max-width:100%;opacity:.92;transition:opacity .4s}
+.pl-logo.wide img{max-height:none;width:100px}
+.places a:hover .pl-logo img{opacity:1}
+.pl-txt b{display:block;font:400 clamp(1.5rem,2.4vw,2rem)/1 var(--serif);margin-bottom:8px}
+.pl-txt span{display:block;font-size:14.5px;line-height:1.5;color:rgba(243,228,207,.68)}
+.pl-go{display:inline-flex;align-items:center;gap:10px;font:400 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);white-space:nowrap}
+.pl-go svg{width:16px;height:16px;transition:transform .45s var(--ease)}
+.places a:hover .pl-go svg{transform:translateX(5px)}
+/* assinatura: o rodapé continua o fundo do pedido */
+.order.dark{background:linear-gradient(to bottom,transparent 60%,#1C0C05),radial-gradient(120% 70% at 50% 0%,#3B1D10 0%,var(--espresso) 62%)!important}
+footer.signoff{background:#1C0C05;color:var(--vanilla);overflow:hidden;position:relative}
+.so-grid{display:grid!important;grid-template-columns:1.4fr 1fr 1fr;gap:40px!important;align-items:start!important;justify-content:stretch!important;padding-block:56px 30px!important;border-top:1px solid rgba(243,228,207,.14);position:relative;z-index:2;font-size:15px!important;letter-spacing:0!important}
+.so-brand .logo{height:40px;color:var(--vanilla)}
+.so-brand p{margin-top:16px;color:rgba(243,228,207,.62);line-height:1.6}
+.so-col{display:grid;gap:14px;justify-items:start}
+.so-col .kicker{margin-bottom:4px}
+footer.signoff .so-col a{display:inline-flex;align-items:center;gap:10px;opacity:1;color:var(--vanilla);font:400 1.15rem/1.1 var(--serif);text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;padding-bottom:4px;transition:background-size .5s var(--ease)}
+footer.signoff .so-col a:hover{background-size:100% 1px}
+.so-col svg{width:16px;height:16px;flex:none;color:var(--caramel)}
+.so-col img{border-radius:4px}
+.so-motto{grid-column:1/-1;justify-self:end;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--caramel);transform:rotate(-3deg);margin-top:-6px}
+.so-word{margin:0;position:relative;z-index:1;text-align:center;font:400 min(30vw,420px)/.74 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(243,228,207,.16);white-space:nowrap;margin-bottom:-.12em;pointer-events:none}
+footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20px 34px}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;gap:34px}
+  .app-ph{width:min(320px,78%);justify-self:center}
+  .app-seal{left:auto;right:calc(50% - min(160px,39%) - 30px);top:18px;bottom:auto}
+  .app-copy{justify-items:center;text-align:center}
+  .where-to{grid-template-columns:1fr;gap:28px}
+  .where-h{position:static;text-align:center;justify-items:center}
+  .places a{grid-template-columns:72px minmax(0,1fr);gap:8px 18px;padding:24px 2px}
+  .places a:hover{padding-left:2px}
+  .pl-n{display:none}
+  .pl-logo{height:48px;grid-row:span 2}
+  .pl-logo img{max-height:48px}
+  .pl-logo.wide img{width:72px}
+  .pl-go{grid-column:2}
+  .so-grid{grid-template-columns:1fr 1fr}
+  .so-brand{grid-column:1/-1}
+  .so-motto{justify-self:start}
+}
+@media (max-width:420px){.so-grid{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -936,7 +1016,6 @@ header.solid{background:color-mix(in srgb,var(--cream) 88%,transparent)}
   <section class="order dark grain" id="pedir">
     <div class="poster order-stage" id="orderStage">
       <canvas class="cv back"></canvas>
-      <p class="mega" data-fit=".96,.5" data-fit-m=".92,.13" aria-hidden="true">Severo’s</p>
       <div class="wrap rv">
         <span class="logo" style="width:min(260px,62vw);margin:0 auto 18px;color:var(--peach)" aria-hidden="true"></span>
         <span class="eyebrow num" style="color:var(--caramel)">Pedido</span>
@@ -948,15 +1027,33 @@ header.solid{background:color-mix(in srgb,var(--cream) 88%,transparent)}
           <div><dt>Antecedência</dt><dd><b>1 dia</b><br>Eventos: 4 dias</dd></div>
         </dl>
         <div class="order-actions">
-          <div class="order-btns"><a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a><a class="btn food" href="https://oia.99app.com/dlp9/4GmvQ8?area=BR" target="_blank" rel="noopener"><img src="img/99food-icone.png" alt="" width="22" height="22">Pedir no 99Food</a></div>
+          <div class="order-btns one"><a class="btn light" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a></div>
           <div class="phone-line"><span class="phone" id="phone">(81) 98196-2601</span><button class="link" type="button" id="copy">Copiar número</button></div>
-          <div class="socials">
-            <a class="social" href="https://www.instagram.com/severos_gourmet/" target="_blank" rel="noopener" aria-label="Instagram da Severo’s: @severos_gourmet"><svg><use href="#ig"/></svg><span><small>Siga no</small>Instagram</span></a>
-            <a class="social" href="https://g.page/r/CQdHTXQhqeOwEBM/review" target="_blank" rel="noopener"><svg><use href="#star"/></svg><span><small>Avalie no</small>Google</span></a>
+        </div>
+
+        <div class="paths">
+          <a class="app rv" href="https://oia.99app.com/dlp9/4GmvQ8?area=BR" target="_blank" rel="noopener">
+            <figure class="app-ph"><img src="img/oreo-nutella.jpg" alt="Gelatos de Oreo com Nutella da Severo’s, um sobre o outro" loading="lazy"></figure>
+            <span class="app-seal" aria-hidden="true"><svg viewBox="0 0 200 200"><path id="appRing" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" fill="none"/><text font-family="Jost, Futura, sans-serif" font-size="15" font-weight="500" fill="currentColor"><textPath href="#appRing" textLength="486" lengthAdjust="spacing">PEÇA PELO APP • 99FOOD • PEÇA PELO APP • 99FOOD • </textPath></text></svg><img src="img/99food-icone.png" alt="" width="54" height="54"></span>
+            <span class="app-copy">
+              <span class="kicker">Também por aplicativo</span>
+              <span class="app-t">Peça no <em>99Food</em></span>
+              <span class="app-p">Os gelatos da Severo’s também estão no 99Food. Se preferir, peça direto pelo app.</span>
+              <span class="app-go">Abrir no 99Food<i aria-hidden="true"><svg><use href="#arrow"/></svg></i></span>
+            </span>
+          </a>
+
+          <div class="where-to rv">
+            <div class="where-h">
+              <span class="kicker">Pontos de venda</span>
+              <h3>Onde encontrar <em>a Severo’s</em></h3>
+              <p>Além da entrega, nossos gelatos estão nestes endereços.</p>
+            </div>
+            <ol class="places">
+              <li><a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Joaquim+Nabuco,+182,+Centro,+S%C3%A3o+Louren%C3%A7o+da+Mata,+PE" target="_blank" rel="noopener"><span class="pl-n">01</span><span class="pl-logo"><img src="img/logo-fornario.png" alt="Logo da Fornario" loading="lazy"></span><span class="pl-txt"><b>Fornario</b><span>R. Dr. Joaquim Nabuco, 182 · Centro<br>São Lourenço da Mata</span></span><span class="pl-go">Ver no mapa<svg><use href="#arrow"/></svg></span></a></li>
+              <li><a href="https://www.google.com/maps/search/?api=1&query=Av.+Ant%C3%B4nio+Cabral+de+Souza,+1324,+Paulista,+PE" target="_blank" rel="noopener"><span class="pl-n">02</span><span class="pl-logo wide"><img src="img/logo-barbearia16-branca.png" alt="Logo da Barbearia 16" loading="lazy"></span><span class="pl-txt"><b>Barbearia 16</b><span>Av. Antônio Cabral de Souza, 1324 · loja A<br>Paulista</span></span><span class="pl-go">Ver no mapa<svg><use href="#arrow"/></svg></span></a></li>
+            </ol>
           </div>
-          <span class="spots-t">Pontos de venda</span>
-          <a class="spot" href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Joaquim+Nabuco,+182,+Centro,+S%C3%A3o+Louren%C3%A7o+da+Mata,+PE" target="_blank" rel="noopener"><span class="spot-logo"><img src="img/logo-fornario.png" alt="Logo da Fornario" loading="lazy"></span><span class="spot-txt"><b>Fornario</b><span>R. Dr. Joaquim Nabuco, 182 · Centro · São Lourenço da Mata</span></span><span class="spot-go">Ver no mapa →</span></a>
-          <a class="spot" href="https://www.google.com/maps/search/?api=1&query=Av.+Ant%C3%B4nio+Cabral+de+Souza,+1324,+Paulista,+PE" target="_blank" rel="noopener"><span class="spot-logo"><img src="img/logo-barbearia16.png" alt="Logo da Barbearia 16" loading="lazy"></span><span class="spot-txt"><b>Barbearia 16</b><span>Av. Antônio Cabral de Souza, 1324 · loja A · Paulista</span></span><span class="spot-go">Ver no mapa →</span></a>
         </div>
       </div>
       <canvas class="cv front"></canvas>
@@ -964,11 +1061,14 @@ header.solid{background:color-mix(in srgb,var(--cream) 88%,transparent)}
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span style="display:flex;align-items:center;gap:16px"><span class="logo" style="height:30px" aria-hidden="true"></span>Paulista · Olinda e região</span>
-    <span class="foot-links"><a class="ig-foot" href="https://www.instagram.com/severos_gourmet/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@severos_gourmet</a><a class="ig-foot" href="https://g.page/r/CQdHTXQhqeOwEBM/review" target="_blank" rel="noopener"><svg><use href="#star"/></svg>Avalie no Google</a></span>
+<footer class="signoff grain">
+  <div class="wrap so-grid">
+    <div class="so-brand"><span class="logo" aria-hidden="true"></span><p>Gelato artesanal no palito.<br>Paulista · Olinda e região.</p></div>
+    <div class="so-col"><span class="kicker">Acompanhe</span><a href="https://www.instagram.com/severos_gourmet/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@severos_gourmet</a><a href="https://g.page/r/CQdHTXQhqeOwEBM/review" target="_blank" rel="noopener"><svg><use href="#star"/></svg>Avalie no Google</a></div>
+    <div class="so-col"><span class="kicker">Peça</span><a data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>(81) 98196-2601</a><a href="https://oia.99app.com/dlp9/4GmvQ8?area=BR" target="_blank" rel="noopener"><img src="img/99food-icone.png" alt="" width="16" height="16">99Food</a></div>
+    <p class="so-motto hw">Porque você merece!</p>
   </div>
+  <p class="so-word" aria-hidden="true">Severo’s</p>
   <p class="credit"><a href="https://milenavlcr.github.io/portfolio" target="_blank" rel="noopener">site por <span class="credit-mv">m<i>v</i></span> Milena Valença</a></p>
 </footer>
 
@@ -1423,7 +1523,9 @@ document.querySelectorAll(".reels video").forEach(v => {
   });
 })();
 /* no bloco de pedido os botões já estão na tela: esconde o botão flutuante do WhatsApp */
-new IntersectionObserver(([en]) => document.body.classList.toggle("at-order", en.isIntersecting), { threshold: .25 }).observe(document.getElementById("pedir"));
+{ const seen = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)); document.body.classList.toggle("at-order", seen.size > 0); }, { threshold: .1 });
+  io.observe(document.getElementById("pedir")); io.observe(document.querySelector("footer")); }
 /* ============================ A EXPLOSÃO ============================ */
 const stage = $("novidade"), gelato = $("gelato"), glow = $("glow"), live = $("live");
 const boomField = new Field(stage, "biscoito");
