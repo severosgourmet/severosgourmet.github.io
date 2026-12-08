@@ -345,11 +345,14 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .social small,.spots-t{display:block;font:400 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.7}
 .social small{margin-bottom:6px}
 .spots-t{margin-top:14px}
+.spot-logo{flex:none;width:92px;height:62px;padding:6px;border-radius:12px;background:#0B0806;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(249,220,195,.18)}
+.spot-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.spot-logo img[src*="fornario"]{height:48px;width:auto}
 .spot-txt{flex:1;min-width:0}
 .spot-txt b{display:block;font:400 1.25rem/1.1 var(--serif);margin-bottom:5px}
 .spot-txt span{display:block;font-size:14px;opacity:.8;line-height:1.4}
 .spot-go{flex:none;font:400 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-@media (max-width:560px){.order-btns{grid-template-columns:1fr}.spot{flex-wrap:wrap;align-items:flex-start}.spot svg{margin-top:2px}.spot-txt{flex:1 1 calc(100% - 40px)}.spot-go{margin-left:34px}}
+@media (max-width:560px){.order-btns{grid-template-columns:1fr}.spot{flex-wrap:wrap;align-items:flex-start}.spot-txt{flex:1 1 calc(100% - 110px)}.spot-go{margin-left:106px}}
 body.at-order .fab{opacity:0;pointer-events:none}
 .btn.food{background:transparent;border-color:rgba(249,220,195,.55);color:var(--peach)}
 .btn.food:hover{background:rgba(249,220,195,.12);border-color:var(--peach)}
@@ -952,7 +955,8 @@ header.solid{background:color-mix(in srgb,var(--cream) 88%,transparent)}
             <a class="social" href="https://g.page/r/CQdHTXQhqeOwEBM/review" target="_blank" rel="noopener"><svg><use href="#star"/></svg><span><small>Avalie no</small>Google</span></a>
           </div>
           <span class="spots-t">Pontos de venda</span>
-          <a class="spot" href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Joaquim+Nabuco,+182,+Centro,+S%C3%A3o+Louren%C3%A7o+da+Mata,+PE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="spot-txt"><b>Fornario</b><span>R. Dr. Joaquim Nabuco, 182 · Centro · São Lourenço da Mata</span></span><span class="spot-go">Ver no mapa →</span></a>
+          <a class="spot" href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Joaquim+Nabuco,+182,+Centro,+S%C3%A3o+Louren%C3%A7o+da+Mata,+PE" target="_blank" rel="noopener"><span class="spot-logo"><img src="img/logo-fornario.png" alt="Logo da Fornario" loading="lazy"></span><span class="spot-txt"><b>Fornario</b><span>R. Dr. Joaquim Nabuco, 182 · Centro · São Lourenço da Mata</span></span><span class="spot-go">Ver no mapa →</span></a>
+          <a class="spot" href="https://www.google.com/maps/search/?api=1&query=Av.+Ant%C3%B4nio+Cabral+de+Souza,+1324,+Paulista,+PE" target="_blank" rel="noopener"><span class="spot-logo"><img src="img/logo-barbearia16.png" alt="Logo da Barbearia 16" loading="lazy"></span><span class="spot-txt"><b>Barbearia 16</b><span>Av. Antônio Cabral de Souza, 1324 · loja A · Paulista</span></span><span class="spot-go">Ver no mapa →</span></a>
         </div>
       </div>
       <canvas class="cv front"></canvas>
