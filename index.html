@@ -745,23 +745,40 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
 .novo-2 .novo-photo .detail{right:auto;left:-12%}
 @media (max-width:900px){.novo-2 .novo-photo .detail{left:-16%}}
 .novo.dark .note#sens-price{font:400 1.5rem/1 var(--serif);letter-spacing:0;text-transform:none;opacity:1;color:var(--vanilla)}
-.deliv{width:100%;max-width:1120px;margin-top:clamp(80px,10vw,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,.62fr);gap:clamp(20px,3vw,40px);align-items:end;text-align:left}
+.deliv{width:100%;max-width:1120px;margin-top:clamp(80px,10vw,120px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center;text-align:left}
 .deliv-t{display:grid;gap:16px;align-self:center}
+.deliv-stage{position:relative;aspect-ratio:1.25;width:100%}
+.deliv-stage img{position:absolute;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55));transition:transform 1.2s var(--ease)}
+.dv-saco{right:2%;top:0;width:66%;transform:rotate(3deg)}
+.dv-caixa{left:2%;bottom:2%;width:60%;transform:rotate(-4deg)}
+.dv-selo{left:30%;top:4%;width:19%;transform:rotate(-12deg);filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+.deliv:hover .dv-saco{transform:rotate(2deg) translateY(-6px)}
+.deliv:hover .dv-caixa{transform:rotate(-3deg) translateY(-4px)}
+.deliv:hover .dv-selo{transform:rotate(-4deg) scale(1.04)}
+
 .deliv-t h3{font:400 clamp(2rem,3.6vw,3rem)/1.02 var(--serif);color:var(--vanilla)}
 .deliv-t h3 em{font-style:italic;color:var(--caramel)}
 .deliv-t p{color:rgba(243,228,207,.7);max-width:36ch}
-.deliv figure{margin:0;overflow:hidden;border-radius:14px;box-shadow:0 50px 80px -46px rgba(0,0,0,.85)}
-.deliv figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.deliv figure:hover img{transform:scale(1.04)}
-.deliv-a{aspect-ratio:3/4}
-.deliv-b{aspect-ratio:3/4;transform:translateY(-40px)}
 @media (max-width:900px){
   .novo .wrap.novo-2{grid-template-columns:1fr}
   .novo-2 .novo-photo{order:-1}
-  .deliv{grid-template-columns:1fr 1fr;gap:14px}
+  .deliv{grid-template-columns:1fr;gap:20px}
   .deliv-t{grid-column:1/-1;text-align:center;justify-items:center;margin-bottom:10px}
-  .deliv-b{transform:translateY(24px)}
 }
+
+/* novidade: Sensação */
+.news-tick{position:relative;z-index:2;overflow:hidden;margin-top:clamp(90px,10vw,140px);border-block:1px solid rgba(243,228,207,.14);padding-block:18px}
+.news-tick > div{display:flex;align-items:center;gap:28px;width:max-content;animation:slide 34s linear infinite;white-space:nowrap}
+.news-tick span{font:400 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--caramel)}
+.news-tick em{font:italic 400 clamp(1.8rem,3.4vw,2.8rem)/1 var(--serif);color:var(--vanilla)}
+.news-tick i{font-style:normal;color:rgba(243,228,207,.4);font-size:14px}
+.novo .wrap.novo-2{margin-top:clamp(70px,8vw,110px)}
+.novo-2 .stamp.sens{left:auto;right:-3%;top:-5%;background:#7A2A26;color:var(--vanilla);transform:rotate(-10deg) scale(.4);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.4,1),opacity .4s}
+.novo-2.in .stamp.sens{transform:rotate(-10deg) scale(1);opacity:1}
+.frame.shine{position:relative}
+.frame.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,220,.28) 50%,transparent 65%);transform:translateX(-120%);animation:shine 6s var(--ease) 1.5s infinite;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
+@media (max-width:900px){.novo-2 .stamp.sens{right:-4%;top:-4%;width:84px}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -784,6 +801,10 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
     <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 12h15m-5-5 5 5-5 5"/></symbol>
     <symbol id="replay" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
+    <symbol id="stampRingSens" viewBox="0 0 200 200">
+      <path id="stampPathSens" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" fill="none"/>
+      <text font-family="Jost, Futura, sans-serif" font-size="15" font-weight="500" fill="currentColor"><textPath href="#stampPathSens" textLength="486" lengthAdjust="spacing">NOVIDADE • GELATO DE SENSAÇÃO • NOVIDADE • </textPath></text>
+    </symbol>
     <symbol id="stampRing" viewBox="0 0 200 200">
       <path id="stampPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" fill="none"/>
       <text font-family="Jost, Futura, sans-serif" font-size="15" font-weight="500" fill="currentColor"><textPath href="#stampPath" textLength="486" lengthAdjust="spacing">NOVIDADE • GELATO DE BISCOFF • NOVIDADE • </textPath></text>
@@ -895,6 +916,7 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
         </div>
       </div>
     </div>
+    <div class="news-tick" aria-hidden="true"><div><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i></div></div>
     <div class="wrap novo-2">
       <div class="novo-copy rv">
         <span class="eyebrow">Também novo</span>
@@ -905,7 +927,7 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <span class="note" id="sens-price">Preço sob consulta</span>
         </div>
       </div>
-      <div class="novo-photo rv"><div class="frame"><img src="img/sensacao.jpg" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango, na luz da janela" loading="lazy"></div><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
+      <div class="novo-photo rv"><div class="stamp sens" aria-hidden="true"><svg><use href="#stampRingSens"/></svg><span>Novo<br>sabor</span></div><div class="frame shine"><img src="img/sensacao.jpg" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango, na luz da janela" loading="lazy"></div><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
     </div>
   </section>
 
@@ -1071,8 +1093,11 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
 
         <div class="deliv rv">
           <div class="deliv-t"><span class="kicker">Como chega na sua casa</span><h3>Bem fechado, <em>do jeito que saiu daqui</em></h3><p>Os gelatos vão numa caixa de isopor com o selo da Severo’s, dentro de um saco kraft lacrado.</p></div>
-          <figure class="deliv-a"><img src="img/entrega-saco.jpg" alt="Saco kraft da entrega, fechado com o selo da Severo’s" loading="lazy"></figure>
-          <figure class="deliv-b"><img src="img/entrega-caixa.jpg" alt="Caixa de isopor da entrega com o selo da Severo’s" loading="lazy"></figure>
+          <div class="deliv-stage" aria-label="Saco kraft e caixa de isopor da entrega, com o selo da Severo’s" role="img">
+            <img class="dv-saco" src="img/entrega-saco.png" alt="" loading="lazy">
+            <img class="dv-caixa" src="img/entrega-caixa.png" alt="" loading="lazy">
+            <img class="dv-selo" src="img/entrega-selo.png" alt="" loading="lazy">
+          </div>
         </div>
 
         <div class="paths">
@@ -1449,6 +1474,7 @@ function fitAll(){
 
 /* ======================= links, header, reveal ======================= */
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa, a.dataset.num === "encomendas" ? WHATSAPP_ENCOMENDAS : WHATSAPP); a.target = "_blank"; a.rel = "noopener"; });
+{ const n2 = document.querySelector(".novo-2"); if (n2) new IntersectionObserver(([e], o) => { if (e.isIntersecting){ n2.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(n2); }
 const bisc = PRODUCTS.find(p => p.isNew);
 if (bisc?.price != null) $("bisc-price").textContent = brl(bisc.price);
 { const sens = PRODUCTS.find(p => p.name === "Sensação"); if (sens?.price != null) $("sens-price").textContent = brl(sens.price); }
@@ -1780,6 +1806,7 @@ function select(i, burst = true){
   medias.forEach((m, k) => m.classList.toggle("on", k === i));
   board.style.setProperty("--pbg", p.bg);
   $("bstamp").classList.toggle("show", !!p.isNew);
+  $("bstamp").querySelector("use").setAttribute("href", p.name === "Sensação" ? "#stampRingSens" : "#stampRing");
   bname.classList.add("out");
   setTimeout(() => { setName(p); bname.classList.remove("out"); }, reduce ? 0 : 300);
   $("bnum").textContent = `${String(i + 1).padStart(2, "0")} / ${String(PRODUCTS.length).padStart(2, "0")}`;
