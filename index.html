@@ -737,6 +737,32 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
 }
 @media (max-width:420px){.so-grid{grid-template-columns:1fr}}
 
+/* segundo lançamento e embalagem */
+.novo .wrap.novo-2{grid-template-columns:1.05fr .95fr;margin-top:clamp(110px,12vw,170px)}
+.novo.dark .novo-2 h2{color:var(--vanilla)}
+.novo.dark .novo-2 .eyebrow{color:var(--caramel)}
+.novo-2 .novo-copy > p{max-width:40ch}
+.novo-2 .novo-photo .detail{right:auto;left:-12%}
+@media (max-width:900px){.novo-2 .novo-photo .detail{left:-16%}}
+.novo.dark .note#sens-price{font:400 1.5rem/1 var(--serif);letter-spacing:0;text-transform:none;opacity:1;color:var(--vanilla)}
+.deliv{width:100%;max-width:1120px;margin-top:clamp(80px,10vw,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,.62fr);gap:clamp(20px,3vw,40px);align-items:end;text-align:left}
+.deliv-t{display:grid;gap:16px;align-self:center}
+.deliv-t h3{font:400 clamp(2rem,3.6vw,3rem)/1.02 var(--serif);color:var(--vanilla)}
+.deliv-t h3 em{font-style:italic;color:var(--caramel)}
+.deliv-t p{color:rgba(243,228,207,.7);max-width:36ch}
+.deliv figure{margin:0;overflow:hidden;border-radius:14px;box-shadow:0 50px 80px -46px rgba(0,0,0,.85)}
+.deliv figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.deliv figure:hover img{transform:scale(1.04)}
+.deliv-a{aspect-ratio:3/4}
+.deliv-b{aspect-ratio:3/4;transform:translateY(-40px)}
+@media (max-width:900px){
+  .novo .wrap.novo-2{grid-template-columns:1fr}
+  .novo-2 .novo-photo{order:-1}
+  .deliv{grid-template-columns:1fr 1fr;gap:14px}
+  .deliv-t{grid-column:1/-1;text-align:center;justify-items:center;margin-bottom:10px}
+  .deliv-b{transform:translateY(24px)}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -808,7 +834,7 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <div><a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Pedir no WhatsApp</a></div>
         </div>
         <div class="r">
-          <a class="launch" href="#novidade"><b>Novo</b><span>Gelato de Biscoff</span></a>
+          <a class="launch" href="#biscoito"><b>Novos</b><span>Biscoff e Sensação</span></a>
           <a class="link" href="#sabores">Ver sabores<svg><use href="#arrow"/></svg></a>
           <span class="where">Paulista · Olinda e região</span>
         </div>
@@ -855,7 +881,7 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
     <div class="wrap">
       <div class="novo-photo rv"><div class="frame"><img src="img/biscoito.jpg" alt="Close do gelato de Biscoff com um biscoito inteiro dentro do gelato" loading="lazy"></div><figure class="detail"><img src="img/biscoff-mordida.jpg" alt="Gelato de Biscoff mordido, mostrando a camada de biscoito por dentro" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
       <div class="novo-copy rv">
-        <span class="eyebrow num">O lançamento</span>
+        <span class="eyebrow num">Lançamentos</span>
         <h2>Gelato de Biscoff</h2>
         <p>O encontro entre cremosidade e crocância. Biscoff na massa, recheio de doce de leite com uma fina camada de chocolate branco e um Biscoff inteiro por fora.</p>
         <ul class="layers">
@@ -868,6 +894,18 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <span class="note" id="bisc-price">Preço sob consulta</span>
         </div>
       </div>
+    </div>
+    <div class="wrap novo-2">
+      <div class="novo-copy rv">
+        <span class="eyebrow">Também novo</span>
+        <h2>Gelato de Sensação</h2>
+        <p>O clássico Sensação no palito: cobertura de chocolate e recheio de morango, que aparece logo na primeira mordida.</p>
+        <div class="actions">
+          <a class="btn light" data-wa="Olá! Quero provar o novo Gelato de Sensação da Severo’s. Vim pelo site." href="#"><svg><use href="#wa"/></svg>Quero provar</a>
+          <span class="note" id="sens-price">Preço sob consulta</span>
+        </div>
+      </div>
+      <div class="novo-photo rv"><div class="frame"><img src="img/sensacao.jpg" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango" loading="lazy"></div><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
     </div>
   </section>
 
@@ -1031,6 +1069,12 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <div class="phone-line"><span class="phone" id="phone">(81) 98196-2601</span><button class="link" type="button" id="copy">Copiar número</button></div>
         </div>
 
+        <div class="deliv rv">
+          <div class="deliv-t"><span class="kicker">Como chega na sua casa</span><h3>Bem fechado, <em>do jeito que saiu daqui</em></h3><p>Os gelatos vão numa caixa de isopor com o selo da Severo’s, dentro de um saco kraft lacrado.</p></div>
+          <figure class="deliv-a"><img src="img/entrega-saco.jpg" alt="Saco kraft da entrega, fechado com o selo da Severo’s" loading="lazy"></figure>
+          <figure class="deliv-b"><img src="img/entrega-caixa.jpg" alt="Caixa de isopor da entrega com o selo da Severo’s" loading="lazy"></figure>
+        </div>
+
         <div class="paths">
           <a class="app rv" href="https://oia.99app.com/dlp9/4GmvQ8?area=BR" target="_blank" rel="noopener">
             <figure class="app-ph"><img src="img/oreo-nutella.jpg" alt="Gelatos de Oreo com Nutella da Severo’s, um sobre o outro" loading="lazy"></figure>
@@ -1117,6 +1161,8 @@ const ESTOQUE_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRGVGc2h9-y
 const ALL_PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
     desc:"Base de leite e creme de leite com Biscoff na massa, recheado com doce de leite e uma fina camada de chocolate branco. Por fora, um belo Biscoff inteiro." },
+  { cat:"Gelato", name:"Sensação", isNew:true, price:null, media:"photo", img:"img/sensacao.jpg", bg:"#EED7D2", pal:"morango",
+    desc:"O clássico Sensação no palito: cobertura de chocolate e recheio de morango." },
   { cat:"Gelato", name:"Supermaltine", price:11.5, g:137, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
     desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com Ovomaltine." },
   { cat:"Gelato", name:"Morango com ninho", price:11.5, g:137, media:"photo", img:"img/morango-ninho-2.jpg", bg:"#F7E1DC", pal:"morango",
@@ -1405,6 +1451,7 @@ function fitAll(){
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa, a.dataset.num === "encomendas" ? WHATSAPP_ENCOMENDAS : WHATSAPP); a.target = "_blank"; a.rel = "noopener"; });
 const bisc = PRODUCTS.find(p => p.isNew);
 if (bisc?.price != null) $("bisc-price").textContent = brl(bisc.price);
+{ const sens = PRODUCTS.find(p => p.name === "Sensação"); if (sens?.price != null) $("sens-price").textContent = brl(sens.price); }
 
 const hdr = $("hdr"), fab = document.querySelector(".fab"); let lastY = scrollY;
 const claimsUl = document.querySelector(".claims ul");
@@ -1570,7 +1617,7 @@ new IntersectionObserver(([en]) => {
 }, { threshold: [0, .55] }).observe(stage);
 
 /* ============================ SACOLA (vários sabores num pedido só) ============================ */
-const BAG_KEY = "severos-pedido-v3";   // v3: o cardápio mudou de ordem, sacolas antigas começam vazias
+const BAG_KEY = "severos-pedido-v4";   // v3: o cardápio mudou de ordem, sacolas antigas começam vazias
 let bag = {};
 try { bag = JSON.parse(localStorage.getItem(BAG_KEY)) || {}; } catch (e) { bag = {}; }
 Object.keys(bag).forEach(k => { if (!PRODUCTS[k] || !(bag[k] > 0)) delete bag[k]; });
