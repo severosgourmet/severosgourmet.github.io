@@ -776,9 +776,10 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
 .novo-2.in .stamp.sens{transform:rotate(-10deg) scale(1);opacity:1}
 .novo-photo.cutout{aspect-ratio:4/4.6;display:grid;place-items:center;max-width:470px;justify-self:center;width:100%}
 .novo-photo.cutout .halo{position:absolute;inset:-6% -10%;border-radius:50%;background:radial-gradient(closest-side,rgba(224,160,104,.62) 0%,rgba(160,78,54,.26) 45%,transparent 76%);pointer-events:none}
-.novo-photo.cutout .sens-cut{position:relative;z-index:2;width:78%;margin-top:0;height:auto;rotate:-8deg;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,220,190,.35))}
+.novo-photo.cutout .sens-cut{position:absolute;z-index:2;left:50%;bottom:0;width:96%;height:auto;max-width:none;translate:-50% 0;rotate:-4deg;transform-origin:50% 100%;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55));-webkit-mask:linear-gradient(to bottom,#000 82%,transparent 99%);mask:linear-gradient(to bottom,#000 82%,transparent 99%)}
 .novo-2 .novo-photo.cutout .detail{display:none}
 .novo-2 .novo-photo.cutout .stamp.sens{right:2%;top:4%}
+@media (max-width:900px){.novo-2 .novo-photo.cutout{width:min(320px,84%)}}
 .novo-2 > .novo-copy,.novo-2 > .novo-photo{position:relative;z-index:2}
 .novo-2 .sens-cut{cursor:pointer;pointer-events:auto}
 .frame.shine{position:relative}
@@ -934,7 +935,7 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <span class="note" id="sens-price">Preço sob consulta</span>
         </div>
       </div>
-      <div class="novo-photo cutout rv"><div class="stamp sens" aria-hidden="true"><svg><use href="#stampRingSens"/></svg><span>Novo<br>sabor</span></div><span class="halo" aria-hidden="true"></span><img class="sens-cut float" src="img/sensacao-recorte.png" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango" width="760" height="655" loading="lazy"><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
+      <div class="novo-photo cutout rv"><div class="stamp sens" aria-hidden="true"><svg><use href="#stampRingSens"/></svg><span>Novo<br>sabor</span></div><span class="halo" aria-hidden="true"></span><img class="sens-cut" src="img/sensacao-recorte.png" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango" width="820" height="795" loading="lazy"><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
       <canvas class="cv front"></canvas>
     </div>
   </section>
@@ -1193,7 +1194,7 @@ const ESTOQUE_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRGVGc2h9-y
 const ALL_PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
     desc:"Base de leite e creme de leite com Biscoff na massa, recheado com doce de leite e uma fina camada de chocolate branco. Por fora, um belo Biscoff inteiro." },
-  { cat:"Gelato", name:"Sensação", isNew:true, price:null, media:"cut", cls:"mid", img:"img/sensacao-recorte.png", bite:[.15,.85,.05,.3], bg:"#EED7D2", pal:"morango",
+  { cat:"Gelato", name:"Sensação", isNew:true, price:null, media:"cut", img:"img/sensacao-recorte.png", bite:[.15,.8,.02,.2], bg:"#EED7D2", pal:"morango",
     desc:"O clássico Sensação no palito: cobertura de chocolate e recheio de morango." },
   { cat:"Gelato", name:"Supermaltine", price:11.5, g:137, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
     desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com Ovomaltine." },
