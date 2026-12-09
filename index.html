@@ -240,6 +240,7 @@ nav a sup{font-size:8px;color:var(--biscuit);margin-left:3px}
 .m{position:absolute;z-index:3;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .5s var(--ease),transform .9s var(--ease);pointer-events:none}
 .m.on{opacity:1;transform:none}
 .m.cutm{left:50%;bottom:0;height:74%;translate:-50% 0;filter:drop-shadow(0 34px 34px rgba(94,30,11,.26))}
+.m.cutm.mid{bottom:15%;height:auto;width:min(66%,380px);rotate:-6deg;filter:drop-shadow(0 40px 36px rgba(60,15,5,.35))}
 .m.arch{left:50%;bottom:9%;width:min(50%,290px);aspect-ratio:3/4;translate:-50% 0;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 40px 60px -34px rgba(94,30,11,.55)}
 .m.arch img{width:100%;height:100%;object-fit:cover}
 .m.blank{display:grid;place-items:center;background:var(--rust)}
@@ -751,10 +752,8 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
 .deliv-stage img{position:absolute;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55));transition:transform 1.2s var(--ease)}
 .dv-saco{right:2%;top:0;width:66%;transform:rotate(3deg)}
 .dv-caixa{left:2%;bottom:2%;width:60%;transform:rotate(-4deg)}
-.dv-selo{left:30%;top:4%;width:19%;transform:rotate(-12deg);filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
 .deliv:hover .dv-saco{transform:rotate(2deg) translateY(-6px)}
 .deliv:hover .dv-caixa{transform:rotate(-3deg) translateY(-4px)}
-.deliv:hover .dv-selo{transform:rotate(-4deg) scale(1.04)}
 
 .deliv-t h3{font:400 clamp(2rem,3.6vw,3rem)/1.02 var(--serif);color:var(--vanilla)}
 .deliv-t h3 em{font-style:italic;color:var(--caramel)}
@@ -1096,7 +1095,6 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <div class="deliv-stage" aria-label="Saco kraft e caixa de isopor da entrega, com o selo da Severo’s" role="img">
             <img class="dv-saco" src="img/entrega-saco.png" alt="" loading="lazy">
             <img class="dv-caixa" src="img/entrega-caixa.png" alt="" loading="lazy">
-            <img class="dv-selo" src="img/entrega-selo.png" alt="" loading="lazy">
           </div>
         </div>
 
@@ -1186,7 +1184,7 @@ const ESTOQUE_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRGVGc2h9-y
 const ALL_PRODUCTS = [
   { cat:"Gelato", name:"Biscoff", isNew:true, price:14, g:167, media:"cut", img:"img/biscoito-recorte.png", bite:[.12,.7,.03,.19], bg:"#F6E6D3", pal:"biscoito",
     desc:"Base de leite e creme de leite com Biscoff na massa, recheado com doce de leite e uma fina camada de chocolate branco. Por fora, um belo Biscoff inteiro." },
-  { cat:"Gelato", name:"Sensação", isNew:true, price:null, media:"photo", img:"img/sensacao.jpg", bg:"#EED7D2", pal:"morango",
+  { cat:"Gelato", name:"Sensação", isNew:true, price:null, media:"cut", cls:"mid", img:"img/sensacao-recorte.png", bite:[.15,.85,.05,.3], bg:"#EED7D2", pal:"morango",
     desc:"O clássico Sensação no palito: cobertura de chocolate e recheio de morango." },
   { cat:"Gelato", name:"Supermaltine", price:11.5, g:137, media:"photo", img:"img/supermaltine.jpg", bg:"#F1DCCB", pal:"ovomaltine",
     desc:"Base de leite e creme de leite com chocolate 50% cacau, recheado com Ovomaltine." },
@@ -1770,7 +1768,7 @@ document.querySelectorAll("[data-soon]").forEach(el => {
 const board = $("board"), bname = $("bname"), bmedia = $("bmedia"), items = $("items"), chips = $("chips"), pinfo = $("pinfo");
 const boardField = new Field(board, PRODUCTS[0].pal);
 bmedia.innerHTML = PRODUCTS.map(p =>
-  p.media === "cut" ? `<img class="m cutm" src="${p.img}" alt="${esc(fullName(p))}" loading="lazy">`
+  p.media === "cut" ? `<img class="m cutm${p.cls ? " " + p.cls : ""}" src="${p.img}" alt="${esc(fullName(p))}" loading="lazy">`
   : p.media === "photo" ? `<div class="m arch"><img src="${p.img}" alt="${esc(fullName(p))}" loading="lazy"></div>`
   : `<div class="m arch blank" role="img" aria-label="${esc(p.name)}"><svg aria-hidden="true"><use href="#seal"/></svg></div>`).join("");
 items.innerHTML = PRODUCTS.map((p, i) => `
