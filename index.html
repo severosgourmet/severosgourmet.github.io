@@ -775,10 +775,12 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
 .novo-2 .stamp.sens{left:auto;right:-3%;top:-5%;background:#7A2A26;color:var(--vanilla);transform:rotate(-10deg) scale(.4);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.4,1),opacity .4s}
 .novo-2.in .stamp.sens{transform:rotate(-10deg) scale(1);opacity:1}
 .novo-photo.cutout{aspect-ratio:4/4.6;display:grid;place-items:center;max-width:470px;justify-self:center;width:100%}
-.novo-photo.cutout .halo{position:absolute;left:9%;right:9%;top:10%;bottom:0;border-radius:999px 999px 14px 14px;background:radial-gradient(70% 55% at 50% 40%,#F6E4DE 0%,#EBCFC6 60%,#DDB7AC 100%);box-shadow:0 60px 90px -50px rgba(0,0,0,.8);pointer-events:none}
-.novo-photo.cutout .sens-cut{position:relative;z-index:2;width:62%;margin-top:14%;height:auto;rotate:-8deg;filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))}
+.novo-photo.cutout .halo{position:absolute;inset:-6% -10%;border-radius:50%;background:radial-gradient(closest-side,rgba(224,160,104,.62) 0%,rgba(160,78,54,.26) 45%,transparent 76%);pointer-events:none}
+.novo-photo.cutout .sens-cut{position:relative;z-index:2;width:78%;margin-top:0;height:auto;rotate:-8deg;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,220,190,.35))}
 .novo-2 .novo-photo.cutout .detail{display:none}
 .novo-2 .novo-photo.cutout .stamp.sens{right:2%;top:4%}
+.novo-2 > .novo-copy,.novo-2 > .novo-photo{position:relative;z-index:2}
+.novo-2 .sens-cut{cursor:pointer;pointer-events:auto}
 .frame.shine{position:relative}
 .frame.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,220,.28) 50%,transparent 65%);transform:translateX(-120%);animation:shine 6s var(--ease) 1.5s infinite;pointer-events:none}
 @keyframes shine{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
@@ -921,7 +923,8 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
       </div>
     </div>
     <div class="news-tick" aria-hidden="true"><div><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i><span>Novidade</span><i>✦</i><em>Gelato de Sensação</em><i>✦</i><span>Chocolate e morango</span><i>✦</i></div></div>
-    <div class="wrap novo-2">
+    <div class="wrap novo-2" id="sensStage">
+      <canvas class="cv back"></canvas>
       <div class="novo-copy rv">
         <span class="eyebrow">Também novo</span>
         <h2>Gelato de Sensação</h2>
@@ -931,7 +934,8 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <span class="note" id="sens-price">Preço sob consulta</span>
         </div>
       </div>
-      <div class="novo-photo cutout rv"><div class="stamp sens" aria-hidden="true"><svg><use href="#stampRingSens"/></svg><span>Novo<br>sabor</span></div><span class="halo" aria-hidden="true"></span><img class="sens-cut float" src="img/sensacao-recorte.png" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango" width="760" height="655" loading="lazy"><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div></div>
+      <div class="novo-photo cutout rv"><div class="stamp sens" aria-hidden="true"><svg><use href="#stampRingSens"/></svg><span>Novo<br>sabor</span></div><span class="halo" aria-hidden="true"></span><img class="sens-cut float" src="img/sensacao-recorte.png" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango" width="760" height="655" loading="lazy"><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
+      <canvas class="cv front"></canvas>
     </div>
   </section>
 
@@ -1249,6 +1253,8 @@ const PALETTES = {
                mix:[{ s:"flake", w:1, c:["#E0A85A","#C7822F","#F2CF8E","#D69443","#B06E26"] }] },
   brownie:   { mode:"cloud", grav:18, drag:2.6, hi:"#9B6A4C", sp:"#1A0C07",
                mix:[{ s:"dust", w:.6, c:["#3A1D12","#5A2E1B","#7A4428"] }, { s:"cube", w:.4, c:["#2A140C","#3A1D12","#5A2E1B","#4A2416"] }] },
+  sensacao:  { mode:"burst", grav:55, hi:"#FFD9DE", sp:"#2A0E0A",
+               mix:[{ s:"shard", w:.38, c:["#8E5634","#7A4428","#A0683F","#5C2E1A"] }, { s:"drop", w:.34, c:["#D7263D","#B81D33","#E8475B","#C2203A"] }, { s:"cube", w:.16, c:["#F0727F","#E25566","#F59AA3"] }, { s:"chip", w:.12, c:["#2E1A12","#3B2216"] }] },
   morango:   { mode:"ring", hi:"#FFE3E6", sp:"#8E1B2A",
                mix:[{ s:"drop", w:.45, c:["#D7263D","#B81D33","#E8475B","#C2203A"] }, { s:"dust", w:.35, c:["#FFFFFF","#FBF4EA","#F5EBDD"] }, { s:"shard", w:.2, c:["#FFF8EE","#F3E7D3"] }] },
   ninhoNutella:{ mode:"swirl", drag:1.8, hi:"#FFFFFF", sp:"#3B1E12",
@@ -1842,6 +1848,15 @@ const craftField = new Field(craftStage, "caramelo");
 new IntersectionObserver(([e]) => { if (e.isIntersecting) craftStage.classList.add("seen"); }, { threshold: .35 }).observe(craftStage);
 const eventsField = new Field($("eventsStage"), "festa");
 const natalField = new Field($("natalStage"), "natal");
+/* Sensação: lascas de chocolate e gotas de morango saem da mordida quando o bloco aparece e a cada toque */
+const sensStage = $("sensStage"), sensCut = document.querySelector(".sens-cut");
+if (sensStage && sensCut){
+  const sensField = new Field(sensStage, "sensacao");
+  const sensBurst = (n = 260) => { if (!reduce) sensField.burst(sensCut, { n, power: .8, region: [.2, .85, .02, .22] }); };
+  let sensPlayed = false;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !sensPlayed){ sensPlayed = true; setTimeout(() => sensBurst(320), 500); } }, { threshold: .45 }).observe(sensStage);
+  sensCut.addEventListener("click", () => sensBurst(220));
+}
 $("natalBoxes").addEventListener("click", () => { if (!reduce) natalField.burst($("natalBoxes"), { n: 200, power: .8, region: [.2, .8, .3, .5] }); });
 const orderField = new Field($("orderStage"), "peach");
 
