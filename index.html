@@ -774,6 +774,11 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
 .novo .wrap.novo-2{margin-top:clamp(70px,8vw,110px)}
 .novo-2 .stamp.sens{left:auto;right:-3%;top:-5%;background:#7A2A26;color:var(--vanilla);transform:rotate(-10deg) scale(.4);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.4,1),opacity .4s}
 .novo-2.in .stamp.sens{transform:rotate(-10deg) scale(1);opacity:1}
+.novo-photo.cutout{aspect-ratio:4/4.6;display:grid;place-items:center;max-width:470px;justify-self:center;width:100%}
+.novo-photo.cutout .halo{position:absolute;left:9%;right:9%;top:10%;bottom:0;border-radius:999px 999px 14px 14px;background:radial-gradient(70% 55% at 50% 40%,#F6E4DE 0%,#EBCFC6 60%,#DDB7AC 100%);box-shadow:0 60px 90px -50px rgba(0,0,0,.8);pointer-events:none}
+.novo-photo.cutout .sens-cut{position:relative;z-index:2;width:62%;margin-top:14%;height:auto;rotate:-8deg;filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))}
+.novo-2 .novo-photo.cutout .detail{display:none}
+.novo-2 .novo-photo.cutout .stamp.sens{right:2%;top:4%}
 .frame.shine{position:relative}
 .frame.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,220,.28) 50%,transparent 65%);transform:translateX(-120%);animation:shine 6s var(--ease) 1.5s infinite;pointer-events:none}
 @keyframes shine{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
@@ -926,7 +931,7 @@ footer.signoff .credit{position:relative;z-index:2;margin-top:-40px;padding:0 20
           <span class="note" id="sens-price">Preço sob consulta</span>
         </div>
       </div>
-      <div class="novo-photo rv"><div class="stamp sens" aria-hidden="true"><svg><use href="#stampRingSens"/></svg><span>Novo<br>sabor</span></div><div class="frame shine"><img src="img/sensacao.jpg" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango, na luz da janela" loading="lazy"></div><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div>
+      <div class="novo-photo cutout rv"><div class="stamp sens" aria-hidden="true"><svg><use href="#stampRingSens"/></svg><span>Novo<br>sabor</span></div><span class="halo" aria-hidden="true"></span><img class="sens-cut float" src="img/sensacao-recorte.png" alt="Gelato de Sensação mordido, com cobertura de chocolate e recheio de morango" width="760" height="655" loading="lazy"><figure class="detail"><img src="img/sensacao-corte.jpg" alt="Close do recheio de morango do Gelato de Sensação" loading="lazy"><figcaption>Por dentro</figcaption></figure></div></div>
     </div>
   </section>
 
